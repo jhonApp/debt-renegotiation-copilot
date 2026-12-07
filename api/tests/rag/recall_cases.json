@@ -1,0 +1,12 @@
+[
+  {"customer_id": "cus-001", "query": "cliente quer parcela menor mesmo com prazo maior", "expected": ["doc-002"]},
+  {"customer_id": "cus-001", "query": "historico de pontualidade e nota do atendimento", "expected": ["doc-004"]},
+  {"customer_id": "cus-001", "query": "quando a renegociacao pode ser simulada, politica", "expected": ["doc-021"]},
+  {"customer_id": "cus-002", "query": "prefere quitar mais rapido aceitando parcela maior", "expected": ["doc-005"]},
+  {"customer_id": "cus-002", "query": "mudou de emprego e aguarda o primeiro salario", "expected": ["doc-006"]},
+  {"customer_id": "cus-002", "query": "passo a passo do atendimento de renegociacao", "expected": ["doc-023"]},
+  {"customer_id": "cus-003", "query": "ganhos como autonomo sem comprovacao", "expected": ["doc-010"]},
+  {"customer_id": "cus-003", "query": "cartao bloqueado por inadimplencia", "expected": ["doc-011"]},
+  {"customer_id": "cus-004", "query": "saldo desatualizado precisa atualizar a consulta antes de simular", "expected": ["doc-014", "doc-022"]},
+  {"customer_id": "cus-005", "query": "financiamento imobiliario encaminhado para equipe especializada", "expected": ["doc-017", "doc-018", "doc-019", "doc-020"]}
+]

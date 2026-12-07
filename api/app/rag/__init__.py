@@ -12,9 +12,11 @@ from app.rag.models import (
     RetrievedChunk,
     SearchResult,
 )
+from app.rag.service import RagService
 
 __all__ = [
     "EMBEDDING_DIM", "MAX_CHUNK_CHARS", "DocumentError", "EmbeddingDimensionError",
     "EmbeddingProvider", "FastEmbedProvider", "IngestReport", "KnowledgeDocument",
-    "RetrievedChunk", "SearchResult", "checked_vectors", "chunk_document", "parse_document",
+    "RagService", "RetrievedChunk", "SearchResult", "checked_vectors", "chunk_document",
+    "parse_document",
 ]
