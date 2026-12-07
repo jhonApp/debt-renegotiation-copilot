@@ -5,7 +5,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 
 | ID | Feature | Wave | Depends on | Spec | Phases | Criteria | Live | Status | Verified at |
 |---|---|---|---|---|---|---|---|---|---|
-| RF-01 | Foundation | 0 | none | yes | 3/3 | 0/7 | n/a | in progress | none |
+| RF-01 | Foundation | 0 | none | yes | 3/3 | 7/7 | n/a | implemented | 2026-12-07 55462f0 |
 | RF-02 | MCP get_customer_context | 1 | RF-01 | no | none | none | none | not started | none |
 | RF-03 | MCP validate_decision_readiness | 1 | RF-01, RF-02 | no | none | none | none | not started | none |
 | RF-04 | MCP simulate_renegotiation | 1 | RF-01, RF-02 | no | none | none | none | not started | none |
@@ -21,11 +21,11 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 ## Criteria
 
 ### RF-01. Foundation
-Last run: none
-- — AC-1 compose up starts four healthy services (tests/foundation/test_stack_smoke.py::test_compose_services_healthy)
-- — AC-2 migrate and seed are idempotent (test_db_schema.py::test_migrate_and_seed_are_idempotent)
-- — AC-3 seed counts and corpus (test_db_schema.py::test_seed_counts_and_scenarios)
-- — AC-4 .env.example complete (test_repo_hygiene.py::test_env_example_has_required_variables)
-- — AC-5 env files ignored, no inline secrets (test_repo_hygiene.py::test_env_files_are_gitignored)
-- — AC-6 mcp_ro cannot write domain tables (test_db_schema.py::test_mcp_ro_cannot_write_domain_tables)
-- — AC-7 vector dimension and money types (test_db_schema.py::test_vector_dimension_and_money_types)
+Last run: 2026-12-07, commit 55462f0
+- ✓ AC-1 compose up starts four healthy services (tests/foundation/test_stack_smoke.py::test_compose_services_healthy)
+- ✓ AC-2 migrate and seed are idempotent (tests/foundation/test_db_schema.py::test_migrate_and_seed_are_idempotent)
+- ✓ AC-3 seed counts and corpus (tests/foundation/test_db_schema.py::test_seed_counts_and_scenarios, ::test_corpus_files_front_matter)
+- ✓ AC-4 .env.example complete (tests/foundation/test_repo_hygiene.py::test_env_example_has_required_variables)
+- ✓ AC-5 env files ignored, no inline secrets (tests/foundation/test_repo_hygiene.py::test_env_files_are_gitignored, ::test_compose_has_no_inline_secrets)
+- ✓ AC-6 mcp_ro cannot write domain tables (tests/foundation/test_db_schema.py::test_mcp_ro_cannot_write_domain_tables)
+- ✓ AC-7 vector dimension and money types (tests/foundation/test_db_schema.py::test_vector_dimension_and_money_types)
