@@ -46,6 +46,9 @@ def _boolean(env: Mapping[str, str], name: str, default: bool) -> bool:
     raise ConfigError(f"{name} must be true or false")
 
 
+DEFAULT_EMBEDDING_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+
+
 @dataclass(frozen=True)
 class Settings:
     database_url: str
@@ -54,12 +57,16 @@ class Settings:
     mcp_max_retries: int = 2
     db_timeout_s: float = 5.0
     log_payloads: bool = False
+    embedding_model: str = DEFAULT_EMBEDDING_MODEL
+    embedding_cache_dir: str | None = None
+    rag_top_k: int = 3
 
     def __repr__(self) -> str:  # never print the database URL (it holds a password)
         return (
             f"Settings(mcp_server_url={self.mcp_server_url!r}, mcp_timeout_s={self.mcp_timeout_s}, "
             f"mcp_max_retries={self.mcp_max_retries}, db_timeout_s={self.db_timeout_s}, "
-            f"log_payloads={self.log_payloads})"
+            f"log_payloads={self.log_payloads}, embedding_model={self.embedding_model!r}, "
+            f"rag_top_k={self.rag_top_k})"
         )
 
     @property
@@ -85,4 +92,7 @@ def load_settings(env: Mapping[str, str] | None = None) -> Settings:
         mcp_max_retries=_integer(source, "MCP_MAX_RETRIES", 2, 0, 5),
         db_timeout_s=_number(source, "DB_TIMEOUT_S", 5.0, 0, 60),
         log_payloads=_boolean(source, "LOG_PAYLOADS", False),
+        embedding_model=source.get("EMBEDDING_MODEL", "").strip() or DEFAULT_EMBEDDING_MODEL,
+        embedding_cache_dir=source.get("EMBEDDING_CACHE_DIR", "").strip() or None,
+        rag_top_k=_integer(source, "RAG_TOP_K", 3, 1, 10),
     )
