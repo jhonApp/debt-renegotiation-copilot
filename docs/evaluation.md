@@ -32,6 +32,22 @@ An LLM judge is used only for something semantic that code cannot check, and mus
 
 Intent Accuracy · Fact Extraction Accuracy · Evidence Groundedness · Unsupported Inference Rate · Conflict Detection · Recall@K and Precision@K (RAG).
 
+### Tool and flow metrics
+
+Computed from the events in [observability](observability.md) and the seven demo scenarios, not from the labelled dataset alone.
+
+| Metric | Question | Source |
+|---|---|---|
+| Tool Selection Accuracy | Did the agent call the right tool at the right step? | `mcp.call` events vs the expected calls of each demo scenario |
+| Argument Accuracy | Were the arguments valid? | Rate of `INVALID_ARGS` from the Go server |
+| Tool Success Rate | How many calls succeeded? | `mcp.call` by tool and error code |
+| Retry Rate | How often was a retry needed? | `mcp.call` and `llm.call` retries |
+| Latency p50 / p95 | How long does each step take? | `node.*` events, `/debug/metrics` |
+| Cost per run | How many tokens per run? | `llm.call` input/output tokens |
+| Resolution Rate | In how many of the seven scenarios does the flow end in the expected route and status with no manual step? | Demo scenarios (L4 and L5) |
+
+Customer satisfaction is out of scope: the POC uses fictional data and has no real customer. No targets until a baseline is measured (see below).
+
 ## Repeats and pass^k
 
 Each case runs several times (default 3) to capture non-determinism. Report per-case pass rate and pass^k (case counts only if all k attempts pass) next to the mean.
