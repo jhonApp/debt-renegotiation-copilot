@@ -25,3 +25,27 @@ def test_env_files_are_gitignored():
         assert result.returncode == 0, f"{name} is not ignored"
     result = subprocess.run(["git", "check-ignore", "-q", ".env.example"], cwd=ROOT)
     assert result.returncode == 1, ".env.example must stay tracked"
+
+
+import re
+
+
+def _compose_text() -> str:
+    return (ROOT / "docker-compose.yml").read_text(encoding="utf-8")
+
+
+def test_compose_declares_four_services():
+    text = _compose_text()
+    for service in ("postgres", "mcp-server", "api", "web"):
+        assert re.search(rf"^  {service}:\s*$", text, re.M), service
+
+
+def test_compose_has_no_inline_secrets():
+    for line in _compose_text().splitlines():
+        if re.search(r"(PASSWORD|API_KEY|TOKEN|SECRET)\w*\s*:", line):
+            assert "${" in line, f"inline secret value: {line.strip()}"
+    assert "sk-" not in _compose_text()
+    for line in _compose_text().splitlines():
+        match = re.search(r"postgresql://\w+:([^@]+)@", line)
+        if match:
+            assert match.group(1).startswith("${"), "password in a URL must come from the environment"
