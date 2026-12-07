@@ -6,7 +6,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | ID | Feature | Wave | Depends on | Spec | Phases | Criteria | Live | Status | Verified at |
 |---|---|---|---|---|---|---|---|---|---|
 | RF-01 | Foundation | 0 | none | yes | 3/3 | 7/7 | n/a | success | 2026-12-07 b4cd543 |
-| RF-02 | MCP get_customer_context | 1 | RF-01 | yes | 0/3 | 0/8 | n/a | spec ready | none |
+| RF-02 | MCP get_customer_context | 1 | RF-01 | yes | 1/3 | 0/8 | n/a | in progress | none |
 | RF-03 | MCP validate_decision_readiness | 1 | RF-01, RF-02 | no | none | none | none | not started | none |
 | RF-04 | MCP simulate_renegotiation | 1 | RF-01, RF-02 | no | none | none | none | not started | none |
 | RF-05 | Python core | 1 | RF-01 | no | none | none | none | not started | none |
