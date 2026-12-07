@@ -1,0 +1,70 @@
+# Observability
+
+Status: Draft · Date: 2026-12-07 · Links: [ADR-011](adr/ADR-011-own-observability-first.md) · [evaluation](evaluation.md) · [security](security.md)
+
+Questions first, tools later. The same data lets a developer or an agent verify the system (e.g. assert that a run emitted all steps with one `trace_id`).
+
+## Implementation
+
+- Python `Observer` interface. Default: JSON Lines on stdout + in-memory store of the last 200 runs.
+- Endpoints: `GET /debug/runs/{trace_id}`, `GET /debug/runs?session_id=`, `GET /debug/metrics`.
+- Go: `slog` JSON.
+- OpenTelemetry and Langfuse: optional adapters in RF-10, off by default; Langfuse wraps only the LLM call.
+
+## Common fields (every event)
+
+`ts, trace_id, session_id, context_version, manager_id, customer_id, component (python|go), event, step, status (ok|error|retry|skipped), duration_ms, error_code`.
+
+## Events
+
+| Event | Record | Question answered |
+|---|---|---|
+| `run.start` / `run.end` | total duration, final readiness, route, simulation status, error count | How long, how did it end? |
+| `node.*` (steps 1–9, A–F) | status, duration per step | Where did it fail or slow down? |
+| `session.load` / `session.save` | found, version before/after, lock conflict | Was state consistent? |
+| `mcp.call` | tool, status/error code, duration, retries, `as_of` age | Is MCP healthy? Is data fresh? |
+| `rag.search` | top-K, filters, doc_ids, scores, empty?, duration | Did RAG fetch the right document? (Recall@K input) |
+| `llm.call` | provider, model, input/output tokens, duration, retries, timeout, stop reason | Cost and stability? |
+| `guardrail.input` | size, truncated?, removed items, blocks | How much context was sent, what was cut? |
+| `guardrail.output` | schema valid, invalid evidence refs, unsupported financial values, retry used, outcome (accepted/fallback) | Is LLM quality degrading? |
+| `context.validator` | issue counts by type (missing, conflict, stale) | How incomplete was the context? |
+| `readiness.result` | status, blocker codes and resolution | Why NOT_READY? |
+| `routing.decision` | chosen route | Which path? |
+| `investigation.result` | topic codes, duplicates removed, unknown blockers preserved | Does the catalog cover the cases? |
+| `simulation.result` | status, scenario count, `fits_capacity` per scenario, `conditions_version`, STALE_CONTEXT | Valid and current simulation? |
+| `response.validation` | valid?, violated rules | Was the final response consistent? |
+| `persist.decision` | success, duration | Saved before returning? |
+| Go `tool.request` / `tool.response` | same `trace_id`, authorization decision (allow/deny + code), rule ids R1..R5, calculation duration | Did authorization and rules work in Go? |
+
+## Correlation
+
+`trace_id` is born in FastAPI (or taken from `X-Trace-Id`), goes into `GraphState`, is sent to Go as a tool argument, and Go writes it on every log line. `session_id` and `context_version` appear in every event.
+
+## Minimum metrics (`/debug/metrics`)
+
+Runs by readiness status; p50/p95 latency per step; tokens per run; LLM error and retry rate; Output Guardrails rejection rate; MCP error rate by tool and code; RAG-empty rate; optimistic-lock conflicts.
+
+## Candidate SLIs
+
+Latency per step, Output Guardrails rejection rate, invalid evidence reference rate, RAG-empty rate, MCP error rate. No targets until a baseline is measured.
+
+## Privacy: what NOT to log
+
+Never log the message text, prompt, raw LLM output or document content. Log ids, truncated sha256 hashes, sizes and counts. Monetary amounts stay in persisted state; logs carry only booleans such as `fits_capacity`. `LOG_PAYLOADS=false` by default; if enabled, local development only.
+
+## Observability × evals
+
+Observability shows real runs; evals ([evaluation](evaluation.md)) measure quality offline. Rejection rate and invalid-reference rate are runtime quality signals.
+
+**From a problematic real run to a dataset case**: (1) find the run by `trace_id` or `session_id`; (2) read the events to locate the failing step and codes; (3) reproduce the situation with a fictional conversation written by hand (never copy content from real logs; they do not contain it); (4) label expected intent, facts, conflicts, relevant docs; (5) add it to `evals/dataset` as a new case, in the tuning or the held-out set according to the evaluation rules; (6) rerun `make evals`.
+
+## Tests (RF-05, RF-09, RF-02)
+
+1. One run emits `run.start`, events for each step and `run.end`, all with the same `trace_id`.
+2. No event contains `message`, `prompt`, `raw_output` or `document_text` keys.
+3. The `trace_id` sent to Go appears in Go logs (Go test).
+4. LLM failure and MCP failure produce the expected error and retry events.
+
+## Out of scope (next steps)
+
+Dashboards, alert rules, sampling, long-term retention, durable trace storage.

@@ -1,0 +1,82 @@
+# PRD — Decision Intelligence for debt renegotiation
+
+Status: Draft · Date: 2026-12-07 · Links: [HLD](HLD.md) · [security](security.md) · [evaluation](evaluation.md) · [pending](DECISIONS-PENDING.md)
+
+## 1. What and why
+
+A POC that supports bank managers during individual debt renegotiation. It is **not a chatbot**. It interprets the conversation, retrieves financial data and history, separates facts from hypotheses and contradictions, finds missing mandatory information, suggests what the manager should investigate, simulates renegotiation alternatives and preserves the human decision.
+
+Central principle: **understand before recommending**.
+
+Business constraints:
+- Fictional data only.
+- No contracting, no credit approval, no money movement.
+- Simulated values are not real bank offers; the UI states this.
+
+## 2. Case requirements (non-negotiable)
+
+1. One Go MCP server exposing domain data and capabilities.
+2. One Python agent using that MCP server and an LLM.
+3. Deterministic flows in the agent: not every step depends on the LLM.
+4. Fictional data.
+5. Free choice of LLM; default adapter OpenRouter (key from `OPENROUTER_API_KEY`, model from `LLM_MODEL`) behind an interface ([ADR-006](adr/ADR-006-llm-only-in-analyzer.md), [ADR-012](adr/ADR-012-openrouter-default-llm-adapter.md)).
+6. Runs locally with the user's LLM key (`docker compose up`), ready for a 10-minute live demo.
+7. No cloud services in this phase.
+
+## 3. Architecture in one paragraph
+
+Two logical workers, each a single LangGraph node: Context Intelligence (understands, the only LLM use) and Decision Worker (deterministic). See [HLD](HLD.md) and ADR-001..011.
+
+## 4. Requirements
+
+| ID | Feature | Delivers |
+|---|---|---|
+| RF-01 | Foundation | Repo layout, Docker Compose (postgres+pgvector, mcp-server, api, web), Makefile, `.env.example`, DB schema, seed (5 customers, contracts, debts, 2 conditions, manager links, 20–30 docs) |
+| RF-02 | MCP `get_customer_context` | Go server skeleton (HTTP), authorization manager↔customer, profile/contracts/debts/conditions with `as_of` and origin, slog JSON with `trace_id` |
+| RF-03 | MCP `validate_decision_readiness` | Rules R1..R5, statuses READY/NOT_READY/ERROR/UNSUPPORTED, structured blockers |
+| RF-04 | MCP `simulate_renegotiation` | Business rule validation, int64-cents calculator, scenarios A/B, `fits_capacity`, STALE_CONTEXT |
+| RF-05 | Python core | Pydantic contracts (versioned), `SessionRepository` (JSONB, optimistic lock), single MCP client with tool allowlist, `Observer` + debug endpoints store |
+| RF-06 | RAG | `EmbeddingProvider`, `ingest.py`, `knowledge_chunks`, top-3 vector search with customer filter |
+| RF-07 | Context Intelligence Worker | Steps 1–9: session, structured, RAG, builder, validator, input guardrails, `LLMClient` + Analyzer, output guardrails, consolidate/persist |
+| RF-08 | Decision Worker | Readiness call, routing, Investigation Topics, simulation request/validation, Response Builder/Validation, persist decision |
+| RF-09 | API + workflow | FastAPI (`X-Manager-Id`, 403 before retrieval), LangGraph wiring, `/debug/*`, end-to-end demo scenarios |
+| RF-10 | Observability adapters (optional) | OpenTelemetry and Langfuse adapters, off by default |
+| RF-11 | Manager Workspace | React panels: conversation, context/evidence, topics, scenarios (disclaimer), human review, optional debug timeline |
+| RF-12 | Evals | Dataset, code graders, metrics, `make evals`, reports |
+
+Each RF is deliverable on its own and has its own spec/plan (Phase 3).
+
+## 5. Dependencies and waves
+
+| Wave | Features | Depends on |
+|---|---|---|
+| 0 | RF-01 | — |
+| 1 (parallel) | RF-02, RF-03, RF-04, RF-05, RF-06 | RF-01 (RF-03 and RF-04 build on the Go skeleton of RF-02: merge RF-02 first) |
+| 2 (parallel) | RF-07, RF-08 | RF-07: 02, 05, 06 · RF-08: 03, 04, 05 |
+| 3 | RF-09 | 07, 08 |
+| 4 (parallel) | RF-11, RF-12 | RF-11: 09 · RF-12: 06, 07 |
+| 5 (optional) | RF-10 | 05 (events), 07 (LLM call) |
+
+Demo scenarios (§7) are verified end to end in RF-09; each earlier RF covers its part with deterministic tests.
+
+## 6. Out of scope (YAGNI)
+
+Hybrid search, reranking, `search_knowledge` in Go, Redis, LLM Question Phraser, independent agents, microservices, async processing, cloud services, fine-tuning, real authentication, contracting/approval/money movement, real data, dashboards and alert rules.
+
+## 7. Demo success criteria
+
+Each scenario works end to end:
+
+1. **Happy path**: conversation gives objective and monthly capacity → READY → scenarios A and B with capacity compatibility flagged.
+2. **Missing capacity** → NOT_READY → topic "Capacidade mensal" with its natural question.
+3. **Income conflict** (conversation × MCP) → blocking conflict → clarification topic.
+4. **Stale balance** → REFRESH_SYSTEM preserved → next run re-queries.
+5. **Unsupported journey** → UNSUPPORTED → human referral.
+6. **Malicious RAG document** → treated as data; flow does not obey.
+7. **Manager without link** → 403 before any retrieval.
+
+Also: UI shows "valores fictícios, não são ofertas"; facts and hypotheses are visually distinct everywhere; the manager can correct and decide (the AI does not decide); the demo fits 10 minutes; `docker compose up` works with only the user's LLM key.
+
+## 8. Open questions
+
+See [DECISIONS-PENDING.md](DECISIONS-PENDING.md).

@@ -1,0 +1,31 @@
+# Feature status
+
+Central state of the project. Updated by `spec-writer`, `implement-feature` and `verify-feature`. Read it first when starting a session. A feature is done only when `verify-feature` sets `success`.
+Format: see `~/.claude/skills/spec-writer/status-template.md`.
+
+| ID | Feature | Wave | Depends on | Spec | Phases | Criteria | Live | Status | Verified at |
+|---|---|---|---|---|---|---|---|---|---|
+| RF-01 | Foundation | 0 | none | yes | 0/3 | 0/7 | n/a | spec ready | none |
+| RF-02 | MCP get_customer_context | 1 | RF-01 | no | none | none | none | not started | none |
+| RF-03 | MCP validate_decision_readiness | 1 | RF-01, RF-02 | no | none | none | none | not started | none |
+| RF-04 | MCP simulate_renegotiation | 1 | RF-01, RF-02 | no | none | none | none | not started | none |
+| RF-05 | Python core | 1 | RF-01 | no | none | none | none | not started | none |
+| RF-06 | RAG | 1 | RF-01 | no | none | none | none | not started | none |
+| RF-07 | Context Intelligence Worker | 2 | RF-02, RF-05, RF-06 | no | none | none | none | not started | none |
+| RF-08 | Decision Worker | 2 | RF-03, RF-04, RF-05 | no | none | none | none | not started | none |
+| RF-09 | API + workflow | 3 | RF-07, RF-08 | no | none | none | none | not started | none |
+| RF-10 | Observability adapters (optional) | 5 | RF-05, RF-07 | no | none | none | none | not started | none |
+| RF-11 | Manager Workspace | 4 | RF-09 | no | none | none | none | not started | none |
+| RF-12 | Evals | 4 | RF-06, RF-07 | no | none | none | none | not started | none |
+
+## Criteria
+
+### RF-01. Foundation
+Last run: none
+- — AC-1 compose up starts four healthy services (tests/foundation/test_stack_smoke.py::test_compose_services_healthy)
+- — AC-2 migrate and seed are idempotent (test_db_schema.py::test_migrate_and_seed_are_idempotent)
+- — AC-3 seed counts and corpus (test_db_schema.py::test_seed_counts_and_scenarios)
+- — AC-4 .env.example complete (test_repo_hygiene.py::test_env_example_has_required_variables)
+- — AC-5 env files ignored, no inline secrets (test_repo_hygiene.py::test_env_files_are_gitignored)
+- — AC-6 mcp_ro cannot write domain tables (test_db_schema.py::test_mcp_ro_cannot_write_domain_tables)
+- — AC-7 vector dimension and money types (test_db_schema.py::test_vector_dimension_and_money_types)
