@@ -25,8 +25,8 @@ migrate: env-check
 seed: env-check
 	bash db/seed.sh
 
-ingest:
-	@echo "ingest: not implemented until RF-06"
+ingest: env-check
+	set -a; . ./$(ENV_FILE); set +a; cd api && uv run python -m app.rag.ingest --docs-dir ../db/seed/docs
 
 test: env-check
 	cd api && uv run pytest ../tests -q && uv run pytest tests -q

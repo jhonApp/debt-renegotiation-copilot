@@ -37,3 +37,37 @@ class WrongDimensionProvider:
 
     def embed(self, texts: Sequence[str]) -> list[list[float]]:
         return [[0.1] * 12 for _ in texts]
+
+
+class InMemoryKnowledgeRepository:
+    """Stores chunks in memory and searches them by cosine similarity (vectors are normalized)."""
+
+    def __init__(self) -> None:
+        self.rows: list[tuple[str, str, str | None, str, list[float]]] = []
+        self.pruned_with: list[list[str]] = []
+        self.search_calls = 0
+
+    async def replace_document(self, doc, chunks):  # type: ignore[no-untyped-def]
+        self.rows = [r for r in self.rows if r[0] != doc.doc_id]
+        self.rows += [(doc.doc_id, doc.doc_type, doc.customer_id, c, v) for c, v in chunks]
+
+    async def prune(self, keep_doc_ids):  # type: ignore[no-untyped-def]
+        keep = set(keep_doc_ids)
+        self.pruned_with.append(sorted(keep))
+        gone = {r[0] for r in self.rows if r[0] not in keep}
+        self.rows = [r for r in self.rows if r[0] in keep]
+        return len(gone)
+
+    async def search(self, customer_id, embedding, top_k):  # type: ignore[no-untyped-def]
+        from app.rag.models import RetrievedChunk
+
+        self.search_calls += 1
+        visible = [r for r in self.rows if r[2] in (customer_id, None)]
+        scored = sorted(
+            ((sum(a * b for a, b in zip(embedding, r[4], strict=True)), r) for r in visible),
+            key=lambda x: -x[0],
+        )
+        return [
+            RetrievedChunk(doc_id=r[0], doc_type=r[1], customer_id=r[2], content=r[3], score=s)
+            for s, r in scored[:top_k]
+        ]
