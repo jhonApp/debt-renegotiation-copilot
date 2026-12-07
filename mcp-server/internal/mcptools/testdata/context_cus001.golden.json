@@ -1,0 +1,55 @@
+{
+  "schema_version": "1",
+  "retrieved_at": "2026-12-07T12:00:00Z",
+  "customer": {
+    "customer_id": "cus-001",
+    "name": "Ana Exemplo Souza",
+    "segment": "varejo",
+    "declared_monthly_income_cents": 500000,
+    "income_as_of": "2026-12-07T11:00:00Z",
+    "income_age_seconds": 3600,
+    "journey_supported": true,
+    "source": "cadastro-ficticio"
+  },
+  "contracts": [
+    {
+      "contract_id": "ctr-001",
+      "product": "Emprestimo pessoal",
+      "status": "DELINQUENT",
+      "balance_cents": 1800000,
+      "balance_as_of": "2026-12-07T11:00:00Z",
+      "balance_age_seconds": 3600,
+      "source": "core-banking-ficticio",
+      "debts": [
+        {
+          "debt_id": "dbt-001",
+          "amount_cents": 1800000,
+          "days_overdue": 45,
+          "as_of": "2026-12-07T11:00:00Z",
+          "age_seconds": 3600
+        }
+      ]
+    }
+  ],
+  "conditions": {
+    "conditions_version": "v1",
+    "items": [
+      {
+        "condition_id": "cond-A",
+        "label": "Cenario A - 12 meses",
+        "term_months": 12,
+        "charges_cents": 180000,
+        "valid_from": "2026-01-01T00:00:00Z",
+        "source": "politica-ficticia"
+      },
+      {
+        "condition_id": "cond-B",
+        "label": "Cenario B - 24 meses",
+        "term_months": 24,
+        "charges_cents": 540000,
+        "valid_from": "2026-01-01T00:00:00Z",
+        "source": "politica-ficticia"
+      }
+    ]
+  }
+}
