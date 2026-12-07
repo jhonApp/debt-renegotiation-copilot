@@ -12,6 +12,7 @@ import (
 
 	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/customer"
 	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/readiness"
+	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/simulation"
 )
 
 type Postgres struct {
@@ -181,6 +182,66 @@ func (p *Postgres) ReadinessFacts(ctx context.Context, customerID string) (readi
 		return readiness.Facts{}, err
 	default:
 		f.HasActiveConditions = true
+	}
+	return f, tx.Commit(ctx)
+}
+
+// SimulationFacts reads the official data behind the simulation in one read-only,
+// repeatable-read transaction: journey flag, the customer's contract and the conditions
+// of the current version that are valid now.
+func (p *Postgres) SimulationFacts(ctx context.Context, customerID, contractID string) (simulation.Facts, error) {
+	ctx, cancel := context.WithTimeout(ctx, p.timeout)
+	defer cancel()
+	tx, err := p.pool.BeginTx(ctx, pgx.TxOptions{IsoLevel: pgx.RepeatableRead, AccessMode: pgx.ReadOnly})
+	if err != nil {
+		return simulation.Facts{}, err
+	}
+	defer func() { _ = tx.Rollback(ctx) }()
+
+	var f simulation.Facts
+	err = tx.QueryRow(ctx,
+		`SELECT journey_supported FROM customers WHERE customer_id = $1`, customerID).Scan(&f.JourneySupported)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return simulation.Facts{}, simulation.ErrCustomerNotFound
+	}
+	if err != nil {
+		return simulation.Facts{}, err
+	}
+
+	err = tx.QueryRow(ctx,
+		`SELECT contract_id, status, balance_cents, balance_as_of
+		   FROM contracts WHERE contract_id = $1 AND customer_id = $2`, contractID, customerID).
+		Scan(&f.Contract.ContractID, &f.Contract.Status, &f.Contract.BalanceCents, &f.Contract.BalanceAsOf)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return simulation.Facts{}, simulation.ErrContractNotOwned
+	}
+	if err != nil {
+		return simulation.Facts{}, err
+	}
+
+	// Conditions of the current version (newest valid_from, ties: greater version), valid now.
+	rows, err := tx.Query(ctx,
+		`SELECT condition_id, conditions_version, label, term_months, charges_cents
+		   FROM renegotiation_conditions
+		  WHERE valid_from <= now()
+		    AND conditions_version = (
+		          SELECT conditions_version FROM renegotiation_conditions
+		           WHERE valid_from <= now() ORDER BY valid_from DESC, conditions_version DESC LIMIT 1)
+		  ORDER BY term_months, condition_id`)
+	if err != nil {
+		return simulation.Facts{}, err
+	}
+	for rows.Next() {
+		var c simulation.Condition
+		if err := rows.Scan(&c.ConditionID, &f.ConditionsVersion, &c.Label, &c.TermMonths, &c.ChargesCents); err != nil {
+			rows.Close()
+			return simulation.Facts{}, err
+		}
+		f.Conditions = append(f.Conditions, c)
+	}
+	rows.Close()
+	if err := rows.Err(); err != nil {
+		return simulation.Facts{}, err
 	}
 	return f, tx.Commit(ctx)
 }

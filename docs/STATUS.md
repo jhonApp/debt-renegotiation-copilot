@@ -8,7 +8,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-01 | Foundation | 0 | none | yes | 3/3 | 7/7 | n/a | success | 2026-12-07 b4cd543 |
 | RF-02 | MCP get_customer_context | 1 | RF-01 | yes | 3/3 | 8/8 | n/a | success | 2026-12-07 7a89cb5 |
 | RF-03 | MCP validate_decision_readiness | 1 | RF-01, RF-02 | yes | 3/3 | 12/12 | n/a | success | 2026-12-07 0bf49c9 |
-| RF-04 | MCP simulate_renegotiation | 1 | RF-01, RF-02 | no | none | none | none | not started | none |
+| RF-04 | MCP simulate_renegotiation | 1 | RF-01, RF-02 | yes | 3/3 | 11/11 | n/a | success | 2026-12-07 76c3d9f |
 | RF-05 | Python core | 1 | RF-01 | no | none | none | none | not started | none |
 | RF-06 | RAG | 1 | RF-01 | no | none | none | none | not started | none |
 | RF-07 | Context Intelligence Worker | 2 | RF-02, RF-05, RF-06 | no | none | none | none | not started | none |
@@ -55,3 +55,18 @@ Last run: 2026-12-07, commit 0bf49c9
 - ✓ AC-10 all blockers, fixed precedence, deterministic output (readiness::TestEvaluate_AggregatesAllBlockers, ::TestEvaluate_StatusPrecedence, ::TestEvaluate_Deterministic)
 - ✓ AC-11 same trace_id, rule ids in logs, no content, DB failure is INTERNAL (mcptools::TestValidateReadinessLogs_ShareTraceIDAndOmitContent, ::TestValidateReadiness_DBFailure_ReturnsInternal)
 - ✓ AC-12 both tools listed only when wired, config limit, pool cannot write (mcptools::TestServer_ListsBothTools, ::TestServer_ListsOnlyGetCustomerContext, config::TestLoad_BalanceMaxAge, repository::TestIntegration_PoolCannotWrite)
+
+### RF-04. MCP simulate_renegotiation
+Last run: 2026-12-07, commit 76c3d9f (verify cycle 2: success)
+- ✓ AC-1 reference case A/B, SUCCESS (simulation::TestCalculate_ReferenceCaseAandB, mcptools::TestSimulateRenegotiation_Cus001_Success, ::TestIntegration_Simulation_Cus001Success)
+- ✓ AC-2 installment rounds up, overflow is an error (simulation::TestCalculate_InstallmentRoundsUp, ::TestCalculate_OverflowIsError)
+- ✓ AC-3 fits_capacity is only an indicator (simulation::TestService_Simulate_NoScenarioExcludedByCapacity)
+- ✓ AC-4 stale conditions_version gives STALE_CONTEXT (simulation::TestService_Simulate_StaleConditionsVersion, mcptools::TestIntegration_Simulation_StaleConditionsVersion)
+- ✓ AC-5 ERROR cases and precedence (simulation::TestService_Simulate_ErrorCases, ::TestService_Simulate_StatusPrecedence, repository::TestIntegration_SimulationFacts_Cus004Stale, mcptools::TestIntegration_Simulation_Cus004StaleBalance, ::TestIntegration_Simulation_Cus005Unsupported)
+- ✓ AC-6 NO_SCENARIOS (simulation::TestService_Simulate_NoScenarios)
+- ✓ AC-7 NOT_AUTHORIZED for unlinked, unknown customer, foreign contract (mcptools::TestSimulateRenegotiation_NotLinked_ReturnsNotAuthorized, ::_UnknownCustomer_ReturnsNotAuthorized, ::_ContractOfAnotherCustomer_ReturnsNotAuthorized, repository::TestIntegration_SimulationFacts_ForeignContract, mcptools::TestIntegration_Simulation_Mgr002Denied)
+- ✓ AC-8 INVALID_ARGS (mcptools::TestSimulateRenegotiation_InvalidArgs)
+- ✓ AC-9 logs share trace_id, no amounts; DB failure is INTERNAL (mcptools::TestSimulationLogs_ShareTraceIDAndOmitAmounts, ::TestSimulateRenegotiation_DBFailure_ReturnsInternal)
+- ✓ AC-10 money is integer cents, golden file (mcptools::TestSimulateRenegotiation_MoneyIsIntegerCents, ::TestSimulateRenegotiation_Cus001_Success)
+- ✓ AC-11 tools/list exposes three tools; RF-02/RF-03 server tests unchanged (mcptools::TestServer_ListsAllThreeTools, ::TestServer_ListsOnlyGetCustomerContext, ::TestServer_ListsBothTools, repository::TestIntegration_PoolCannotWrite)
+Verified: Go suite (vet + integration) passed, live /mcp call returned the expected SUCCESS, STALE_CONTEXT and NOT_AUTHORIZED, Python foundation suite 11 passed. Details: docs/features/RF-04-mcp-simulate-renegotiation/evaluation.md
