@@ -2,3 +2,5 @@
 cfc3ae53334f77f01e36a5e15fc434867c4498e4:docs/features/RF-06-rag/spec.md:generic-api-key:74
 # Same false positive, quoted by the gate record.
 4775c94d7f642441cc6a7fcd66175769a397beb4:docs/features/RF-06-rag/gate-approval.md:generic-api-key:21
+# False positive: a fake key constant used by the OpenRouter client unit test (mock transport, no real secret).
+d5cfcbb75ef585b1c34ffb6248c7e4e6f563f008:api/tests/llm/test_openrouter_client.py:generic-api-key:17

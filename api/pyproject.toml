@@ -23,7 +23,10 @@ asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 pythonpath = ["."]
 testpaths = ["tests"]
-markers = ["integration: needs the compose stack (Postgres and the Go MCP server)"]
+markers = [
+    "integration: needs the compose stack (Postgres and the Go MCP server)",
+    "live: calls a real model provider; needs OPENROUTER_API_KEY, LLM_MODEL and LIVE_APPROVED=1",
+]
 
 [tool.ruff]
 line-length = 100
