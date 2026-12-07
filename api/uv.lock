@@ -3,7 +3,7 @@ revision = 3
 requires-python = ">=3.12"
 
 [[package]]
-name = "agente-itau-api"
+name = "debt-renegotiation-copilot-api"
 version = "0.0.0"
 source = { virtual = "." }
 dependencies = [

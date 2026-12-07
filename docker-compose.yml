@@ -1,10 +1,10 @@
-name: agente-itau
+name: debt-renegotiation-copilot
 
 services:
   postgres:
     image: pgvector/pgvector:pg16
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-agente_itau}
+      POSTGRES_DB: ${POSTGRES_DB:-debt_renegotiation_copilot}
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env.local}
     ports:
@@ -20,7 +20,7 @@ services:
   mcp-server:
     build: ./mcp-server
     environment:
-      DATABASE_URL: postgresql://mcp_ro:${MCP_DB_PASSWORD:?set MCP_DB_PASSWORD in .env.local}@postgres:5432/${POSTGRES_DB:-agente_itau}
+      DATABASE_URL: postgresql://mcp_ro:${MCP_DB_PASSWORD:?set MCP_DB_PASSWORD in .env.local}@postgres:5432/${POSTGRES_DB:-debt_renegotiation_copilot}
       MCP_INTERNAL_PORT: "8081"
       BALANCE_MAX_AGE_HOURS: ${BALANCE_MAX_AGE_HOURS:-24}
     ports:
@@ -37,7 +37,7 @@ services:
   api:
     build: ./api
     environment:
-      DATABASE_URL: postgresql://app_rw:${APP_DB_PASSWORD:?set APP_DB_PASSWORD in .env.local}@postgres:5432/${POSTGRES_DB:-agente_itau}
+      DATABASE_URL: postgresql://app_rw:${APP_DB_PASSWORD:?set APP_DB_PASSWORD in .env.local}@postgres:5432/${POSTGRES_DB:-debt_renegotiation_copilot}
       MCP_SERVER_URL: http://mcp-server:8081
       LLM_PROVIDER: ${LLM_PROVIDER:-openrouter}
       LLM_BASE_URL: ${LLM_BASE_URL:-https://openrouter.ai/api/v1}

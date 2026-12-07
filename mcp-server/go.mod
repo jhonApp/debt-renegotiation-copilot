@@ -1,4 +1,4 @@
-module agente-itau/mcp-server
+module github.com/jhonApp/debt-renegotiation-copilot/mcp-server
 
 go 1.25.0
 

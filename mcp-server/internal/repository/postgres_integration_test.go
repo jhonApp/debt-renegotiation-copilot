@@ -11,8 +11,8 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"agente-itau/mcp-server/internal/authz"
-	"agente-itau/mcp-server/internal/customer"
+	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/authz"
+	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/customer"
 )
 
 func newRepo(t *testing.T) *Postgres {

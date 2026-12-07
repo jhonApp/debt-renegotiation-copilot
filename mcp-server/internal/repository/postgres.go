@@ -10,7 +10,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"agente-itau/mcp-server/internal/customer"
+	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/customer"
 )
 
 type Postgres struct {
