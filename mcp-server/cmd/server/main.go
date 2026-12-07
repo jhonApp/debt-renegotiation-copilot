@@ -22,6 +22,7 @@ import (
 	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/obs"
 	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/readiness"
 	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/repository"
+	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/simulation"
 )
 
 // dbReachable checks TCP reachability of DATABASE_URL (the pool itself connects lazily).
@@ -69,6 +70,11 @@ func main() {
 		&mcptools.ReadinessDeps{
 			Links:   repo,
 			Service: readiness.NewService(repo, customer.SystemClock{}, cfg.BalanceMaxAge),
+			Log:     log,
+		},
+		&mcptools.SimulationDeps{
+			Links:   repo,
+			Service: simulation.NewService(repo, customer.SystemClock{}, cfg.BalanceMaxAge),
 			Log:     log,
 		},
 	)

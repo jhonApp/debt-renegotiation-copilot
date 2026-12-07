@@ -1,0 +1,32 @@
+{
+  "schema_version": "1",
+  "status": "SUCCESS",
+  "context_version": 3,
+  "contract_id": "ctr-001",
+  "objective": "REDUCE_INSTALLMENT",
+  "conditions_version": "v1",
+  "current_conditions_version": "v1",
+  "balance_cents": 1800000,
+  "monthly_capacity_cents": 120000,
+  "scenarios": [
+    {
+      "condition_id": "cond-A",
+      "label": "Cenario A - 12 meses",
+      "term_months": 12,
+      "charges_cents": 180000,
+      "total_cents": 1980000,
+      "installment_cents": 165000,
+      "fits_capacity": false
+    },
+    {
+      "condition_id": "cond-B",
+      "label": "Cenario B - 24 meses",
+      "term_months": 24,
+      "charges_cents": 540000,
+      "total_cents": 2340000,
+      "installment_cents": 97500,
+      "fits_capacity": true
+    }
+  ],
+  "errors": []
+}
