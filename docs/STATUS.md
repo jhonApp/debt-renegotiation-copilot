@@ -12,7 +12,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-05 | Python core | 1 | RF-01 | yes | 4/4 | 13/13 | n/a | success | 2026-12-07 3d856cf |
 | RF-06 | RAG | 1 | RF-01 | no | none | none | none | not started | none |
 | RF-07 | Context Intelligence Worker | 2 | RF-02, RF-05, RF-06 | no | none | none | none | not started | none |
-| RF-08 | Decision Worker | 2 | RF-03, RF-04, RF-05 | yes | 3/3 | 12/12 | n/a | implemented | 2026-12-07 a233f41 |
+| RF-08 | Decision Worker | 2 | RF-03, RF-04, RF-05 | yes | 3/3 | 12/12 | n/a | success | 2026-12-07 d825ebb |
 | RF-09 | API + workflow | 3 | RF-07, RF-08 | no | none | none | none | not started | none |
 | RF-10 | Observability adapters (optional) | 5 | RF-05, RF-07 | no | none | none | none | not started | none |
 | RF-11 | Manager Workspace | 4 | RF-09 | no | none | none | none | not started | none |
@@ -89,7 +89,7 @@ Last run: 2026-12-07, commit 3d856cf (verify cycle 1: success)
 Verified: ruff and mypy --strict clean, api/tests 69 passed, tests/foundation 11 passed, security and dependencies gates approved by the owner (hashes matched). Details: docs/features/RF-05-python-core/evaluation.md
 
 ### RF-08. Decision Worker
-Last run: 2026-12-07, commit a233f41 (implement-feature; not yet verified)
+Last run: 2026-12-07, commit d825ebb (verify-feature, cycle 1)
 - ✓ AC-1 scenario 1 READY then simulation SUCCESS, persisted (test_worker.py::test_ready_calls_readiness_then_simulation_in_order, test_response.py::test_ready_success_response_shape, test_handoff_go_server.py::test_cus001_ready_and_simulation_success)
 - ✓ AC-2 missing capacity gives the capacity topic, no simulation (test_investigation.py::test_missing_capacity_gives_capacity_topic_with_question, test_worker.py::test_not_ready_never_calls_simulation, test_handoff_go_server.py::test_cus002_missing_capacity_gives_capacity_topic)
 - ✓ AC-3 income conflict gives a clarification topic (test_readiness_input.py::test_conflicts_mapped_capped_and_invalid_fields_dropped, test_investigation.py::test_income_contradiction_topic, test_handoff_go_server.py::test_cus003_income_conflict_gives_clarification_topic)
@@ -102,4 +102,4 @@ Last run: 2026-12-07, commit a233f41 (implement-feature; not yet verified)
 - ✓ AC-10 decision saved with the state version before return, conflict propagates, real round trip (test_worker.py, test_handoff_go_server.py::test_decision_persisted_and_readable_by_session_repository)
 - ✓ AC-11 events share one trace_id, no text or amounts (test_events.py)
 - ✓ AC-12 only DECISION tools are called (test_worker.py::test_only_decision_tools_are_called)
-Verified: ruff and mypy --strict clean, api/tests 153 passed (8 integration against the real Go server and Postgres), tests/foundation/test_repo_hygiene.py 4 passed; test_db_schema.py and test_stack_smoke.py not run (shared DB and image rebuild; RF-08 changes no migration, seed or compose).
+Verified: ruff and mypy --strict clean, api/tests 153 passed (8 integration against the real Go server and Postgres), tests 11 passed, security gate approved by the owner (hash matched). Details: docs/features/RF-08-decision-worker/evaluation.md
