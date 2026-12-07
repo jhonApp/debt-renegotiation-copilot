@@ -3,7 +3,7 @@ ENV_FILE ?= .env.local
 export ENV_FILE
 COMPOSE := docker compose --env-file $(ENV_FILE)
 
-.PHONY: up down migrate seed ingest test check live evals ports-check env-check
+.PHONY: up down migrate seed ingest test test-go check live evals ports-check env-check
 
 env-check:
 	@test -f $(ENV_FILE) || { echo "Missing $(ENV_FILE): run 'cp .env.example $(ENV_FILE)' and edit it."; exit 1; }
@@ -31,7 +31,10 @@ ingest:
 test: env-check
 	cd api && uv run pytest ../tests -q
 
-check: test
+test-go: env-check
+	bash scripts/test-go.sh
+
+check: test test-go
 
 live: env-check
 	@grep -Eq '^OPENROUTER_API_KEY=.+' $(ENV_FILE) || { echo "OPENROUTER_API_KEY is empty in $(ENV_FILE): 'make live' needs it."; exit 1; }

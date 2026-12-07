@@ -1,0 +1,130 @@
+// Package repository reads the domain tables with the read-only role (SELECT only).
+package repository
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"time"
+
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
+
+	"agente-itau/mcp-server/internal/customer"
+)
+
+type Postgres struct {
+	pool    *pgxpool.Pool
+	timeout time.Duration
+}
+
+func NewPostgres(ctx context.Context, databaseURL string, timeout time.Duration) (*Postgres, error) {
+	cctx, cancel := context.WithTimeout(ctx, timeout)
+	defer cancel()
+	pool, err := pgxpool.New(cctx, databaseURL)
+	if err != nil {
+		return nil, fmt.Errorf("open pool: %w", err)
+	}
+	return &Postgres{pool: pool, timeout: timeout}, nil
+}
+
+func (p *Postgres) Close() { p.pool.Close() }
+
+// IsLinked implements authz.LinkChecker.
+func (p *Postgres) IsLinked(ctx context.Context, managerID, customerID string) (bool, error) {
+	ctx, cancel := context.WithTimeout(ctx, p.timeout)
+	defer cancel()
+	var linked bool
+	err := p.pool.QueryRow(ctx,
+		`SELECT EXISTS (SELECT 1 FROM manager_customer_links WHERE manager_id = $1 AND customer_id = $2)`,
+		managerID, customerID).Scan(&linked)
+	return linked, err
+}
+
+// LoadContext reads everything inside one read-only, repeatable-read transaction.
+func (p *Postgres) LoadContext(ctx context.Context, customerID string) (customer.Snapshot, error) {
+	ctx, cancel := context.WithTimeout(ctx, p.timeout)
+	defer cancel()
+	tx, err := p.pool.BeginTx(ctx, pgx.TxOptions{IsoLevel: pgx.RepeatableRead, AccessMode: pgx.ReadOnly})
+	if err != nil {
+		return customer.Snapshot{}, err
+	}
+	defer func() { _ = tx.Rollback(ctx) }()
+
+	var snap customer.Snapshot
+	err = tx.QueryRow(ctx,
+		`SELECT customer_id, name, segment, declared_monthly_income_cents, income_as_of, journey_supported, source
+		   FROM customers WHERE customer_id = $1`, customerID).
+		Scan(&snap.Profile.CustomerID, &snap.Profile.Name, &snap.Profile.Segment,
+			&snap.Profile.DeclaredMonthlyIncomeCents, &snap.Profile.IncomeAsOf,
+			&snap.Profile.JourneySupported, &snap.Profile.Source)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return customer.Snapshot{}, customer.ErrNotFound
+	}
+	if err != nil {
+		return customer.Snapshot{}, err
+	}
+
+	rows, err := tx.Query(ctx,
+		`SELECT contract_id, product, status, balance_cents, balance_as_of, source
+		   FROM contracts WHERE customer_id = $1 ORDER BY contract_id`, customerID)
+	if err != nil {
+		return customer.Snapshot{}, err
+	}
+	index := map[string]int{}
+	var ids []string
+	for rows.Next() {
+		var c customer.Contract
+		if err := rows.Scan(&c.ContractID, &c.Product, &c.Status, &c.BalanceCents, &c.BalanceAsOf, &c.Source); err != nil {
+			rows.Close()
+			return customer.Snapshot{}, err
+		}
+		index[c.ContractID] = len(snap.Contracts)
+		ids = append(ids, c.ContractID)
+		snap.Contracts = append(snap.Contracts, c)
+	}
+	if err := rows.Err(); err != nil {
+		return customer.Snapshot{}, err
+	}
+
+	if len(ids) > 0 {
+		drows, err := tx.Query(ctx,
+			`SELECT debt_id, contract_id, amount_cents, days_overdue, as_of
+			   FROM debts WHERE contract_id = ANY($1) ORDER BY debt_id`, ids)
+		if err != nil {
+			return customer.Snapshot{}, err
+		}
+		for drows.Next() {
+			var d customer.Debt
+			var contractID string
+			if err := drows.Scan(&d.DebtID, &contractID, &d.AmountCents, &d.DaysOverdue, &d.AsOf); err != nil {
+				drows.Close()
+				return customer.Snapshot{}, err
+			}
+			i := index[contractID]
+			snap.Contracts[i].Debts = append(snap.Contracts[i].Debts, d)
+		}
+		if err := drows.Err(); err != nil {
+			return customer.Snapshot{}, err
+		}
+	}
+
+	crows, err := tx.Query(ctx,
+		`SELECT condition_id, conditions_version, label, term_months, charges_cents, valid_from, source
+		   FROM renegotiation_conditions WHERE valid_from <= now() ORDER BY term_months, condition_id`)
+	if err != nil {
+		return customer.Snapshot{}, err
+	}
+	for crows.Next() {
+		var c customer.Condition
+		if err := crows.Scan(&c.ConditionID, &c.ConditionsVersion, &c.Label, &c.TermMonths, &c.ChargesCents, &c.ValidFrom, &c.Source); err != nil {
+			crows.Close()
+			return customer.Snapshot{}, err
+		}
+		snap.Conditions = append(snap.Conditions, c)
+	}
+	if err := crows.Err(); err != nil {
+		return customer.Snapshot{}, err
+	}
+	return snap, nil
+}
