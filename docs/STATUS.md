@@ -12,7 +12,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-05 | Python core | 1 | RF-01 | yes | 4/4 | 13/13 | n/a | success | 2026-12-07 3d856cf |
 | RF-06 | RAG | 1 | RF-01 | yes | 3/3 | 10/10 | n/a | success | 2026-12-07 37d7130 |
 | RF-07 | Context Intelligence Worker | 2 | RF-02, RF-05, RF-06 | no | none | none | none | not started | none |
-| RF-08 | Decision Worker | 2 | RF-03, RF-04, RF-05 | no | none | none | none | not started | none |
+| RF-08 | Decision Worker | 2 | RF-03, RF-04, RF-05 | yes | 3/3 | 12/12 | n/a | success | 2026-12-07 d825ebb |
 | RF-09 | API + workflow | 3 | RF-07, RF-08 | no | none | none | none | not started | none |
 | RF-10 | Observability adapters (optional) | 5 | RF-05, RF-07 | no | none | none | none | not started | none |
 | RF-11 | Manager Workspace | 4 | RF-09 | no | none | none | none | not started | none |
@@ -87,6 +87,22 @@ Last run: 2026-12-07, commit 3d856cf (verify cycle 1: success)
 - ✓ AC-12 trace_id sent by Python appears in the Go logs (test_trace_id_reaches_go_logs.py)
 - ✓ AC-13 configuration validated, ruff and mypy --strict pass (test_config.py, test_quality.py)
 Verified: ruff and mypy --strict clean, api/tests 69 passed, tests/foundation 11 passed, security and dependencies gates approved by the owner (hashes matched). Details: docs/features/RF-05-python-core/evaluation.md
+
+### RF-08. Decision Worker
+Last run: 2026-12-07, commit d825ebb (verify-feature, cycle 1)
+- ✓ AC-1 scenario 1 READY then simulation SUCCESS, persisted (test_worker.py::test_ready_calls_readiness_then_simulation_in_order, test_response.py::test_ready_success_response_shape, test_handoff_go_server.py::test_cus001_ready_and_simulation_success)
+- ✓ AC-2 missing capacity gives the capacity topic, no simulation (test_investigation.py::test_missing_capacity_gives_capacity_topic_with_question, test_worker.py::test_not_ready_never_calls_simulation, test_handoff_go_server.py::test_cus002_missing_capacity_gives_capacity_topic)
+- ✓ AC-3 income conflict gives a clarification topic (test_readiness_input.py::test_conflicts_mapped_capped_and_invalid_fields_dropped, test_investigation.py::test_income_contradiction_topic, test_handoff_go_server.py::test_cus003_income_conflict_gives_clarification_topic)
+- ✓ AC-4 stale balance preserved in pending_blockers, next run re-queries (test_investigation.py::test_only_ask_customer_become_topics_others_preserved, test_worker.py::test_second_run_calls_mcp_again, test_handoff_go_server.py::test_cus004_*)
+- ✓ AC-5 unsupported gives HUMAN_REFERRAL, no topics or simulation (test_response.py::test_unsupported_has_referral_and_no_topics, test_worker.py::test_unsupported_and_error_never_call_simulation, test_handoff_go_server.py::test_cus005_unsupported_human_referral)
+- ✓ AC-6 exhaustive routing, MCP failures become controlled failures (test_routing.py, test_worker.py::test_mcp_failure_returns_controlled_failure, ::test_simulation_mcp_failure_keeps_readiness_and_reports_error, test_handoff_go_server.py::test_unlinked_manager_gets_controlled_failure)
+- ✓ AC-7 topic catalog, dedupe, unknown blockers to HUMAN_REVIEW (test_investigation.py)
+- ✓ AC-8 simulation request from state only, result checked against what was sent (test_readiness_input.py, test_simulation.py)
+- ✓ AC-9 response validation RV1..RV7 and fallback (test_response.py::test_validation_rejects_each_violation, test_worker.py::test_invalid_response_after_build_falls_back)
+- ✓ AC-10 decision saved with the state version before return, conflict propagates, real round trip (test_worker.py, test_handoff_go_server.py::test_decision_persisted_and_readable_by_session_repository)
+- ✓ AC-11 events share one trace_id, no text or amounts (test_events.py)
+- ✓ AC-12 only DECISION tools are called (test_worker.py::test_only_decision_tools_are_called)
+Verified: ruff and mypy --strict clean, api/tests 153 passed (8 integration against the real Go server and Postgres), tests 11 passed, security gate approved by the owner (hash matched). Details: docs/features/RF-08-decision-worker/evaluation.md
 
 ### RF-06. RAG
 Last run: 2026-12-07, commit 37d7130 (verify cycle 1: success)
