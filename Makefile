@@ -3,7 +3,7 @@ ENV_FILE ?= .env.local
 export ENV_FILE
 COMPOSE := docker compose --env-file $(ENV_FILE)
 
-.PHONY: up down migrate seed ingest test test-go check live evals ports-check env-check
+.PHONY: up down migrate seed ingest test test-go lint check live evals ports-check env-check
 
 env-check:
 	@test -f $(ENV_FILE) || { echo "Missing $(ENV_FILE): run 'cp .env.example $(ENV_FILE)' and edit it."; exit 1; }
@@ -29,12 +29,15 @@ ingest:
 	@echo "ingest: not implemented until RF-06"
 
 test: env-check
-	cd api && uv run pytest ../tests -q
+	cd api && uv run pytest ../tests -q && uv run pytest tests -q
 
 test-go: env-check
 	bash scripts/test-go.sh
 
-check: test test-go
+lint:
+	cd api && uv run ruff check app tests && uv run mypy --strict app
+
+check: lint test test-go
 
 live: env-check
 	@grep -Eq '^OPENROUTER_API_KEY=.+' $(ENV_FILE) || { echo "OPENROUTER_API_KEY is empty in $(ENV_FILE): 'make live' needs it."; exit 1; }

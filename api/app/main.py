@@ -1,6 +1,7 @@
 """Foundation stub: health endpoint only. The workflow arrives in RF-05..RF-09."""
 import os
 import socket
+from typing import Any
 from urllib.parse import urlparse
 
 from fastapi import FastAPI
@@ -21,7 +22,7 @@ def _db_reachable(database_url: str) -> bool:
 
 
 @app.get("/healthz")
-def healthz():
+def healthz() -> Any:
     if not _db_reachable(os.environ.get("DATABASE_URL", "")):
         return JSONResponse(
             status_code=503,
