@@ -8,7 +8,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-01 | Foundation | 0 | none | yes | 3/3 | 7/7 | n/a | success | 2026-12-07 b4cd543 |
 | RF-02 | MCP get_customer_context | 1 | RF-01 | yes | 3/3 | 8/8 | n/a | success | 2026-12-07 7a89cb5 |
 | RF-03 | MCP validate_decision_readiness | 1 | RF-01, RF-02 | yes | 3/3 | 12/12 | n/a | success | 2026-12-07 0bf49c9 |
-| RF-04 | MCP simulate_renegotiation | 1 | RF-01, RF-02 | yes | 3/3 | 11/11 | n/a | implemented | 2026-12-07 (see criteria) |
+| RF-04 | MCP simulate_renegotiation | 1 | RF-01, RF-02 | yes | 3/3 | 11/11 | n/a | needs human | 2026-12-07 5740ef3 |
 | RF-05 | Python core | 1 | RF-01 | no | none | none | none | not started | none |
 | RF-06 | RAG | 1 | RF-01 | no | none | none | none | not started | none |
 | RF-07 | Context Intelligence Worker | 2 | RF-02, RF-05, RF-06 | no | none | none | none | not started | none |
@@ -57,7 +57,7 @@ Last run: 2026-12-07, commit 0bf49c9
 - ✓ AC-12 both tools listed only when wired, config limit, pool cannot write (mcptools::TestServer_ListsBothTools, ::TestServer_ListsOnlyGetCustomerContext, config::TestLoad_BalanceMaxAge, repository::TestIntegration_PoolCannotWrite)
 
 ### RF-04. MCP simulate_renegotiation
-Last run: 2026-12-07 (implementation commits 7cd8dcd, e27e76c, 569ecf0 + log fields fix)
+Last run: 2026-12-07, commit 5740ef3 (verify cycle 1: needs human, live /mcp run and pytest not completed because the Docker daemon went down)
 - ✓ AC-1 reference case A/B, SUCCESS (simulation::TestCalculate_ReferenceCaseAandB, mcptools::TestSimulateRenegotiation_Cus001_Success, ::TestIntegration_Simulation_Cus001Success)
 - ✓ AC-2 installment rounds up, overflow is an error (simulation::TestCalculate_InstallmentRoundsUp, ::TestCalculate_OverflowIsError)
 - ✓ AC-3 fits_capacity is only an indicator (simulation::TestService_Simulate_NoScenarioExcludedByCapacity)
@@ -69,4 +69,4 @@ Last run: 2026-12-07 (implementation commits 7cd8dcd, e27e76c, 569ecf0 + log fie
 - ✓ AC-9 logs share trace_id, no amounts; DB failure is INTERNAL (mcptools::TestSimulationLogs_ShareTraceIDAndOmitAmounts, ::TestSimulateRenegotiation_DBFailure_ReturnsInternal)
 - ✓ AC-10 money is integer cents, golden file (mcptools::TestSimulateRenegotiation_MoneyIsIntegerCents, ::TestSimulateRenegotiation_Cus001_Success)
 - ✓ AC-11 tools/list exposes three tools; RF-02/RF-03 server tests unchanged (mcptools::TestServer_ListsAllThreeTools, ::TestServer_ListsOnlyGetCustomerContext, ::TestServer_ListsBothTools, repository::TestIntegration_PoolCannotWrite)
-Smoke: compose mcp-server rebuilt, real MCP call for cus-001 returned SUCCESS; logs carry no amounts. Python foundation suite: 11 passed.
+Open: Go suite (vet + integration) passed fresh; the live HTTP run and the Python foundation suite were not completed (soft-fail, Docker down). Re-run verify-feature when Docker is up. Details: docs/features/RF-04-mcp-simulate-renegotiation/evaluation.md
