@@ -260,7 +260,8 @@ func TestSimulationLogs_ShareTraceIDAndOmitAmounts(t *testing.T) {
 	}
 	resp := events[1]
 	if events[0]["event"] != "tool.request" || resp["event"] != "tool.response" || resp["authz"] != "allow" || resp["status"] != "ok" ||
-		resp["simulation_status"] != "SUCCESS" || resp["scenario_count"] != float64(2) {
+		resp["simulation_status"] != "SUCCESS" || resp["scenario_count"] != float64(2) ||
+		resp["conditions_version"] != "v1" || resp["fits_capacity"] != "cond-A:true,cond-B:true" {
 		t.Errorf("first call events: %v / %v", events[0], resp)
 	}
 	if events[3]["authz"] != "deny" || events[3]["error_code"] != "NOT_AUTHORIZED" || events[3]["status"] != "error" {

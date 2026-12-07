@@ -181,7 +181,7 @@ func (d SimulationDeps) handle(ctx context.Context, req *mcp.CallToolRequest) (r
 		logResponse("error", string(apperror.Internal))
 		return ErrorResult(fmt.Errorf("marshal: %w", err), fields.TraceID), nil
 	}
-	// Log-safe: status, scenario count and error codes only; never amounts.
+	// Log-safe: status, versions, scenario count, fits indicators and error codes; never amounts.
 	codes := ""
 	for i, e := range res.Errors {
 		if i > 0 {
@@ -189,9 +189,18 @@ func (d SimulationDeps) handle(ctx context.Context, req *mcp.CallToolRequest) (r
 		}
 		codes += e.Code
 	}
+	fits := ""
+	for i, sc := range res.Scenarios {
+		if i > 0 {
+			fits += ","
+		}
+		fits += fmt.Sprintf("%s:%t", sc.ConditionID, sc.FitsCapacity)
+	}
 	logResponse("ok", "",
 		slog.String("simulation_status", string(res.Status)),
+		slog.String("conditions_version", res.ConditionsVersion),
 		slog.Int("scenario_count", len(res.Scenarios)),
+		slog.String("fits_capacity", fits),
 		slog.String("error_codes", codes),
 	)
 	return &mcp.CallToolResult{
