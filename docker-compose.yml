@@ -1,0 +1,74 @@
+name: agente-itau
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-agente_itau}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env.local}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  mcp-server:
+    build: ./mcp-server
+    environment:
+      DATABASE_URL: postgresql://mcp_ro:${MCP_DB_PASSWORD:?set MCP_DB_PASSWORD in .env.local}@postgres:5432/${POSTGRES_DB:-agente_itau}
+      MCP_INTERNAL_PORT: "8081"
+      BALANCE_MAX_AGE_HOURS: ${BALANCE_MAX_AGE_HOURS:-24}
+    ports:
+      - "${MCP_PORT:-8081}:8081"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8081/healthz >/dev/null"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: ./api
+    environment:
+      DATABASE_URL: postgresql://app_rw:${APP_DB_PASSWORD:?set APP_DB_PASSWORD in .env.local}@postgres:5432/${POSTGRES_DB:-agente_itau}
+      MCP_SERVER_URL: http://mcp-server:8081
+      LLM_PROVIDER: ${LLM_PROVIDER:-openrouter}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://openrouter.ai/api/v1}
+      LLM_MODEL: ${LLM_MODEL:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      LOG_PAYLOADS: ${LOG_PAYLOADS:-false}
+    ports:
+      - "${API_PORT:-8001}:8001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mcp-server:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8001/healthz', timeout=3).status == 200 else 1)"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build: ./web
+    ports:
+      - "${WEB_PORT:-5174}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:80/ >/dev/null"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pgdata:
