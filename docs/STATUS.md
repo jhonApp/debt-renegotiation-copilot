@@ -7,7 +7,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 |---|---|---|---|---|---|---|---|---|---|
 | RF-01 | Foundation | 0 | none | yes | 3/3 | 7/7 | n/a | success | 2026-12-07 b4cd543 |
 | RF-02 | MCP get_customer_context | 1 | RF-01 | yes | 3/3 | 8/8 | n/a | success | 2026-12-07 7a89cb5 |
-| RF-03 | MCP validate_decision_readiness | 1 | RF-01, RF-02 | no | none | none | none | not started | none |
+| RF-03 | MCP validate_decision_readiness | 1 | RF-01, RF-02 | yes | 3/3 | 12/12 | n/a | success | 2026-12-07 0bf49c9 |
 | RF-04 | MCP simulate_renegotiation | 1 | RF-01, RF-02 | no | none | none | none | not started | none |
 | RF-05 | Python core | 1 | RF-01 | no | none | none | none | not started | none |
 | RF-06 | RAG | 1 | RF-01 | no | none | none | none | not started | none |
@@ -41,3 +41,17 @@ Last run: 2026-12-07, commit 7a89cb5
 - ✓ AC-7 server cannot write (repository::TestIntegration_PoolCannotWrite)
 - ✓ AC-8 tools/list exposes only get_customer_context (mcptools::TestServer_ListsOnlyGetCustomerContext)
 
+### RF-03. MCP validate_decision_readiness
+Last run: 2026-12-07, commit 0bf49c9
+- ✓ AC-1 happy path returns READY with all rules PASS (mcptools::TestValidateReadiness_Cus001_Ready, readiness::TestService_Validate_HappyPath, mcptools::TestIntegration_Readiness_Cus001Ready)
+- ✓ AC-2 missing or unconfirmed objective/capacity gives NOT_READY with MISSING_FIELD/ASK_CUSTOMER (readiness::TestR4_R5_ObjectiveAndCapacity, mcptools::TestValidateReadiness_Cus002_MissingCapacity, ::TestIntegration_Readiness_Cus002MissingCapacity)
+- ✓ AC-3 blocking conflict becomes CONTRADICTION/ASK_CUSTOMER (readiness::TestConflicts_BlockingBecomesContradiction, mcptools::TestIntegration_Readiness_Cus003IncomeConflict)
+- ✓ AC-4 stale balance gives STALE_DATA/REFRESH_SYSTEM, boundary in seconds (readiness::TestR2_BalanceAgeBoundary, ::TestService_Validate_StaleBalance, repository::TestIntegration_ReadinessFacts_Cus004Stale, mcptools::TestIntegration_Readiness_Cus004StaleBalance)
+- ✓ AC-5 unsupported journey gives UNSUPPORTED with no blockers (readiness::TestService_Validate_Unsupported, mcptools::TestIntegration_Readiness_Cus005Unsupported)
+- ✓ AC-6 unlinked manager, unknown customer or foreign contract gets NOT_AUTHORIZED (mcptools::TestValidateReadiness_NotLinked_ReturnsNotAuthorized, ::TestValidateReadiness_UnknownCustomer_ReturnsNotAuthorized, ::TestValidateReadiness_ContractOfAnotherCustomer_ReturnsNotAuthorized, ::TestIntegration_Readiness_Mgr002Denied)
+- ✓ AC-7 bad arguments return INVALID_ARGS before any DB call (mcptools::TestValidateReadiness_InvalidArgs)
+- ✓ AC-8 R3 conditions version and ERROR without active conditions (readiness::TestR3_ConditionsVersion, ::TestService_Validate_NoActiveConditions_ReturnsError)
+- ✓ AC-9 R1 contract resolution (readiness::TestR1_ContractResolution)
+- ✓ AC-10 all blockers, fixed precedence, deterministic output (readiness::TestEvaluate_AggregatesAllBlockers, ::TestEvaluate_StatusPrecedence, ::TestEvaluate_Deterministic)
+- ✓ AC-11 same trace_id, rule ids in logs, no content, DB failure is INTERNAL (mcptools::TestValidateReadinessLogs_ShareTraceIDAndOmitContent, ::TestValidateReadiness_DBFailure_ReturnsInternal)
+- ✓ AC-12 both tools listed only when wired, config limit, pool cannot write (mcptools::TestServer_ListsBothTools, ::TestServer_ListsOnlyGetCustomerContext, config::TestLoad_BalanceMaxAge, repository::TestIntegration_PoolCannotWrite)
