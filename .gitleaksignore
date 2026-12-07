@@ -1,0 +1,2 @@
+# False positive: the words "forbidden-key guard" in a spec line matched generic-api-key (no secret).
+cfc3ae53334f77f01e36a5e15fc434867c4498e4:docs/features/RF-06-rag/spec.md:generic-api-key:74
