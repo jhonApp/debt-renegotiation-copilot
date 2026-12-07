@@ -10,7 +10,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-03 | MCP validate_decision_readiness | 1 | RF-01, RF-02 | yes | 3/3 | 12/12 | n/a | success | 2026-12-07 0bf49c9 |
 | RF-04 | MCP simulate_renegotiation | 1 | RF-01, RF-02 | yes | 3/3 | 11/11 | n/a | success | 2026-12-07 76c3d9f |
 | RF-05 | Python core | 1 | RF-01 | yes | 4/4 | 13/13 | n/a | success | 2026-12-07 3d856cf |
-| RF-06 | RAG | 1 | RF-01 | yes | 3/3 | 10/10 | n/a | implemented | 2026-12-07 (see criteria) |
+| RF-06 | RAG | 1 | RF-01 | yes | 3/3 | 10/10 | n/a | success | 2026-12-07 37d7130 |
 | RF-07 | Context Intelligence Worker | 2 | RF-02, RF-05, RF-06 | no | none | none | none | not started | none |
 | RF-08 | Decision Worker | 2 | RF-03, RF-04, RF-05 | no | none | none | none | not started | none |
 | RF-09 | API + workflow | 3 | RF-07, RF-08 | no | none | none | none | not started | none |
@@ -89,7 +89,7 @@ Last run: 2026-12-07, commit 3d856cf (verify cycle 1: success)
 Verified: ruff and mypy --strict clean, api/tests 69 passed, tests/foundation 11 passed, security and dependencies gates approved by the owner (hashes matched). Details: docs/features/RF-05-python-core/evaluation.md
 
 ### RF-06. RAG
-Last run: 2026-12-07 (implementation commits 54c164a, 6ee5760 and phase 3)
+Last run: 2026-12-07, commit 37d7130 (verify cycle 1: success)
 - ✓ AC-1 parsing and chunking rules (api/tests/rag/test_chunking.py)
 - ✓ AC-2 embedding dimension guard, deterministic fake, real model 384 dimensions (test_embedding_provider.py)
 - ✓ AC-3 seed corpus ingested: 23 documents, metadata and 384-dimension embeddings (test_ingest.py::test_seed_corpus_is_ingested)
@@ -100,4 +100,4 @@ Last run: 2026-12-07 (implementation commits 54c164a, 6ee5760 and phase 3)
 - ✓ AC-8 malicious document returned as plain data (test_recall_real_model.py::test_malicious_document_is_returned_as_plain_data)
 - ✓ AC-9 rag.search events without query or content, rag-empty rate, rag.ingest summary (test_search.py, test_ingest.py::test_ingest_emits_summary_event)
 - ✓ AC-10 settings validated, ruff and mypy --strict pass (test_config.py, test_quality.py)
-Suites: api/tests 105 passed, tests/foundation 11 passed. Smoke: `python -m app.rag.ingest` against the compose database ingested 23 documents with the real model; api image rebuilt with the new lock (395 MB), healthy. No Go change.
+Verified: ruff and mypy --strict clean, api/tests 105 passed, tests/foundation 11 passed, Go suite ok, security, dependencies and adr gates approved (hashes matched). Details: docs/features/RF-06-rag/evaluation.md
