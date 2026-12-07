@@ -1,0 +1,30 @@
+{
+  "schema_version": "1",
+  "status": "READY",
+  "context_version": 3,
+  "resolved_contract_id": "ctr-001",
+  "rules": [
+    {
+      "rule_id": "R1",
+      "result": "PASS"
+    },
+    {
+      "rule_id": "R2",
+      "result": "PASS"
+    },
+    {
+      "rule_id": "R3",
+      "result": "PASS"
+    },
+    {
+      "rule_id": "R4",
+      "result": "PASS"
+    },
+    {
+      "rule_id": "R5",
+      "result": "PASS"
+    }
+  ],
+  "blockers": [],
+  "errors": []
+}

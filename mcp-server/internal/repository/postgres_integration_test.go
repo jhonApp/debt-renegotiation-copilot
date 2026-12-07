@@ -4,6 +4,7 @@ package repository
 
 import (
 	"context"
+	"errors"
 	"os"
 	"strings"
 	"testing"
@@ -13,6 +14,7 @@ import (
 
 	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/authz"
 	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/customer"
+	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/readiness"
 )
 
 func newRepo(t *testing.T) *Postgres {
@@ -95,5 +97,50 @@ func TestIntegration_PoolCannotWrite(t *testing.T) {
 		if err == nil || !strings.Contains(err.Error(), "permission denied") {
 			t.Errorf("%q: expected permission denied, got %v", sql, err)
 		}
+	}
+}
+
+func TestIntegration_ReadinessFacts_Cus001(t *testing.T) {
+	f, err := newRepo(t).ReadinessFacts(context.Background(), "cus-001")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !f.JourneySupported || !f.HasActiveConditions || f.ConditionsVersion != "v1" {
+		t.Fatalf("facts: %+v", f)
+	}
+	if len(f.Contracts) != 1 || f.Contracts[0].ContractID != "ctr-001" || f.Contracts[0].Status != "DELINQUENT" {
+		t.Fatalf("contracts: %+v", f.Contracts)
+	}
+	if age := time.Since(f.Contracts[0].BalanceAsOf); age > time.Hour {
+		t.Errorf("cus-001 balance should be fresh (run make seed), age %v", age)
+	}
+}
+
+func TestIntegration_ReadinessFacts_Cus004Stale(t *testing.T) {
+	f, err := newRepo(t).ReadinessFacts(context.Background(), "cus-004")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(f.Contracts) != 1 {
+		t.Fatalf("contracts: %+v", f.Contracts)
+	}
+	if age := time.Since(f.Contracts[0].BalanceAsOf); age < 9*24*time.Hour {
+		t.Errorf("cus-004 balance should be about 10 days old, age %v", age)
+	}
+}
+
+func TestIntegration_ReadinessFacts_Cus005Unsupported(t *testing.T) {
+	f, err := newRepo(t).ReadinessFacts(context.Background(), "cus-005")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if f.JourneySupported {
+		t.Fatalf("cus-005 must have journey_supported=false: %+v", f)
+	}
+}
+
+func TestIntegration_ReadinessFacts_UnknownCustomer(t *testing.T) {
+	if _, err := newRepo(t).ReadinessFacts(context.Background(), "cus-999"); !errors.Is(err, readiness.ErrCustomerNotFound) {
+		t.Fatalf("err = %v", err)
 	}
 }

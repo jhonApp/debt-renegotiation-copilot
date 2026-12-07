@@ -33,3 +33,29 @@ func TestLoad(t *testing.T) {
 		})
 	}
 }
+
+func TestLoad_BalanceMaxAge(t *testing.T) {
+	tests := []struct {
+		name    string
+		value   string
+		want    time.Duration
+		wantErr bool
+	}{
+		{"default", "", 24 * time.Hour, false},
+		{"custom", "48", 48 * time.Hour, false},
+		{"zero", "0", 0, true},
+		{"negative", "-1", 0, true},
+		{"not a number", "1.5", 0, true},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			cfg, err := Load(env(map[string]string{"DATABASE_URL": "postgresql://x", "BALANCE_MAX_AGE_HOURS": tc.value}))
+			if (err != nil) != tc.wantErr {
+				t.Fatalf("err = %v, wantErr %v", err, tc.wantErr)
+			}
+			if err == nil && cfg.BalanceMaxAge != tc.want {
+				t.Fatalf("BalanceMaxAge = %v, want %v", cfg.BalanceMaxAge, tc.want)
+			}
+		})
+	}
+}

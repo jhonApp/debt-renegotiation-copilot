@@ -20,6 +20,7 @@ import (
 	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/customer"
 	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/mcptools"
 	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/obs"
+	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/readiness"
 	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/repository"
 )
 
@@ -58,11 +59,19 @@ func main() {
 	}
 	defer repo.Close()
 
-	server := mcptools.NewServer(mcptools.Deps{
-		Links:   repo,
-		Service: customer.NewService(repo, customer.SystemClock{}),
-		Log:     obs.New(os.Stdout),
-	})
+	log := obs.New(os.Stdout)
+	server := mcptools.NewServer(
+		mcptools.Deps{
+			Links:   repo,
+			Service: customer.NewService(repo, customer.SystemClock{}),
+			Log:     log,
+		},
+		&mcptools.ReadinessDeps{
+			Links:   repo,
+			Service: readiness.NewService(repo, customer.SystemClock{}, cfg.BalanceMaxAge),
+			Log:     log,
+		},
+	)
 	mcpHandler := mcp.NewStreamableHTTPHandler(
 		func(*http.Request) *mcp.Server { return server },
 		&mcp.StreamableHTTPOptions{Stateless: true, JSONResponse: true},
