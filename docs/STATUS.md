@@ -10,7 +10,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-03 | MCP validate_decision_readiness | 1 | RF-01, RF-02 | yes | 3/3 | 12/12 | n/a | success | 2026-12-07 0bf49c9 |
 | RF-04 | MCP simulate_renegotiation | 1 | RF-01, RF-02 | yes | 3/3 | 11/11 | n/a | success | 2026-12-07 76c3d9f |
 | RF-05 | Python core | 1 | RF-01 | yes | 4/4 | 13/13 | n/a | success | 2026-12-07 3d856cf |
-| RF-06 | RAG | 1 | RF-01 | no | none | none | none | not started | none |
+| RF-06 | RAG | 1 | RF-01 | yes | 0/3 | 0/10 | n/a | spec ready | none |
 | RF-07 | Context Intelligence Worker | 2 | RF-02, RF-05, RF-06 | no | none | none | none | not started | none |
 | RF-08 | Decision Worker | 2 | RF-03, RF-04, RF-05 | no | none | none | none | not started | none |
 | RF-09 | API + workflow | 3 | RF-07, RF-08 | no | none | none | none | not started | none |
