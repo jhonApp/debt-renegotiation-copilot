@@ -5,7 +5,15 @@ from __future__ import annotations
 from typing import Any
 from uuid import UUID
 
-from app.contracts import Conflict, Fact, Intent, ValidatedContextState
+from app.contracts import (
+    Blocker,
+    Conflict,
+    Fact,
+    Intent,
+    ReadinessResult,
+    SimulationResult,
+    ValidatedContextState,
+)
 
 SESSION_ID = UUID("5b7f3c1e-0d52-4a8e-9a47-6c2f8b1d9e10")
 CONDITIONS_VERSION = "v1"
@@ -75,3 +83,47 @@ def stale_balance_state(customer_id: str = "cus-004", **over: Any) -> ValidatedC
 
 def unsupported_state(customer_id: str = "cus-005", **over: Any) -> ValidatedContextState:
     return make_state(customer_id, **over)
+
+
+# ------------------------------------------------------------------ scripted tool results
+
+
+def blocker(
+    field: str, rule: str | None = "R5", *, type_: str = "MISSING_FIELD",
+    resolution: str = "ASK_CUSTOMER", detail: str | None = "MISSING",
+) -> Blocker:
+    return Blocker.model_validate({
+        "rule_id": rule, "field": field, "type": type_, "resolution": resolution, "detail": detail,
+    })
+
+
+def readiness_result(
+    status: str = "READY", *, blockers: list[Blocker] | None = None,
+    contract: str | None = "ctr-001", version: int = 4,
+) -> ReadinessResult:
+    return ReadinessResult.model_validate({
+        "schema_version": "1", "status": status, "context_version": version,
+        "resolved_contract_id": contract if status == "READY" or blockers else None,
+        "rules": [], "blockers": [b.model_dump(mode="json") for b in blockers or []],
+        "errors": [],
+    })
+
+
+def simulation_result(
+    status: str = "SUCCESS", *, version: int = 4, contract: str = "ctr-001",
+    objective: str = "REDUCE_INSTALLMENT", conditions: str = CONDITIONS_VERSION,
+) -> SimulationResult:
+    scenarios = [
+        {"condition_id": "cond-A", "label": "A", "term_months": 12, "charges_cents": 90_000,
+         "installment_cents": 165_000, "total_cents": 1_980_000, "fits_capacity": False},
+        {"condition_id": "cond-B", "label": "B", "term_months": 24, "charges_cents": 540_000,
+         "installment_cents": 97_500, "total_cents": 2_340_000, "fits_capacity": True},
+    ] if status == "SUCCESS" else []
+    return SimulationResult.model_validate({
+        "schema_version": "1", "status": status, "context_version": version,
+        "contract_id": contract, "objective": objective, "conditions_version": conditions,
+        "current_conditions_version": conditions if status != "STALE_CONTEXT" else "v2",
+        "balance_cents": 1_800_000, "monthly_capacity_cents": CAPACITY_CENTS,
+        "scenarios": scenarios,
+        "errors": [] if status == "SUCCESS" else [{"code": status, "message": "x"}],
+    })
