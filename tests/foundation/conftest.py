@@ -48,3 +48,13 @@ def psql(env):
         return compose(*args)
 
     return run
+
+
+def bash_executable() -> str:
+    """First bash on PATH that is not the Windows WSL launcher (System32)."""
+    import shutil
+    for directory in os.environ.get("PATH", "").split(os.pathsep):
+        candidate = shutil.which("bash", path=directory)
+        if candidate and "system32" not in candidate.lower():
+            return candidate
+    raise RuntimeError("no usable bash found")
