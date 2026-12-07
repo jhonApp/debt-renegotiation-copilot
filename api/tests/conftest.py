@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -37,3 +38,13 @@ def env_file_values() -> dict[str, str]:
 @pytest.fixture
 def fixed_now() -> datetime:
     return FIXED_NOW
+
+
+# psycopg async cannot run on the Windows ProactorEventLoop (the Linux CI is unaffected).
+if sys.platform == "win32":
+    import asyncio
+    import warnings
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", DeprecationWarning)
+        asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
