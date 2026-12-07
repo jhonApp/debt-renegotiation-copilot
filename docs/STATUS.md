@@ -12,7 +12,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-05 | Python core | 1 | RF-01 | yes | 4/4 | 13/13 | n/a | success | 2026-12-07 3d856cf |
 | RF-06 | RAG | 1 | RF-01 | no | none | none | none | not started | none |
 | RF-07 | Context Intelligence Worker | 2 | RF-02, RF-05, RF-06 | no | none | none | none | not started | none |
-| RF-08 | Decision Worker | 2 | RF-03, RF-04, RF-05 | yes | 2/3 | 0/12 | n/a | in progress | none |
+| RF-08 | Decision Worker | 2 | RF-03, RF-04, RF-05 | yes | 3/3 | 0/12 | n/a | in progress | none |
 | RF-09 | API + workflow | 3 | RF-07, RF-08 | no | none | none | none | not started | none |
 | RF-10 | Observability adapters (optional) | 5 | RF-05, RF-07 | no | none | none | none | not started | none |
 | RF-11 | Manager Workspace | 4 | RF-09 | no | none | none | none | not started | none |
