@@ -117,7 +117,7 @@ def consolidate(inp: ConsolidateInput) -> ValidatedContextState:
         gaps=[Gap(field=name) for name in REQUIRED_FIELDS if name not in confirmed],  # (6)
         sources=Sources(
             mcp_as_of=inp.mcp_retrieved_at if mcp_ok else inp.loaded.sources.mcp_as_of,
-            rag_doc_ids=list(inp.kept_doc_ids),
+            rag_doc_ids=list(dict.fromkeys(inp.kept_doc_ids)),  # one id per document
         ),  # (7)
         analysis_status=inp.status,  # (8)
     )
