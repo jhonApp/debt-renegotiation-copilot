@@ -15,6 +15,7 @@ import (
 	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/authz"
 	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/customer"
 	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/readiness"
+	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/simulation"
 )
 
 func newRepo(t *testing.T) *Postgres {
@@ -142,5 +143,47 @@ func TestIntegration_ReadinessFacts_Cus005Unsupported(t *testing.T) {
 func TestIntegration_ReadinessFacts_UnknownCustomer(t *testing.T) {
 	if _, err := newRepo(t).ReadinessFacts(context.Background(), "cus-999"); !errors.Is(err, readiness.ErrCustomerNotFound) {
 		t.Fatalf("err = %v", err)
+	}
+}
+
+func TestIntegration_SimulationFacts_Cus001(t *testing.T) {
+	f, err := newRepo(t).SimulationFacts(context.Background(), "cus-001", "ctr-001")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !f.JourneySupported || f.Contract.ContractID != "ctr-001" || f.Contract.BalanceCents != 1800000 || f.Contract.Status != "DELINQUENT" {
+		t.Fatalf("facts: %+v", f)
+	}
+	if f.ConditionsVersion != "v1" || len(f.Conditions) != 2 {
+		t.Fatalf("conditions: %q %+v", f.ConditionsVersion, f.Conditions)
+	}
+	a, b := f.Conditions[0], f.Conditions[1]
+	if a.ConditionID != "cond-A" || a.TermMonths != 12 || a.ChargesCents != 180000 ||
+		b.ConditionID != "cond-B" || b.TermMonths != 24 || b.ChargesCents != 540000 {
+		t.Fatalf("conditions must be ordered by term: %+v", f.Conditions)
+	}
+}
+
+func TestIntegration_SimulationFacts_Cus004Stale(t *testing.T) {
+	f, err := newRepo(t).SimulationFacts(context.Background(), "cus-004", "ctr-004")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if age := time.Since(f.Contract.BalanceAsOf); age < 9*24*time.Hour {
+		t.Errorf("cus-004 balance should be about 10 days old, age %v", age)
+	}
+}
+
+func TestIntegration_SimulationFacts_ForeignContract(t *testing.T) {
+	repo := newRepo(t)
+	ctx := context.Background()
+	if _, err := repo.SimulationFacts(ctx, "cus-001", "ctr-002"); !errors.Is(err, simulation.ErrContractNotOwned) {
+		t.Fatalf("a contract of another customer: err = %v", err)
+	}
+	if _, err := repo.SimulationFacts(ctx, "cus-001", "ctr-999"); !errors.Is(err, simulation.ErrContractNotOwned) {
+		t.Fatalf("an unknown contract: err = %v", err)
+	}
+	if _, err := repo.SimulationFacts(ctx, "cus-999", "ctr-001"); !errors.Is(err, simulation.ErrCustomerNotFound) {
+		t.Fatalf("an unknown customer: err = %v", err)
 	}
 }
