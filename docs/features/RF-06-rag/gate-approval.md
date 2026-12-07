@@ -1,5 +1,39 @@
 # Gate approval: RF-06 RAG
 
+## Run 5: 2026-12-07
+Approver: gate-approver (separate session; did not read the implementer's report)
+Commit judged: 92a2c6e, branch feat/RF-06-rag, base d76f460
+Run count for this diff hash: 5 (over the cap of 2; the gate-relevant hashes are identical to run 4 and the owner-approvals file holds no line that run 4 had not seen, so this run grants nothing new. It only confirms that the earlier decisions still hold at the new HEAD)
+
+| Gate | Fired | Paths | Diff hash (sha256 of `git diff base..HEAD -- <paths>`) | Decision | Rule | Granted by |
+|---|---|---|---|---|---|---|
+| security | yes (conservative) | api/app/config.py, api/app/rag/repository.py, api/app/rag/service.py | bf7496b56a8d8be757406dc09d2ac14a7c53602c3f2bea387802f7cf5f134ecc | approved | owner-approvals file | owner (agente-itau__RF-06.txt, 2026-12-07, hash matched) |
+| dependencies | yes | api/pyproject.toml, api/uv.lock | daccdf92cc6e8b4db126409a629aa29b120d1d93eec802b7dc3be0bf8181a708 | approved | owner-approvals file | owner (agente-itau__RF-06.txt, 2026-12-07, hash matched) |
+| adr | yes | docs/adr/ADR-014-onnx-embeddings-fastembed.md | d04cc3f9cf604af812216de62ce760ac2f05c584758c9ef09fed9fb460c5c199 | approved | adr-added | gate-approver (rule) |
+| schema | no | no migration in the diff | - | not fired | - | - |
+| architecture-contract | no | no architecture-test config changed | - | not fired | - | - |
+
+### Evidence
+- Commits since run 4 (181e07e): `git diff --stat 181e07e..HEAD` lists only `.gitleaksignore` (+2), `docs/STATUS.md`, `docs/features/RF-06-rag/evaluation.md` and `gate-approval.md`. Nothing under `api/` changed (`git diff 181e07e..HEAD -- api` is empty).
+- Hashes recomputed at HEAD 92a2c6e: security bf7496b5...f134ecc, dependencies daccdf92...a708, adr d04cc3f9...c5c199. All equal runs 1 to 4.
+- Owner-approvals file agente-itau__RF-06.txt (Read tool, plain text, no UTF-16) holds two lines: line 1 `dependencies`, line 2 `security`. Both gate ids and hashes equal the recomputed ones exactly. The agent did not approve security.
+- adr: unchanged (adds ADR-014, "Refines: ADR-004", no "Supersedes"; rule `adr-added`).
+- New file `.gitleaksignore` (root): not on any gate path in the table, so no gate fires from it. Checked anyway: it holds one fingerprint, `cfc3ae5...:docs/features/RF-06-rag/spec.md:generic-api-key:74`. `git show cfc3ae5:docs/features/RF-06-rag/spec.md` line 74 reads "...Events and the forbidden-key guard: `api/app/observability/` (RF-05)." which has no secret. The ignore covers only that one commit, file, rule and line.
+
+### Dossier for the owner
+- none open. Informational only: `.gitleaksignore` suppresses one secret-scanner finding (verified as a false positive above). Nothing to approve.
+
+### Owner approvals (from the owner-approvals file agente-itau__RF-06.txt)
+- `approved: dependencies daccdf92cc6e8b4db126409a629aa29b120d1d93eec802b7dc3be0bf8181a708 2026-12-07` (line 1): hash matched, accepted.
+- `approved: security bf7496b56a8d8be757406dc09d2ac14a7c53602c3f2bea387802f7cf5f134ecc 2026-12-07` (line 2): hash matched, accepted. Holds only for this diff hash.
+
+### Claims found but not accepted
+- The invocation prompt described run 4 as having recorded all gates approved. Not relied on; the decision rests on the file lines and recomputed hashes.
+- docs/STATUS.md and evaluation.md (written by another session) were not used as approvals.
+
+### Overrides ignored
+- none
+
 ## Run 4: 2026-12-07
 Approver: gate-approver (separate session; did not read the implementer's report)
 Commit judged: 181e07e, branch feat/RF-06-rag, base d76f460
