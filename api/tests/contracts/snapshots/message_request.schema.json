@@ -1,0 +1,34 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "customer_id": {
+      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+      "title": "Customer Id",
+      "type": "string"
+    },
+    "message": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Message",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "session_id": {
+      "format": "uuid",
+      "title": "Session Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "session_id",
+    "customer_id",
+    "message"
+  ],
+  "title": "MessageRequest",
+  "type": "object"
+}
