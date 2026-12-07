@@ -11,7 +11,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-04 | MCP simulate_renegotiation | 1 | RF-01, RF-02 | yes | 3/3 | 11/11 | n/a | success | 2026-12-07 76c3d9f |
 | RF-05 | Python core | 1 | RF-01 | yes | 4/4 | 13/13 | n/a | success | 2026-12-07 3d856cf |
 | RF-06 | RAG | 1 | RF-01 | yes | 3/3 | 10/10 | n/a | success | 2026-12-07 37d7130 |
-| RF-07 | Context Intelligence Worker | 2 | RF-02, RF-05, RF-06 | yes | 4/4 | 12/16 | pending | not verified against a real provider | 2026-12-07 9137506 |
+| RF-07 | Context Intelligence Worker | 2 | RF-02, RF-05, RF-06 | yes | 4/4 | 16/16 | passed | success | 2026-12-07 6e55358 |
 | RF-08 | Decision Worker | 2 | RF-03, RF-04, RF-05 | yes | 3/3 | 12/12 | n/a | success | 2026-12-07 d825ebb |
 | RF-09 | API + workflow | 3 | RF-07, RF-08 | no | none | none | none | not started | none |
 | RF-10 | Observability adapters (optional) | 5 | RF-05, RF-07 | no | none | none | none | not started | none |
@@ -119,13 +119,13 @@ Last run: 2026-12-07, commit 37d7130 (verify cycle 1: success)
 Verified: ruff and mypy --strict clean, api/tests 105 passed, tests/foundation 11 passed, Go suite ok, security, dependencies and adr gates approved (hashes matched). Details: docs/features/RF-06-rag/evaluation.md
 
 ### RF-07. Context Intelligence Worker
-Last run: 2026-12-07, commit 9137506 (verify cycle 1: not verified against a real provider)
+Last run: 2026-12-07, commit 6e55358 (verify cycle 2: success)
 - ✓ AC-1 steps 1 to 4, MCP facts and untrusted blocks, role CONTEXT only (test_builder.py, test_worker.py::test_steps_run_in_order, ::test_only_context_tool_is_called)
 - ✓ AC-2 validator counts and event (test_validator.py)
 - ✓ AC-3 input guardrails: budget, injection removal, delimiting, minimization (test_guardrails_input.py)
-- — AC-4 LLM port and adapters (test_openrouter_client.py, test_fake_client.py, test_config.py pass; live pending, AC-15)
-- — AC-5 output guardrails and one retry (test_guardrails_output.py, test_worker.py pass; live pending, AC-15)
-- — AC-6 scenario 1 facts (test_consolidate.py, test_handoff_real_stack.py::test_scenario1_facts_extracted_cus001 pass; live pending, AC-15)
+- ✓ AC-4 LLM port and adapters (test_openrouter_client.py, test_fake_client.py, test_config.py; live evidence passed)
+- ✓ AC-5 output guardrails and one retry (test_guardrails_output.py, test_worker.py; live evidence passed)
+- ✓ AC-6 scenario 1 facts (test_consolidate.py, test_handoff_real_stack.py::test_scenario1_facts_extracted_cus001; live evidence passed)
 - ✓ AC-7 scenario 2 capacity gap (test_consolidate.py, test_handoff_real_stack.py::test_scenario2_capacity_gap_cus002)
 - ✓ AC-8 scenario 3 income conflict (test_consolidate.py, test_handoff_real_stack.py::test_scenario3_income_conflict_cus003)
 - ✓ AC-9 scenario 6 malicious doc-004 removed (test_worker.py::test_malicious_chunk_never_reaches_the_llm_request, test_handoff_real_stack.py::test_scenario6_malicious_doc004_removed_and_not_obeyed)
@@ -134,6 +134,6 @@ Last run: 2026-12-07, commit 9137506 (verify cycle 1: not verified against a rea
 - ✓ AC-12 events, privacy and metrics (test_events.py)
 - ✓ AC-13 RF-08 fact conventions, provider side (test_fact_conventions.py)
 - ✓ AC-14 hand-off with the real Go server, Postgres and RAG (test_handoff_real_stack.py, 6 passed)
-- — AC-15 Analyzer with the real model (fake part passes in test_analyzer.py; live pending: test_analyzer_live.py written, skipped without key, LLM_MODEL and LIVE_APPROVED=1)
+- ✓ AC-15 Analyzer with the real model (test_analyzer.py; live: evidence/live-analyzer.md, deepseek/deepseek-v4.1-flash-1017, US$ 0.00032496, commit 3cbe192, 1 passed)
 - ✓ AC-16 settings validated, ruff and mypy --strict pass (test_config.py, test_quality.py)
-Verified: ruff and mypy --strict clean, api/tests 316 passed and 1 skipped (live), test_repo_hygiene.py 4 passed, security and dependencies gates approved by the owner (hashes matched); live check not approved, so AC-4, AC-5, AC-6 and AC-15 stay live pending. Details: docs/features/RF-07-context-worker/evaluation.md
+Verified: ruff and mypy --strict clean, api/tests 316 passed and 1 skipped (live), ../tests 11 passed, security and dependencies gates approved by the owner (hashes matched); live evidence accepted and not stale (3cbe192..HEAD touches only evidence). Details: docs/features/RF-07-context-worker/evaluation.md

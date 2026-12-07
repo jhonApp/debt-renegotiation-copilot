@@ -1,5 +1,51 @@
 # Evaluation: RF-07 Context Intelligence Worker
 
+## Cycle 2 of 4: success
+Date: 2026-12-07
+Commit evaluated: 6e55358, branch feat/RF-07-context-worker, base 89b3912
+Judging: model-assisted (complex feature, a live check, fired gates)
+Overrides: none. I did not run the live check and did not read any key; I judged the owner's committed evidence.
+
+### Deterministic checks
+| Check | Result | Evidence |
+|---|---|---|
+| Full suite (lint, typecheck, tests) | pass | `ruff check app tests` clean; `mypy --strict app` clean (49 files); `api/tests`: 316 passed, 1 skipped (the live test, opt-in), exit 0; `../tests`: 11 passed. Run serially; uv is not installed here, so a throwaway venv was built from pyproject.toml |
+| Named tests exist and ran | pass | No code or test file changed since cycle 1 (see staleness check); same 316 passed, the only skip is the live-tier test |
+| Test diff against the base | pass | No test file changed since cycle 1 |
+| Architecture contracts | pass | Not touched |
+| Component Overview | pass | No code change since 9137506 |
+| Live evidence | pass | evidence/live-analyzer.md: model `deepseek/deepseek-v4.1-flash-1017`, date 2026-12-07, cost US$ 0.00032496 (cap US$ 0.05), commit 3cbe192, 1 passed, shortened output present, no key or token string (grep for sk-, Bearer, api_key found nothing) |
+
+Staleness check: `git diff --name-only 3cbe192..HEAD` lists only the evidence file. Since 9137506 (cycle 1) only STATUS.md, evaluation.md, the gate record and the evidence file changed, so the analyzer, prompt, guardrails and adapter are the code the live run exercised.
+
+### Criteria
+- ✓ AC-1 to AC-3 (unchanged, tests pass)
+- ✓ AC-4 LLM port and adapters (fake tests pass; live: OpenRouter adapter answered in `json_schema` mode, tokens 1040/176)
+- ✓ AC-5 output guardrails and retry (fake tests assert each rejection code; live: guardrails accepted the real model output)
+- ✓ AC-6 scenario 1 facts (fake and real-stack tests pass; live: monthly_payment_capacity = 120000 integer cents, intent REDUCE_INSTALLMENT)
+- ✓ AC-7 to AC-14 (unchanged, tests pass)
+- ✓ AC-15 Analyzer with the real model (live test passed once: valid AnalysisOutput, value found in text, tokens reported, cost above zero and within cap, no exact text asserted)
+- ✓ AC-16 settings and quality (ruff, mypy --strict, test_config.py, test_quality.py)
+
+### Application run
+- No HTTP route, page, migration or CLI in RF-07 (verification script not applicable). Same as cycle 1.
+
+### Gates
+- security: fired; approved by the owner on 2026-12-07 (gate record run 2). Recomputed hash over the recorded paths equals 1ef107ec...0714.
+- dependencies: fired; approved by the owner on 2026-12-07 (gate record run 2). Recomputed hash equals d2e50726...335f.
+- schema, adr, architecture-contract: not fired.
+
+### Findings
+None.
+
+### Soft-fails
+None.
+
+### What I did not verify
+- I did not re-run the live check; the evidence is the owner's run, checked for fields, staleness and absence of a key. It proves one input, not the other three analyzer scenarios (fake tests only).
+- Extraction quality over many cases (RF-12 evals); the RF-07 to RF-08 hand-off (RF-09).
+- Go suite, `test_stack_smoke.py`, `test_db_schema.py`: no Go, migration, seed or compose change in the diff.
+
 ## Cycle 1 of 4: not verified against a real provider
 Date: 2026-12-07
 Commit evaluated: 9137506, branch feat/RF-07-context-worker, base 89b3912
