@@ -63,6 +63,16 @@ def mcp_error_rate(events: list[Event]) -> dict[str, dict[str, Any]]:
     }
 
 
+def rag_empty_rate(events: list[Event]) -> dict[str, Any]:
+    searches = [e for e in events if e.event == "rag.search" and e.status == "ok"]
+    empty = sum(1 for e in searches if e.data.get("empty") is True)
+    return {
+        "searches": len(searches),
+        "empty": empty,
+        "empty_rate": empty / len(searches) if searches else 0.0,
+    }
+
+
 def lock_conflicts(events: list[Event]) -> int:
     return sum(1 for e in events if e.event == "session.save" and e.data.get("conflict") is True)
 
@@ -75,5 +85,6 @@ def compute_metrics(store: InMemoryRunStore) -> dict[str, Any]:
         "step_latency": step_latency(events),
         "mcp_error_rate": mcp_error_rate(events),
         "lock_conflicts": lock_conflicts(events),
+        "rag_empty_rate": rag_empty_rate(events),
         "dropped_keys": sum(e.dropped_keys for e in events),
     }
