@@ -7,7 +7,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 |---|---|---|---|---|---|---|---|---|---|
 | RF-01 | Foundation | 0 | none | yes | 3/3 | 7/7 | n/a | success | 2026-12-07 b4cd543 |
 | RF-02 | MCP get_customer_context | 1 | RF-01 | yes | 3/3 | 8/8 | n/a | success | 2026-12-07 7a89cb5 |
-| RF-03 | MCP validate_decision_readiness | 1 | RF-01, RF-02 | yes | 3/3 | 12/12 | n/a | implemented | 2026-12-07 9c7ab13 |
+| RF-03 | MCP validate_decision_readiness | 1 | RF-01, RF-02 | yes | 3/3 | 12/12 | n/a | success | 2026-12-07 0bf49c9 |
 | RF-04 | MCP simulate_renegotiation | 1 | RF-01, RF-02 | no | none | none | none | not started | none |
 | RF-05 | Python core | 1 | RF-01 | no | none | none | none | not started | none |
 | RF-06 | RAG | 1 | RF-01 | no | none | none | none | not started | none |
@@ -42,7 +42,7 @@ Last run: 2026-12-07, commit 7a89cb5
 - ✓ AC-8 tools/list exposes only get_customer_context (mcptools::TestServer_ListsOnlyGetCustomerContext)
 
 ### RF-03. MCP validate_decision_readiness
-Last run: 2026-12-07, commit 9c7ab13
+Last run: 2026-12-07, commit 0bf49c9
 - ✓ AC-1 happy path returns READY with all rules PASS (mcptools::TestValidateReadiness_Cus001_Ready, readiness::TestService_Validate_HappyPath, mcptools::TestIntegration_Readiness_Cus001Ready)
 - ✓ AC-2 missing or unconfirmed objective/capacity gives NOT_READY with MISSING_FIELD/ASK_CUSTOMER (readiness::TestR4_R5_ObjectiveAndCapacity, mcptools::TestValidateReadiness_Cus002_MissingCapacity, ::TestIntegration_Readiness_Cus002MissingCapacity)
 - ✓ AC-3 blocking conflict becomes CONTRADICTION/ASK_CUSTOMER (readiness::TestConflicts_BlockingBecomesContradiction, mcptools::TestIntegration_Readiness_Cus003IncomeConflict)
