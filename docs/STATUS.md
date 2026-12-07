@@ -9,7 +9,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-02 | MCP get_customer_context | 1 | RF-01 | yes | 3/3 | 8/8 | n/a | success | 2026-12-07 7a89cb5 |
 | RF-03 | MCP validate_decision_readiness | 1 | RF-01, RF-02 | yes | 3/3 | 12/12 | n/a | success | 2026-12-07 0bf49c9 |
 | RF-04 | MCP simulate_renegotiation | 1 | RF-01, RF-02 | yes | 3/3 | 11/11 | n/a | success | 2026-12-07 76c3d9f |
-| RF-05 | Python core | 1 | RF-01 | no | none | none | none | not started | none |
+| RF-05 | Python core | 1 | RF-01 | yes | 4/4 | 13/13 | n/a | success | 2026-12-07 3d856cf |
 | RF-06 | RAG | 1 | RF-01 | no | none | none | none | not started | none |
 | RF-07 | Context Intelligence Worker | 2 | RF-02, RF-05, RF-06 | no | none | none | none | not started | none |
 | RF-08 | Decision Worker | 2 | RF-03, RF-04, RF-05 | no | none | none | none | not started | none |
@@ -70,3 +70,20 @@ Last run: 2026-12-07, commit 76c3d9f (verify cycle 2: success)
 - ✓ AC-10 money is integer cents, golden file (mcptools::TestSimulateRenegotiation_MoneyIsIntegerCents, ::TestSimulateRenegotiation_Cus001_Success)
 - ✓ AC-11 tools/list exposes three tools; RF-02/RF-03 server tests unchanged (mcptools::TestServer_ListsAllThreeTools, ::TestServer_ListsOnlyGetCustomerContext, ::TestServer_ListsBothTools, repository::TestIntegration_PoolCannotWrite)
 Verified: Go suite (vet + integration) passed, live /mcp call returned the expected SUCCESS, STALE_CONTEXT and NOT_AUTHORIZED, Python foundation suite 11 passed. Details: docs/features/RF-04-mcp-simulate-renegotiation/evaluation.md
+
+### RF-05. Python core
+Last run: 2026-12-07, commit 3d856cf (verify cycle 1: success)
+- ✓ AC-1 contracts validate and reject (api/tests/contracts/test_contracts.py: test_message_request_limits, test_models_are_frozen, test_money_fields_reject_floats_and_bools, test_analysis_output_requires_evidence_refs, test_decision_response_simulation_requires_ready, test_decision_response_versions_must_match, test_contract_json_schema_snapshots)
+- ✓ AC-2 Go golden JSON of the three tools parses, unknown field rejected (test_go_golden_fixtures.py)
+- ✓ AC-3 new session v0, first save v1, round trip, decision saved (test_session_repository.py)
+- ✓ AC-4 optimistic lock: stale version conflicts, concurrent writers, concurrent first insert (test_session_repository.py)
+- ✓ AC-5 session of another customer rejected (test_load_rejects_session_of_another_customer)
+- ✓ AC-6 allowlist per role, TOOL_NOT_ALLOWED before I/O (test_allowlist.py, test_client.py::test_disallowed_tool_raises_before_network)
+- ✓ AC-7 arguments validated, ids injected from CallContext (test_client.py)
+- ✓ AC-8 bounded retries, domain errors not retried, error mapping, CONTRACT_VIOLATION (test_client.py)
+- ✓ AC-9 real Go server: context, unauthorized, readiness READY, simulation A/B (test_client_against_go_server.py)
+- ✓ AC-10 events share trace_id and common fields, valid JSON lines, forbidden keys dropped (test_observer.py)
+- ✓ AC-11 store keeps 200 runs, queries, metrics (test_store.py)
+- ✓ AC-12 trace_id sent by Python appears in the Go logs (test_trace_id_reaches_go_logs.py)
+- ✓ AC-13 configuration validated, ruff and mypy --strict pass (test_config.py, test_quality.py)
+Verified: ruff and mypy --strict clean, api/tests 69 passed, tests/foundation 11 passed, security and dependencies gates approved by the owner (hashes matched). Details: docs/features/RF-05-python-core/evaluation.md
