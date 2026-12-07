@@ -1,0 +1,1 @@
+{"schema_version":"1","intent":{"type":"REDUCE_INSTALLMENT","evidence_refs":["msg-1"]},"facts":[{"field":"monthly_payment_capacity","value":120000,"evidence_refs":["msg-1"]}],"hypotheses":[],"conflicts":[]}
