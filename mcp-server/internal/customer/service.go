@@ -5,7 +5,7 @@ import (
 	"errors"
 	"time"
 
-	"agente-itau/mcp-server/internal/apperror"
+	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/apperror"
 )
 
 // ErrNotFound is returned by a Repository when the customer does not exist.

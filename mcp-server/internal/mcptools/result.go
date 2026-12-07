@@ -6,7 +6,7 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"agente-itau/mcp-server/internal/apperror"
+	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/apperror"
 )
 
 // ErrorBody is the JSON carried by every domain error result.

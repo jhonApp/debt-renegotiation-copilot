@@ -16,11 +16,11 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"agente-itau/mcp-server/internal/config"
-	"agente-itau/mcp-server/internal/customer"
-	"agente-itau/mcp-server/internal/mcptools"
-	"agente-itau/mcp-server/internal/obs"
-	"agente-itau/mcp-server/internal/repository"
+	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/config"
+	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/customer"
+	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/mcptools"
+	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/obs"
+	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/repository"
 )
 
 // dbReachable checks TCP reachability of DATABASE_URL (the pool itself connects lazily).

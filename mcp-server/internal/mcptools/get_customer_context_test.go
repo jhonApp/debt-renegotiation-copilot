@@ -13,9 +13,9 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"agente-itau/mcp-server/internal/apperror"
-	"agente-itau/mcp-server/internal/customer"
-	"agente-itau/mcp-server/internal/obs"
+	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/apperror"
+	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/customer"
+	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/obs"
 )
 
 func TestErrorResult_Shape(t *testing.T) {

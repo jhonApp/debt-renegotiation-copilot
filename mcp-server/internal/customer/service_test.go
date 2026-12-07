@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"agente-itau/mcp-server/internal/apperror"
+	"github.com/jhonApp/debt-renegotiation-copilot/mcp-server/internal/apperror"
 )
 
 type fixedClock struct{ t time.Time }

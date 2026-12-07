@@ -6,7 +6,7 @@ from urllib.parse import urlparse
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 
-app = FastAPI(title="agente-itau api", version="0.0.0")
+app = FastAPI(title="debt-renegotiation-copilot api", version="0.0.0")
 
 
 def _db_reachable(database_url: str) -> bool:
