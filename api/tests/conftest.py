@@ -48,3 +48,24 @@ if sys.platform == "win32":
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", DeprecationWarning)
         asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+
+
+@pytest.fixture
+async def db_conn(env_file_values: dict[str, str]):  # type: ignore[no-untyped-def]
+    """A direct autocommit connection (role app_rw) to inspect and clean `knowledge_chunks`."""
+    import psycopg
+
+    async with await psycopg.AsyncConnection.connect(
+        env_file_values["DATABASE_URL"], autocommit=True
+    ) as conn:
+        yield conn
+
+
+@pytest.fixture
+def corpus_dir():  # type: ignore[no-untyped-def]
+    """A private temporary folder (the shared pytest temp root is not writable on every machine)."""
+    import tempfile
+    from pathlib import Path
+
+    with tempfile.TemporaryDirectory(prefix="rag-corpus-") as name:
+        yield Path(name)

@@ -47,3 +47,24 @@ def test_invalid_values_raise(env: dict[str, str]) -> None:
     with pytest.raises(ConfigError) as info:
         load_settings(env)
     assert "secret-pw" not in str(info.value)
+
+
+def test_rag_settings_defaults() -> None:
+    s = load_settings({"DATABASE_URL": DB})
+    assert s.embedding_model == "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+    assert s.embedding_cache_dir is None and s.rag_top_k == 3
+    custom = load_settings({
+        "DATABASE_URL": DB, "EMBEDDING_MODEL": "other/model", "EMBEDDING_CACHE_DIR": "/tmp/m",
+        "RAG_TOP_K": "5",
+    })
+    assert (custom.embedding_model, custom.embedding_cache_dir, custom.rag_top_k) == (
+        "other/model", "/tmp/m", 5,
+    )
+    assert load_settings({"DATABASE_URL": DB, "EMBEDDING_CACHE_DIR": "  "}).embedding_cache_dir is None
+
+
+@pytest.mark.parametrize("value", ["0", "11", "-1", "abc", "2.5"])
+def test_invalid_rag_settings_raise(value: str) -> None:
+    with pytest.raises(ConfigError) as info:
+        load_settings({"DATABASE_URL": DB, "RAG_TOP_K": value})
+    assert "RAG_TOP_K" in str(info.value)
