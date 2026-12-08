@@ -16,7 +16,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-09 | API + workflow | 3 | RF-07, RF-08 | yes | 4/4 | 15/19 | failed | failed evaluation | 2026-12-08 b756c33 |
 | RF-10 | Observability adapters (optional) | 5 | RF-05, RF-07 | no | none | none | none | not started | none |
 | RF-11 | Manager Workspace | 4 | RF-09 | no | none | none | none | not started | none |
-| RF-12 | Evals | 4 | RF-06, RF-07 | no | none | none | none | not started | none |
+| RF-12 | Evals | 4 | RF-06, RF-07 | yes | 4/4 | 13/13 | passed | success | 2026-12-08 aa04f0b |
 
 ## Criteria
 
@@ -160,3 +160,20 @@ Last run: 2026-12-08, commit b756c33 (cycle 2)
 - ✗ AC-18 live check, six scenarios with the real model (ran, 1 passed, US$ 0.0017936; scenario 1 did not reach the expected READY, the test only reports that difference)
 - ✓ AC-19 configuration, packaging and quality (test_config.py, test_repo_hygiene.py, test_live_target.py, test_graph.py::test_langgraph_is_importable, test_quality.py)
 Verified: ruff and mypy --strict clean, api/tests 424 passed and 2 skipped (live), ../tests 12 passed, security and dependencies gates approved by the owner (hashes matched, recomputed in cycle 2). Live evidence accepted (not stale, only docs changed since 06f6bd6) but AC-1 and AC-18 are unmet: scenario 1 did not reach READY with the real model; AC-4 and AC-11 live parts unknown. Rework or owner spec decision needed; RF-10 observability hand-off (build_observer, wrap_llm, set_trace_context) not wired yet, expected. Details: docs/features/RF-09-api-workflow/evaluation.md
+
+### RF-12. Evals
+Last run: 2026-12-08, commit aa04f0b (verify-feature, cycle 2)
+- ✓ AC-1 dataset loads and validates, held-out hash (test_eval_dataset.py, 10 passed)
+- ✓ AC-2 graders 1 and 2 (test_eval_graders.py)
+- ✓ AC-3 graders 3, 4 and 5 (test_eval_graders.py)
+- ✓ AC-4 metric definitions, splits, null denominators (test_eval_metrics.py)
+- ✓ AC-5 hand-off RF-07: real ContextWorker with recorded outputs (test_eval_runner_fake.py)
+- ✓ AC-6 recorded defects fail the graders (test_eval_runner_fake.py)
+- ✓ AC-7 hand-off RF-06: real RagService over pgvector (test_eval_rag.py, 4 passed)
+- ✓ AC-8 flow metrics and deferred list (test_eval_metrics.py, test_eval_report.py)
+- ✓ AC-9 reports and baseline rules (test_eval_report.py, test_eval_cli.py)
+- ✓ AC-10 real-mode safety: fake half passes; live run within the US$0.25 cap (US$0.0313), no key in reports
+- ✓ AC-11 make evals works without a key (test_eval_cli.py)
+- ✓ AC-12 ruff and mypy --strict over app, tests, evals; files under 400 lines (test_quality.py, test_eval_cli.py)
+- ✓ AC-13 live baseline committed (deepseek/deepseek-v4.1-flash-1017, ctx-analyzer-v1, dataset 1, k 3); live test passed per evidence
+Verified: ruff and mypy --strict (app, evals) clean, api/tests 377 passed and 2 skipped (live), ../tests 11 passed, nothing changed under api/app, security gate approved by the owner (hash matched). Live evidence accepted (ran at c885b39; c885b39..HEAD touches only evidence and baseline reports); baseline numbers match baseline.json; security gate hash unchanged. Details: docs/features/RF-12-evals/evaluation.md

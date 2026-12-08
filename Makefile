@@ -35,13 +35,13 @@ test-go: env-check
 	bash scripts/test-go.sh
 
 lint:
-	cd api && uv run ruff check app tests && uv run mypy --strict app
+	cd api && uv run ruff check app tests evals && uv run mypy --strict app evals
 
 check: lint test test-go
 
 live: env-check
 	@bash scripts/live-check.sh
 
-evals: env-check
-	@grep -Eq '^OPENROUTER_API_KEY=.+' $(ENV_FILE) || { echo "OPENROUTER_API_KEY is empty in $(ENV_FILE): 'make evals' needs it."; exit 1; }
-	@echo "evals: not implemented until RF-12"
+# Fake mode by default (no key, no database needed). Extra flags: make evals EVALS_ARGS="--llm real"
+evals:
+	cd api && uv run python -m evals $(EVALS_ARGS)
