@@ -15,7 +15,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-08 | Decision Worker | 2 | RF-03, RF-04, RF-05 | yes | 3/3 | 12/12 | n/a | success | 2026-12-07 d825ebb |
 | RF-09 | API + workflow | 3 | RF-07, RF-08 | yes | 4/4 | 19/19 | passed | success | 2026-12-08 ec9e6d2 |
 | RF-10 | Observability adapters (optional) | 5 | RF-05, RF-07 | no | none | none | none | not started | none |
-| RF-11 | Manager Workspace | 4 | RF-09 | yes | 4/4 | 0/19 | pending | in progress | none |
+| RF-11 | Manager Workspace | 4 | RF-09 | yes | 4/4 | 18/19 | pending | implemented | 2026-12-08 490c753 |
 | RF-12 | Evals | 4 | RF-06, RF-07 | yes | 4/4 | 13/13 | passed | success | 2026-12-08 aa04f0b |
 
 ## Criteria
@@ -162,7 +162,7 @@ Last run: 2026-12-08, commit ec9e6d2 (verify-feature, cycle 3)
 Open for the owner: RF-07 spec documents 800 tokens and ctx-analyzer-v1 (code now 1600, v2); RF-12 baseline predates the new prompt. Security and dependencies gates approved, hashes match. Details: docs/features/RF-09-api-workflow/evaluation.md
 
 ### RF-11. Manager Workspace
-Last run: 2026-12-08, implement-feature (status set after the final check, see the row)
+Last run: 2026-12-08, commit 490c753 (implement-feature; verify-feature not yet run)
 - ✓ AC-1 disclaimer in every state and inside the scenarios panel (DisclaimerBanner.test, ScenariosPanel.test, browser V1, V3, V5, V9)
 - ✓ AC-2 simulated authentication, free id validated (Header.test, client.test, browser V2)
 - ✓ AC-3 conversation, counter, loading, new conversation (ConversationPanel.test, reducer.test, browser V3)
