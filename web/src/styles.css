@@ -97,3 +97,10 @@ textarea { width: 100%; resize: vertical; }
 .debug-table tr.slowest td { font-weight: 700; }
 .tabs { display: flex; gap: 4px; margin: 6px 0; }
 .tabs button[aria-selected="true"] { background: var(--primary); color: #fff; }
+.toggle { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+dl { margin: 0; font-size: 13px; }
+dl > div { display: flex; gap: 8px; border-bottom: 1px solid var(--border); padding: 2px 0; }
+dt { font-weight: 600; min-width: 180px; }
+dd { margin: 0; overflow-wrap: anywhere; }
+fieldset { border: 1px solid var(--border); border-radius: 6px; margin: 4px 0 8px; }
+.radio { display: block; }

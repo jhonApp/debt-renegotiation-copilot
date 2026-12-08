@@ -15,7 +15,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-08 | Decision Worker | 2 | RF-03, RF-04, RF-05 | yes | 3/3 | 12/12 | n/a | success | 2026-12-07 d825ebb |
 | RF-09 | API + workflow | 3 | RF-07, RF-08 | yes | 4/4 | 19/19 | passed | success | 2026-12-08 ec9e6d2 |
 | RF-10 | Observability adapters (optional) | 5 | RF-05, RF-07 | no | none | none | none | not started | none |
-| RF-11 | Manager Workspace | 4 | RF-09 | yes | 3/4 | 0/19 | pending | in progress | none |
+| RF-11 | Manager Workspace | 4 | RF-09 | yes | 4/4 | 0/19 | pending | in progress | none |
 | RF-12 | Evals | 4 | RF-06, RF-07 | yes | 4/4 | 13/13 | passed | success | 2026-12-08 aa04f0b |
 
 ## Criteria
@@ -160,6 +160,28 @@ Last run: 2026-12-08, commit ec9e6d2 (verify-feature, cycle 3)
 - ✓ AC-18 live check, six scenarios (f5aadd5, US$0.003189, 1 passed, expected status and route per scenario)
 - ✓ AC-19 configuration, packaging and quality (test_config.py, test_repo_hygiene.py, test_live_target.py, test_quality.py)
 Open for the owner: RF-07 spec documents 800 tokens and ctx-analyzer-v1 (code now 1600, v2); RF-12 baseline predates the new prompt. Security and dependencies gates approved, hashes match. Details: docs/features/RF-09-api-workflow/evaluation.md
+
+### RF-11. Manager Workspace
+Last run: 2026-12-08, implement-feature (status set after the final check, see the row)
+- ✓ AC-1 disclaimer in every state and inside the scenarios panel (DisclaimerBanner.test, ScenariosPanel.test, browser V1, V3, V5, V9)
+- ✓ AC-2 simulated authentication, free id validated (Header.test, client.test, browser V2)
+- ✓ AC-3 conversation, counter, loading, new conversation (ConversationPanel.test, reducer.test, browser V3)
+- ✓ AC-4 facts, hypotheses and conflicts distinct (EvidencePanel.test, browser V3, V6)
+- ✓ AC-5 readiness and topics (TopicsPanel.test, ReadinessPanel.test, browser V4, V6, V7)
+- ✓ AC-6 scenarios in BRL, no hidden scenario, no numbers unless SUCCESS (ScenariosPanel.test, money.test, browser V3)
+- ✓ AC-7 unsupported journey (ReadinessPanel.test, browser V8)
+- ✓ AC-8 403 renders no data (errors.test, ErrorBanner.test, browser V9)
+- ✓ AC-9 error and timeout mapping, no automatic retry (errors.test, client.test, ErrorBanner.test)
+- ✓ AC-10 human review client-side, corrections (HumanReviewPanel.test, EvidencePanel.test, browser V10)
+- ✓ AC-11 debug panel (DebugPanel.test, useDebugRun.test, browser V11 including the 404 case)
+- ✓ AC-12 untrusted text as text (EvidencePanel.test, TopicsPanel.test, no-raw-html.test, browser V12)
+- ✓ AC-13 fixtures valid against the real contracts (test_web_fixtures.py, client.test)
+- ✓ AC-14 build arg, encoding, CORS from the web origin (env.test, encoding.test, test_repo_hygiene.py, browser V1)
+- ✓ AC-15 privacy and hygiene (storage.test, no-raw-html.test, bundle.test, client.test)
+- ✓ AC-16 health line (useHealth.test, Header.test, browser V1 and API stopped)
+- ✓ AC-17 seven scenarios through the real stack in the browser (V3 to V9, V12; real MCP, Postgres and RAG, fake model)
+- ✓ AC-18 accessibility basics (App.test, ConversationPanel.test, browser V13)
+- — AC-19 live check LV-1 (live pending: needs the owner's approval, cap US$0.30)
 
 ### RF-12. Evals
 Last run: 2026-12-08, commit aa04f0b (verify-feature, cycle 2)

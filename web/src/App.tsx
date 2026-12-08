@@ -1,5 +1,6 @@
 import { ConversationPanel } from "./components/ConversationPanel";
 import { DisclaimerBanner } from "./components/DisclaimerBanner";
+import { DebugPanel } from "./components/DebugPanel";
 import { ErrorBanner } from "./components/ErrorBanner";
 import { EvidencePanel } from "./components/EvidencePanel";
 import { Header } from "./components/Header";
@@ -51,6 +52,7 @@ export default function App() {
             <EvidencePanel />
             <TopicsPanel />
             <ScenariosPanel />
+            <DebugPanel />
           </div>
         </div>
       </main>
