@@ -68,3 +68,47 @@ def test_invalid_rag_settings_raise(value: str) -> None:
     with pytest.raises(ConfigError) as info:
         load_settings({"DATABASE_URL": DB, "RAG_TOP_K": value})
     assert "RAG_TOP_K" in str(info.value)
+
+
+def test_llm_settings_optional_and_repr_hides_key() -> None:
+    s = load_settings({"DATABASE_URL": DB})
+    assert s.openrouter_api_key is None and s.llm_model is None
+    assert (s.llm_provider, s.llm_base_url) == ("openrouter", "https://openrouter.ai/api/v1")
+    assert (s.llm_timeout_s, s.llm_max_retries) == (60.0, 1)
+    full = load_settings({
+        "DATABASE_URL": DB, "OPENROUTER_API_KEY": "sk-or-SECRET", "LLM_MODEL": "vendor/m",
+        "LLM_TIMEOUT_S": "30", "LLM_MAX_RETRIES": "3", "LLM_BASE_URL": "http://localhost:9/v1",
+    })
+    assert full.openrouter_api_key == "sk-or-SECRET" and full.llm_model == "vendor/m"
+    assert (full.llm_timeout_s, full.llm_max_retries) == (30.0, 3)
+    assert "sk-or-SECRET" not in repr(full) and "secret-pw" not in repr(full)
+    assert load_settings({"DATABASE_URL": DB, "OPENROUTER_API_KEY": " "}).openrouter_api_key is None
+
+
+def test_context_settings_defaults_and_ranges() -> None:
+    s = load_settings({"DATABASE_URL": DB})
+    assert (s.context_budget_chars, s.income_conflict_tolerance_pct, s.balance_max_age_hours) == (
+        6000, 10.0, 24,
+    )
+    custom = load_settings({
+        "DATABASE_URL": DB, "CONTEXT_BUDGET_CHARS": "500", "INCOME_CONFLICT_TOLERANCE_PCT": "100",
+        "BALANCE_MAX_AGE_HOURS": "48",
+    })
+    assert (custom.context_budget_chars, custom.income_conflict_tolerance_pct) == (500, 100.0)
+    assert custom.balance_max_age_hours == 48
+
+
+@pytest.mark.parametrize(
+    ("name", "value"),
+    [
+        ("CONTEXT_BUDGET_CHARS", "499"), ("CONTEXT_BUDGET_CHARS", "20001"),
+        ("CONTEXT_BUDGET_CHARS", "x"), ("INCOME_CONFLICT_TOLERANCE_PCT", "0"),
+        ("INCOME_CONFLICT_TOLERANCE_PCT", "101"), ("BALANCE_MAX_AGE_HOURS", "0"),
+        ("LLM_TIMEOUT_S", "0"), ("LLM_TIMEOUT_S", "301"), ("LLM_MAX_RETRIES", "4"),
+        ("LLM_BASE_URL", "ftp://x"),
+    ],
+)
+def test_invalid_context_settings_raise(name: str, value: str) -> None:
+    with pytest.raises(ConfigError) as info:
+        load_settings({"DATABASE_URL": DB, name: value})
+    assert name in str(info.value)

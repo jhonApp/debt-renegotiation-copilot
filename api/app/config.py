@@ -60,13 +60,27 @@ class Settings:
     embedding_model: str = DEFAULT_EMBEDDING_MODEL
     embedding_cache_dir: str | None = None
     rag_top_k: int = 3
+    llm_provider: str = "openrouter"
+    openrouter_api_key: str | None = None
+    llm_base_url: str = "https://openrouter.ai/api/v1"
+    llm_model: str | None = None
+    llm_timeout_s: float = 60.0
+    llm_max_retries: int = 1
+    context_budget_chars: int = 6000
+    income_conflict_tolerance_pct: float = 10.0
+    balance_max_age_hours: int = 24
 
-    def __repr__(self) -> str:  # never print the database URL (it holds a password)
+    def __repr__(self) -> str:  # never print the database URL or the LLM key
         return (
             f"Settings(mcp_server_url={self.mcp_server_url!r}, mcp_timeout_s={self.mcp_timeout_s}, "
             f"mcp_max_retries={self.mcp_max_retries}, db_timeout_s={self.db_timeout_s}, "
             f"log_payloads={self.log_payloads}, embedding_model={self.embedding_model!r}, "
-            f"rag_top_k={self.rag_top_k})"
+            f"rag_top_k={self.rag_top_k}, llm_provider={self.llm_provider!r}, "
+            f"llm_base_url={self.llm_base_url!r}, llm_model={self.llm_model!r}, "
+            f"llm_timeout_s={self.llm_timeout_s}, llm_max_retries={self.llm_max_retries}, "
+            f"context_budget_chars={self.context_budget_chars}, "
+            f"income_conflict_tolerance_pct={self.income_conflict_tolerance_pct}, "
+            f"balance_max_age_hours={self.balance_max_age_hours})"
         )
 
     @property
@@ -85,6 +99,9 @@ def load_settings(env: Mapping[str, str] | None = None) -> Settings:
     mcp_server_url = source.get("MCP_SERVER_URL", "").strip() or Settings.mcp_server_url
     if not mcp_server_url.startswith(("http://", "https://")):
         raise ConfigError("MCP_SERVER_URL must be an http(s) URL")
+    llm_base_url = source.get("LLM_BASE_URL", "").strip() or Settings.llm_base_url
+    if not llm_base_url.startswith(("http://", "https://")):
+        raise ConfigError("LLM_BASE_URL must be an http(s) URL")
     return Settings(
         database_url=database_url,
         mcp_server_url=mcp_server_url,
@@ -95,4 +112,15 @@ def load_settings(env: Mapping[str, str] | None = None) -> Settings:
         embedding_model=source.get("EMBEDDING_MODEL", "").strip() or DEFAULT_EMBEDDING_MODEL,
         embedding_cache_dir=source.get("EMBEDDING_CACHE_DIR", "").strip() or None,
         rag_top_k=_integer(source, "RAG_TOP_K", 3, 1, 10),
+        llm_provider=source.get("LLM_PROVIDER", "").strip() or Settings.llm_provider,
+        openrouter_api_key=source.get("OPENROUTER_API_KEY", "").strip() or None,
+        llm_base_url=llm_base_url,
+        llm_model=source.get("LLM_MODEL", "").strip() or None,
+        llm_timeout_s=_number(source, "LLM_TIMEOUT_S", 60.0, 0, 300),
+        llm_max_retries=_integer(source, "LLM_MAX_RETRIES", 1, 0, 3),
+        context_budget_chars=_integer(source, "CONTEXT_BUDGET_CHARS", 6000, 500, 20000),
+        income_conflict_tolerance_pct=_number(
+            source, "INCOME_CONFLICT_TOLERANCE_PCT", 10.0, 0, 100
+        ),
+        balance_max_age_hours=_integer(source, "BALANCE_MAX_AGE_HOURS", 24, 1, 8760),
     )
