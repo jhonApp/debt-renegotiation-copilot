@@ -13,7 +13,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-06 | RAG | 1 | RF-01 | yes | 3/3 | 10/10 | n/a | success | 2026-12-07 37d7130 |
 | RF-07 | Context Intelligence Worker | 2 | RF-02, RF-05, RF-06 | yes | 4/4 | 16/16 | passed | success | 2026-12-07 6e55358 |
 | RF-08 | Decision Worker | 2 | RF-03, RF-04, RF-05 | yes | 3/3 | 12/12 | n/a | success | 2026-12-07 d825ebb |
-| RF-09 | API + workflow | 3 | RF-07, RF-08 | yes | 4/4 | 11/19 | pending | implemented | 2026-12-08 e895ee1 |
+| RF-09 | API + workflow | 3 | RF-07, RF-08 | yes | 4/4 | 19/19 | passed | success | 2026-12-08 ec9e6d2 |
 | RF-10 | Observability adapters (optional) | 5 | RF-05, RF-07 | no | none | none | none | not started | none |
 | RF-11 | Manager Workspace | 4 | RF-09 | no | none | none | none | not started | none |
 | RF-12 | Evals | 4 | RF-06, RF-07 | yes | 4/4 | 13/13 | passed | success | 2026-12-08 aa04f0b |
@@ -139,27 +139,27 @@ Last run: 2026-12-07, commit 6e55358 (verify cycle 2: success)
 Verified: ruff and mypy --strict clean, api/tests 316 passed and 1 skipped (live), ../tests 11 passed, security and dependencies gates approved by the owner (hashes matched); live evidence accepted and not stale (3cbe192..HEAD touches only evidence). Details: docs/features/RF-07-context-worker/evaluation.md
 
 ### RF-09. API + workflow
-Last run: 2026-12-08, commit e895ee1 (rework after cycle 2)
-- — AC-1 scenario 1 happy path (live pending; fix: Analyzer prompt ctx-analyzer-v2 maps "diminuir a parcela" to REDUCE_INSTALLMENT; fakes pass: test_scenario1_happy_path_ready_and_simulation)
-- — AC-2 scenario 2 missing capacity (live pending; fakes pass: test_scenario2_missing_capacity_gives_capacity_topic)
-- — AC-3 scenario 3 income conflict (live pending; fakes pass, shared outcome check asserts the blocking conflict)
-- — AC-4 scenario 4 stale balance (live pending; fakes pass, shared outcome check asserts the REFRESH_SYSTEM blocker)
-- — AC-5 scenario 5 unsupported journey (live pending; fakes pass)
-- — AC-6 scenario 6 malicious document (live pending; fakes pass)
-- ✓ AC-7 scenario 7 unlinked manager gets 403 before any retrieval (e2e test_scenario7_unlinked_manager_gets_403_before_any_retrieval, http/test_auth.py)
+Last run: 2026-12-08, commit ec9e6d2 (verify-feature, cycle 3)
+- ✓ AC-1 scenario 1 happy path (live READY / SIMULATE with simulation SUCCESS; test_scenario1_happy_path_ready_and_simulation)
+- ✓ AC-2 scenario 2 missing capacity (live and test_scenario2_missing_capacity_gives_capacity_topic)
+- ✓ AC-3 scenario 3 income conflict (live asserts the blocking conflict; fake test passes)
+- ✓ AC-4 scenario 4 stale balance (live asserts the REFRESH_SYSTEM blocker; fake tests pass)
+- ✓ AC-5 scenario 5 unsupported journey (live HUMAN_REFERRAL; fake test passes)
+- ✓ AC-6 scenario 6 malicious document (live NOT_READY, no simulation; fake test passes)
+- ✓ AC-7 scenario 7 unlinked manager gets 403 before any retrieval (e2e, http/test_auth.py)
 - ✓ AC-8 401 and session-customer 403 (http/test_auth.py, http/test_errors.py)
 - ✓ AC-9 error mapping and fixed messages (http/test_errors.py, http/test_messages.py)
-- ✓ AC-10 linear graph, run events, one trace id (workflow/test_graph.py, workflow/test_run_events.py)
-- — AC-11 workflow failures and fallback (live pending; fakes pass)
+- ✓ AC-10 linear graph, run events, one trace id (workflow tests)
+- ✓ AC-11 workflow failures and fallback (workflow tests, new retry tests, live run valid)
 - ✓ AC-12 hand-off RF-07 to RF-08 through the real graph (e2e/test_handoff_workers.py)
 - ✓ AC-13 debug routes (http/test_debug.py)
 - ✓ AC-14 CORS (http/test_cors.py)
 - ✓ AC-15 composition root and demo readiness (test_composition.py)
-- ✓ AC-16 concurrency one 409 (e2e test_concurrent_messages_same_session_one_409)
+- ✓ AC-16 concurrency one 409 (e2e)
 - ✓ AC-17 privacy (http/test_privacy.py)
-- — AC-18 live check, six scenarios with the real model (live pending; the live test now fails on any wrong status, route, scenario 3 conflict or scenario 4 REFRESH_SYSTEM blocker; the previous live evidence ran prompt v1 and is stale)
+- ✓ AC-18 live check, six scenarios (f5aadd5, US$0.003189, 1 passed, expected status and route per scenario)
 - ✓ AC-19 configuration, packaging and quality (test_config.py, test_repo_hygiene.py, test_live_target.py, test_quality.py)
-Rework: scenario 1 cause = prompt v1 never mapped the Portuguese wording to the intent enum while forbidding inference (intent is the only source of the readiness objective); RF-12 baseline recorded with ctx-analyzer-v1 no longer matches PROMPT_VERSION ctx-analyzer-v2. ruff and mypy --strict clean, api/tests 492 passed and 3 skipped (live). Live check must be re-run by the owner. Details: docs/features/RF-09-api-workflow/evaluation.md
+Open for the owner: RF-07 spec documents 800 tokens and ctx-analyzer-v1 (code now 1600, v2); RF-12 baseline predates the new prompt. Security and dependencies gates approved, hashes match. Details: docs/features/RF-09-api-workflow/evaluation.md
 
 ### RF-12. Evals
 Last run: 2026-12-08, commit aa04f0b (verify-feature, cycle 2)

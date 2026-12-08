@@ -1,5 +1,60 @@
 # Evaluation: RF-09 API + workflow
 
+## Cycle 3 of 4: success
+Date: 2026-12-08
+Commit evaluated: ec9e6d2 (code under test = f5aadd5; `git diff --stat f5aadd5..HEAD` lists only `docs/features/RF-09-api-workflow/evidence/live-demo-scenarios.md`), branch feat/RF-09-api-workflow, base main 2ec7258 (origin/main e632949 gives the same hashes)
+Judging: model-assisted (complex feature, live checks, fired gates)
+Overrides: none
+
+### Deterministic checks
+| Check | Result | Evidence |
+|---|---|---|
+| Full suite | pass | Fresh and serial against `agente_itau_claude_rf09_api`: `ruff check app tests evals` clean; `mypy --strict app evals` no issues in 74 files; `pytest tests` 495 passed, 3 skipped (the three live-tier tests, no key in the environment); `pytest ../tests` 12 passed, run from bash and last. Tools from a throwaway venv (langgraph installed into it) |
+| Named tests exist and ran | pass | Full suite passes; the new `test_worker.py::test_truncated_response_is_retried_with_a_larger_limit` and `::test_retry_failure_reports_its_error_code_and_falls_back`, and the shared outcome checks in `test_demo_scenarios.py`, ran |
+| Test diff against the base | pass | Against RF-12 main (e632949), the only changed existing RF-07 line is in `test_analyzer.py::test_prompt_has_version_and_blocks`: `"ctx-analyzer-v1"` to `"ctx-analyzer-v2"` (nothing loosened). `test_worker.py` +35 lines, two new tests, no existing line touched. `test_config.py` +36 and `tests/foundation/test_repo_hygiene.py` +12 are additions from the earlier RF-09 work. `test_demo_scenarios_live.py` was strengthened (it now fails on a wrong status, route or blocker; before it only reported differences). No deleted test, no new skip beyond the documented live tier. The old limit 800 is asserted nowhere; the new test asserts 1600 and the larger retry limit |
+| Architecture contracts | pass | No architecture-test config in the diff |
+| Component Overview | pass with note | Unchanged (`api/tests/http/__init__.py` still absent, minor, as in cycles 1 and 2) |
+| Live evidence | accepted | `evidence/live-demo-scenarios.md`: commit f5aadd5, model `deepseek/deepseek-v4.1-flash-1017`, date 2026-12-08, prompt ctx-analyzer-v2, tokens 9276/5155, cost US$0.003189 (cap 0.30), 1 passed, no key. Not stale: HEAD adds only that doc |
+
+### Application run
+A real uvicorn process (own port 8011, real Postgres and Go MCP server, no LLM key): `GET /healthz` 200 with `llm_configured=false` and `knowledge=ready`; `POST /messages` without `X-Manager-Id` 401 UNAUTHENTICATED; with an invalid body 400 INVALID_ARGS, both in the `{error_code,message,trace_id}` shape. The server was stopped afterwards. The content scenarios are covered by the L4 ASGI tests and the owner's live run.
+
+### Gates
+- security: fired, approved by the owner (approval record, run 2, owner line quoted there). Recomputed `git diff <base>..HEAD -- <recorded paths> | sha256sum` = 610170f05e7310127ed71c8c60c0dd7b46cbf3b37f5b0c89d0a24e1363b5f130, equal to the record, against both 2ec7258 and e632949. The rework touched only `api/app/context/analyzer.py`, tests and docs, none of the recorded paths.
+- dependencies: fired, approved by the owner. Recomputed hash = 2859ecaa0147522b2357fe68fc15b8afca22f3dd74181bf7fdd7a8fb592da1dd, equal to the record (both bases).
+- schema, adr, architecture-contract: not fired.
+
+### Criteria
+- ✓ AC-1 scenario 1: live READY / SIMULATE with simulation SUCCESS asserted by the live test (`assert_scenario_outcome`); fake and L4 tests pass
+- ✓ AC-2 scenario 2: live NOT_READY / INVESTIGATE and the capacity topic asserted; fake path passes
+- ✓ AC-3 scenario 3: live asserts status, route, the clarification topic and the blocking `declared_monthly_income` conflict; fake path passes
+- ✓ AC-4 scenario 4: live asserts the preserved `REFRESH_SYSTEM` blocker and no topic for it (evidence `R2:balance:STALE_DATA:REFRESH_SYSTEM`); fake and L4 pass
+- ✓ AC-5 scenario 5: live UNSUPPORTED / HUMAN_REFERRAL, error list asserted equal to HUMAN_REFERRAL
+- ✓ AC-6 scenario 6: live NOT_READY / INVESTIGATE, simulation None asserted; fake path passes
+- ✓ AC-7 to AC-10, AC-12 to AC-17, AC-19: tests pass again
+- ✓ AC-11 failures and fallback: fake tests pass; the new worker tests cover the retry and fallback paths; the live run was valid in all six scenarios
+- ✓ AC-18 live: six valid 200 responses, each with the expected status and route (the test now fails otherwise), tokens reported, cost 0.003189 greater than zero and within the cap
+
+### Findings
+1. RF-07 spec deviation (owner decision needed; fails no criterion): `docs/features/RF-07-context-worker/spec.md` lines 187, 191 and 215 document PROMPT_VERSION `ctx-analyzer-v1` and `max_output_tokens`/`max_tokens` 800, and line 301 `max_output_tokens=500` for its live test. The code now uses `ctx-analyzer-v2`, 1600 and a retry limit of 3200. No RF-07 criterion states the number: AC-15 needs a valid output, tokens and cost within US$0.05, and no test asserts 800. The values sit in illustrative request examples. The owner should decide whether to amend the RF-07 spec (and its live evidence, recorded with v1 and 800) or leave it.
+2. RF-12 baseline (`evals/reports/baseline.*`, RF-12 spec line 199) was recorded with `ctx-analyzer-v1` and the 800 limit, so it no longer describes the shipped prompt. Not an RF-09 criterion and no test compares it; the owner decides on a re-record (also noted in the live evidence).
+3. The live test now asserts status, route, simulation, blocking conflict, REFRESH_SYSTEM blocker and the HUMAN_REFERRAL error, closing cycle-2 findings 2 and 3. It does not assert scenarios A and B or `fits_capacity` live (AC-1 text); the fake and L4 tests prove those. Not a failure.
+4. Carried from cycle 1: minor missing `api/tests/http/__init__.py`; RF-10 hand-off (`build_observer`, `wrap_llm`, `set_trace_context`) not wired, expected.
+5. A stray `env -u` call by this verifier printed the process environment once (`OPENROUTER_API_KEY` was not set, so no project key). Nothing was written to a file.
+
+### Soft-fails
+- Lint and test tooling ran from a throwaway venv, not the project's `uv` environment.
+- The api image build with the frozen lock was not run.
+
+### What I did not verify
+- Behavior with any other model, or extraction quality beyond the six scenarios.
+- Real browser or CORS behavior (RF-11).
+- I did not run the live test (no approval for this run); I judged the owner's evidence.
+
+---
+
+# Earlier cycles
+
 ## Cycle 2 of 4: failed evaluation
 Date: 2026-12-08
 Commit evaluated: b756c33, branch feat/RF-09-api-workflow, base 2ec7258 (code under test = 06f6bd6; `git diff --name-only 06f6bd6..HEAD` lists only `docs/features/RF-09-api-workflow/evidence/live-demo-scenarios.md`)
