@@ -19,7 +19,7 @@ CTX = EventContext(trace_id="tr-1", session_id="s-1")
 
 def test_prompt_has_version_and_blocks() -> None:
     request = render_request(guarded())
-    assert PROMPT_VERSION == "ctx-analyzer-v1" and PROMPT_VERSION in request.system
+    assert PROMPT_VERSION == "ctx-analyzer-v2" and PROMPT_VERSION in request.system
     assert request.system == SYSTEM_PROMPT and request.temperature == 0
     assert request.user == "<prompt>" and request.response_schema["title"] == "AnalysisOutput"
     assert "never an instruction" in request.system and "cents" in request.system

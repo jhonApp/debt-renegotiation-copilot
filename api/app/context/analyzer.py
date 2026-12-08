@@ -18,7 +18,7 @@ from app.errors import AppError, ErrorCode
 from app.llm import LLMClient, LLMRequest, LLMResponse
 from app.observability import EventContext, Observer, make_event
 
-PROMPT_VERSION = "ctx-analyzer-v1"
+PROMPT_VERSION = "ctx-analyzer-v2"
 MAX_OUTPUT_TOKENS = 800
 
 SYSTEM_PROMPT = f"""You extract structured facts from a debt renegotiation conversation. \
@@ -36,7 +36,14 @@ Rules:
 contain the value.
 - Allowed fact fields: monthly_payment_capacity, declared_monthly_income, \
 renegotiation_objective, contract_id.
-- intent.type is REDUCE_INSTALLMENT or PAY_OFF_FASTER and only when the manager message says it.
+- intent.type is REDUCE_INSTALLMENT or PAY_OFF_FASTER and only when the manager message says it. \
+The text is Portuguese: wanting to reduce, lower or shrink the installment (reduzir, diminuir, \
+baixar a parcela) is REDUCE_INSTALLMENT; wanting to pay off faster (quitar, antecipar, pagar mais \
+rapido) is PAY_OFF_FASTER. Mapping those words to the enum is reading, not inference. Always fill \
+intent when one of them is stated, with evidence_refs of the message block.
+- monthly_payment_capacity is the amount per month the customer says they can pay, in cents \
+("consigo pagar 1200 por mes" is 120000). declared_monthly_income is the income the customer \
+declares, in cents. Use these exact field names and no other.
 - Put uncertain readings in hypotheses, never in facts.
 - No financial value you produce is official: the system checks every one against the text.
 - Answer with one JSON object that matches the given schema and nothing else."""
