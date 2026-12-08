@@ -107,6 +107,41 @@ async def test_one_retry_with_error_codes_then_accepted() -> None:
     assert facts(saved, "monthly_payment_capacity")[0].value == 120000
 
 
+async def test_truncated_response_is_retried_with_a_larger_limit() -> None:
+    from app.context.analyzer import MAX_OUTPUT_TOKENS, RETRY_MAX_OUTPUT_TOKENS
+    from app.llm import LLMResponse
+
+    cut = LLMResponse(
+        text=VALID[:40], input_tokens=900, output_tokens=MAX_OUTPUT_TOKENS, stop_reason="length",
+        model="m",
+    )
+    rig = make_rig(cut, VALID)
+    saved = await rig.run()
+    first, second = rig.llm.requests
+    assert first.max_output_tokens == MAX_OUTPUT_TOKENS == 1600
+    assert second.max_output_tokens == RETRY_MAX_OUTPUT_TOKENS > first.max_output_tokens
+    assert "SCHEMA_INVALID" in second.user
+    assert saved.state.analysis_status == "OK"
+    calls = [e for e in rig.store.all_events() if e.event == "llm.call"]
+    assert [(e.status, e.data["stop_reason"], e.data["attempt"]) for e in calls] == [
+        ("ok", "length", 1), ("ok", "end", 2),
+    ]
+
+
+async def test_retry_failure_reports_its_error_code_and_falls_back() -> None:
+    from app.llm import LLMResponse
+
+    cut = LLMResponse(text=VALID[:40], input_tokens=900, output_tokens=800, stop_reason="length",
+                      model="m")
+    rig = make_rig(cut, AppError(ErrorCode.LLM_BAD_RESPONSE, "bad"))
+    saved = await rig.run()
+    assert saved.state.analysis_status == "FALLBACK"
+    calls = [e for e in rig.store.all_events() if e.event == "llm.call"]
+    assert [(e.status, e.error_code, e.data["attempt"]) for e in calls] == [
+        ("ok", None, 1), ("error", "LLM_BAD_RESPONSE", 2),
+    ]
+
+
 async def test_second_violation_falls_back_without_new_facts() -> None:
     bad = fixture_text("invalid_unsupported_amount.json")
     loaded = make_state(facts=[conversation_fact("monthly_payment_capacity", 80000)],
