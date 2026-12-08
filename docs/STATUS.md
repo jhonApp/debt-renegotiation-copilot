@@ -16,7 +16,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-09 | API + workflow | 3 | RF-07, RF-08 | no | none | none | none | not started | none |
 | RF-10 | Observability adapters (optional) | 5 | RF-05, RF-07 | no | none | none | none | not started | none |
 | RF-11 | Manager Workspace | 4 | RF-09 | no | none | none | none | not started | none |
-| RF-12 | Evals | 4 | RF-06, RF-07 | yes | 3/4 | 11/13 | pending | not verified against a real provider | 2026-12-08 6005e36 |
+| RF-12 | Evals | 4 | RF-06, RF-07 | yes | 4/4 | 13/13 | passed | success | 2026-12-08 aa04f0b |
 
 ## Criteria
 
@@ -139,7 +139,7 @@ Last run: 2026-12-07, commit 6e55358 (verify cycle 2: success)
 Verified: ruff and mypy --strict clean, api/tests 316 passed and 1 skipped (live), ../tests 11 passed, security and dependencies gates approved by the owner (hashes matched); live evidence accepted and not stale (3cbe192..HEAD touches only evidence). Details: docs/features/RF-07-context-worker/evaluation.md
 
 ### RF-12. Evals
-Last run: 2026-12-08, commit 6005e36 (verify-feature, cycle 1)
+Last run: 2026-12-08, commit aa04f0b (verify-feature, cycle 2)
 - ✓ AC-1 dataset loads and validates, held-out hash (test_eval_dataset.py, 10 passed)
 - ✓ AC-2 graders 1 and 2 (test_eval_graders.py)
 - ✓ AC-3 graders 3, 4 and 5 (test_eval_graders.py)
@@ -149,8 +149,8 @@ Last run: 2026-12-08, commit 6005e36 (verify-feature, cycle 1)
 - ✓ AC-7 hand-off RF-06: real RagService over pgvector (test_eval_rag.py, 4 passed)
 - ✓ AC-8 flow metrics and deferred list (test_eval_metrics.py, test_eval_report.py)
 - ✓ AC-9 reports and baseline rules (test_eval_report.py, test_eval_cli.py)
-- — AC-10 real-mode safety: fake half passes (test_eval_real_mode_config.py, test_eval_cost_guard.py); live half pending
+- ✓ AC-10 real-mode safety: fake half passes; live run within the US$0.25 cap (US$0.0313), no key in reports
 - ✓ AC-11 make evals works without a key (test_eval_cli.py)
 - ✓ AC-12 ruff and mypy --strict over app, tests, evals; files under 400 lines (test_quality.py, test_eval_cli.py)
-- — AC-13 live (live pending: test_baseline_live.py written and skipped, baseline not run, no approval and no key read)
-Verified: ruff and mypy --strict (app, evals) clean, api/tests 377 passed and 2 skipped (live), ../tests 11 passed, nothing changed under api/app, security gate approved by the owner (hash matched). Pending: AC-10 live half and AC-13 need the owner's real run. Details: docs/features/RF-12-evals/evaluation.md
+- ✓ AC-13 live baseline committed (deepseek/deepseek-v4.1-flash-1017, ctx-analyzer-v1, dataset 1, k 3); live test passed per evidence
+Verified: ruff and mypy --strict (app, evals) clean, api/tests 377 passed and 2 skipped (live), ../tests 11 passed, nothing changed under api/app, security gate approved by the owner (hash matched). Live evidence accepted (ran at c885b39; c885b39..HEAD touches only evidence and baseline reports); baseline numbers match baseline.json; security gate hash unchanged. Details: docs/features/RF-12-evals/evaluation.md
