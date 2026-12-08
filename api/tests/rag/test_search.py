@@ -25,7 +25,11 @@ def doc(doc_id: str, customer: str | None) -> KnowledgeDocument:
 
 @pytest.fixture
 async def repo(env_file_values: dict[str, str]) -> AsyncIterator[PostgresKnowledgeRepository]:
-    repository = PostgresKnowledgeRepository(env_file_values["DATABASE_URL"], timeout_s=5.0)
+    # Exact scan: these tests check ordering, scores and filters, not the approximate index, whose
+    # recall on a table shared with the real corpus (other clients, dead tuples) is not theirs to test.
+    url = env_file_values["DATABASE_URL"]
+    url += ("&" if "?" in url else "?") + "options=-c%20enable_indexscan%3Doff"
+    repository = PostgresKnowledgeRepository(url, timeout_s=5.0)
     await repository.open()
     yield repository
     await repository.close()
@@ -53,11 +57,18 @@ async def seeded(
 
 
 async def test_search_returns_top_k_ordered_with_scores(
-    repo: PostgresKnowledgeRepository, seeded: HashEmbeddingProvider
+    repo: PostgresKnowledgeRepository, seeded: HashEmbeddingProvider,
+    db_conn: psycopg.AsyncConnection,
 ) -> None:
     result = await RagService(seeded, repo, top_k=3).search(CTX, "cus-001", "alfa beta gama delta")
     assert len(result.chunks) == 3 and result.top_k == 3 and not result.empty
-    assert [c.doc_id for c in result.chunks[:2]] == ["test-sch-exact", "test-sch-near"]
+    rows = await (await db_conn.execute(
+        "SELECT doc_id FROM knowledge_chunks WHERE doc_id LIKE %s ORDER BY doc_id", (PREFIX,)
+    )).fetchall()
+    got = [c.doc_id for c in result.chunks[:2]]
+    assert got == ["test-sch-exact", "test-sch-near"], (
+        f"got {got}; fixture rows in the table now: {[r[0] for r in rows]}"
+    )
     scores = [c.score for c in result.chunks]
     assert scores == sorted(scores, reverse=True)
     assert scores[0] == pytest.approx(1.0, abs=1e-6) and 0.5 < scores[1] < 1.0
