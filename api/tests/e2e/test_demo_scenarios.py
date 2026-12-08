@@ -18,6 +18,8 @@ from app.errors import AppError, ErrorCode
 from app.llm import FakeLLMClient
 from tests.context.states import MALICIOUS
 from tests.e2e.conftest import E2E, fixture_text, scripted
+from tests.e2e.outcomes import FIXTURE, assert_scenario_outcome
+from tests.e2e.scenarios import SCENARIOS
 
 pytestmark = pytest.mark.integration
 
@@ -49,6 +51,29 @@ async def test_scenario1_happy_path_ready_and_simulation(stack_factory: Any) -> 
     # RF-08 -> RF-09: the persisted decision is the one the HTTP body carried.
     stored = await e2e.reload(session, "cus-001")
     assert stored.decision == decision and stored.context_version == decision.context_version == 1
+
+
+@pytest.mark.parametrize("scenario", SCENARIOS, ids=lambda s: f"scenario{s.key}")
+async def test_shared_outcome_assertions_run_with_recorded_model(
+    stack_factory: Any, scenario: Any
+) -> None:
+    """The assertions the live run applies (status, route, blockers) also pass on the recording."""
+    e2e: E2E = await stack_factory(scripted(FIXTURE[scenario.key]))
+    response = await e2e.post(scenario.customer, scenario.message)
+    decision = parse(response)
+    end = e2e.events(response.headers["X-Trace-Id"], "run.end")[-1]
+    assert_scenario_outcome(scenario, decision, str(end.data["route"]))
+
+
+async def test_shared_outcome_assertions_fail_on_a_wrong_status(stack_factory: Any) -> None:
+    """A model that extracts too little must fail the check (the live test cannot pass on it)."""
+    e2e: E2E = await stack_factory(scripted("scenario2_missing_capacity.json"))
+    scenario = SCENARIOS[0]  # expects READY
+    response = await e2e.post(scenario.customer, scenario.message)
+    decision = parse(response)
+    end = e2e.events(response.headers["X-Trace-Id"], "run.end")[-1]
+    with pytest.raises(AssertionError):
+        assert_scenario_outcome(scenario, decision, str(end.data["route"]))
 
 
 async def test_scenario2_missing_capacity_gives_capacity_topic(stack_factory: Any) -> None:

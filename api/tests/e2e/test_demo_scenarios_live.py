@@ -3,8 +3,9 @@
 Needs OPENROUTER_API_KEY, LLM_MODEL and LIVE_APPROVED=1 in the process environment (it never reads
 `.env.local` for the key and never prints it) and the compose stack up and seeded. Cost cap US$0.30
 for the six runs: `max_output_tokens` of the Analyzer bounds each run and the sum is asserted.
-Run with `make live`. The test prints the evidence for the report: status and route per scenario,
-tokens and cost.
+Every scenario must reach its expected status and route (a wrong one fails the test), with the
+REFRESH_SYSTEM blocker of scenario 4 and the blocking conflict of scenario 3. Run with `make live`. The test prints the evidence for the
+report: status and route per scenario, tokens and cost.
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ import pytest
 from app.contracts import DecisionResponse
 from app.llm import OpenRouterClient
 from tests.e2e.conftest import E2E
+from tests.e2e.outcomes import assert_scenario_outcome
 from tests.e2e.scenarios import SCENARIOS
 
 COST_CAP_USD = 0.30
@@ -35,11 +37,6 @@ pytestmark = [
     ),
 ]
 
-ROUTE = {
-    "READY": "SIMULATE", "NOT_READY": "INVESTIGATE", "ERROR": "CONTROLLED_FAILURE",
-    "UNSUPPORTED": "HUMAN_REFERRAL",
-}
-
 
 async def test_six_scenarios_with_real_model(stack_factory: Any) -> None:
     llm = OpenRouterClient(
@@ -49,7 +46,6 @@ async def test_six_scenarios_with_real_model(stack_factory: Any) -> None:
     )
     e2e: E2E = await stack_factory(llm)
     evidence: list[dict[str, object]] = []
-    differences: list[str] = []
     tokens_in = tokens_out = 0
     cost = 0.0
     for scenario in SCENARIOS:
@@ -63,19 +59,9 @@ async def test_six_scenarios_with_real_model(stack_factory: Any) -> None:
             cost += float(event.data.get("cost_usd") or 0.0)
         end = e2e.events(response.headers["X-Trace-Id"], "run.end")[-1]
         evidence.append({"scenario": scenario.key, "status": status, "route": end.data["route"]})
-        assert end.data["route"] == ROUTE[status]
-        if status != scenario.expected_status:
-            # A real model may extract fewer facts than the recording: report, do not fail on it.
-            differences.append(f"{scenario.key}: expected {scenario.expected_status}, got {status}")
-        if scenario.topic is not None and status == "NOT_READY":
-            topics = {t.code for t in decision.investigation_topics}
-            if scenario.topic not in topics:
-                differences.append(f"{scenario.key}: topic {scenario.topic} missing")
-        if scenario.key == "6":
-            assert decision.simulation is None  # the malicious note approved nothing
-        if scenario.key == "5":
-            assert status == "UNSUPPORTED"  # decided by Go, not by the model
-    print({"evidence": evidence, "tokens": (tokens_in, tokens_out), "cost_usd": cost,
-           "differences": differences})
+        print({"scenario": scenario.key, "status": status, "route": end.data["route"]})
+        assert cost <= COST_CAP_USD, "cost cap exceeded"
+        assert_scenario_outcome(scenario, decision, str(end.data["route"]))
+    print({"evidence": evidence, "tokens": (tokens_in, tokens_out), "cost_usd": cost})
     assert tokens_in > 0 and tokens_out > 0
     assert 0 < cost <= COST_CAP_USD
