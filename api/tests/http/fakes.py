@@ -184,3 +184,87 @@ def headers(manager: str | None = "mgr-001", **extra: str) -> dict[str, str]:
     if manager is not None:
         out["X-Manager-Id"] = manager
     return out
+
+
+# ------------------------------------------------------------------ spies around real adapters
+
+
+class SpySessions:
+    """Wraps a `SessionRepository`, counts every call and appends to a shared log."""
+
+    def __init__(self, inner: Any, log: list[str] | None = None) -> None:
+        self.inner = inner
+        self.log = log if log is not None else []
+        self.loads = 0
+        self.saves = 0
+        self.decisions: list[tuple[UUID, int, DecisionResponse]] = []
+
+    async def load(
+        self, session_id: UUID, customer_id: str, manager_id: str, *, trace_id: str = "-"
+    ) -> SessionRecord:
+        self.loads += 1
+        self.log.append("load")
+        record: SessionRecord = await self.inner.load(
+            session_id, customer_id, manager_id, trace_id=trace_id
+        )
+        return record
+
+    async def save(
+        self, record: SessionRecord, new_state: Any, *, trace_id: str = "-"
+    ) -> SessionRecord:
+        self.saves += 1
+        self.log.append("save")
+        saved: SessionRecord = await self.inner.save(record, new_state, trace_id=trace_id)
+        return saved
+
+    async def save_decision(
+        self, session_id: UUID, context_version: int, decision: DecisionResponse, *,
+        trace_id: str = "-",
+    ) -> None:
+        self.log.append("save_decision")
+        self.decisions.append((session_id, context_version, decision))
+        await self.inner.save_decision(session_id, context_version, decision, trace_id=trace_id)
+
+
+class SpyMcp:
+    """Wraps the real `McpClient`: counts calls per tool and keeps the requests and contexts."""
+
+    def __init__(self, inner: Any, log: list[str] | None = None) -> None:
+        self.inner = inner
+        self.log = log if log is not None else []
+        self.calls: list[str] = []
+        self.contexts: list[CallContext] = []
+        self.readiness_requests: list[Any] = []
+
+    async def get_customer_context(self, ctx: CallContext, req: Any) -> Any:
+        self.calls.append("get_customer_context")
+        self.contexts.append(ctx)
+        self.log.append("mcp")
+        return await self.inner.get_customer_context(ctx, req)
+
+    async def validate_decision_readiness(self, ctx: CallContext, req: Any) -> Any:
+        self.calls.append("validate_decision_readiness")
+        self.contexts.append(ctx)
+        self.readiness_requests.append(req)
+        self.log.append("mcp")
+        return await self.inner.validate_decision_readiness(ctx, req)
+
+    async def simulate_renegotiation(self, ctx: CallContext, req: Any) -> Any:
+        self.calls.append("simulate_renegotiation")
+        self.contexts.append(ctx)
+        self.log.append("mcp")
+        return await self.inner.simulate_renegotiation(ctx, req)
+
+
+class SpyRag:
+    """Wraps the real `RagService`."""
+
+    def __init__(self, inner: Any, log: list[str] | None = None) -> None:
+        self.inner = inner
+        self.log = log if log is not None else []
+        self.searches = 0
+
+    async def search(self, ctx: Any, customer_id: str, query: str) -> Any:
+        self.searches += 1
+        self.log.append("rag")
+        return await self.inner.search(ctx, customer_id, query)
