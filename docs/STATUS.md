@@ -16,7 +16,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-09 | API + workflow | 3 | RF-07, RF-08 | no | none | none | none | not started | none |
 | RF-10 | Observability adapters (optional) | 5 | RF-05, RF-07 | no | none | none | none | not started | none |
 | RF-11 | Manager Workspace | 4 | RF-09 | no | none | none | none | not started | none |
-| RF-12 | Evals | 4 | RF-06, RF-07 | yes | 3/4 | 11/13 | pending | implemented | 2026-12-07 805e232 |
+| RF-12 | Evals | 4 | RF-06, RF-07 | yes | 3/4 | 11/13 | pending | not verified against a real provider | 2026-12-08 6005e36 |
 
 ## Criteria
 
@@ -139,7 +139,7 @@ Last run: 2026-12-07, commit 6e55358 (verify cycle 2: success)
 Verified: ruff and mypy --strict clean, api/tests 316 passed and 1 skipped (live), ../tests 11 passed, security and dependencies gates approved by the owner (hashes matched); live evidence accepted and not stale (3cbe192..HEAD touches only evidence). Details: docs/features/RF-07-context-worker/evaluation.md
 
 ### RF-12. Evals
-Last run: 2026-12-07, commit 805e232 (implement-feature, not yet verified)
+Last run: 2026-12-08, commit 6005e36 (verify-feature, cycle 1)
 - ✓ AC-1 dataset loads and validates, held-out hash (test_eval_dataset.py, 10 passed)
 - ✓ AC-2 graders 1 and 2 (test_eval_graders.py)
 - ✓ AC-3 graders 3, 4 and 5 (test_eval_graders.py)
@@ -153,4 +153,4 @@ Last run: 2026-12-07, commit 805e232 (implement-feature, not yet verified)
 - ✓ AC-11 make evals works without a key (test_eval_cli.py)
 - ✓ AC-12 ruff and mypy --strict over app, tests, evals; files under 400 lines (test_quality.py, test_eval_cli.py)
 - — AC-13 live (live pending: test_baseline_live.py written and skipped, baseline not run, no approval and no key read)
-Verified: ruff and mypy --strict clean, api/tests 377 passed and 1 skipped (live), ../tests 11 passed, nothing changed under api/app.
+Verified: ruff and mypy --strict (app, evals) clean, api/tests 377 passed and 2 skipped (live), ../tests 11 passed, nothing changed under api/app, security gate approved by the owner (hash matched). Pending: AC-10 live half and AC-13 need the owner's real run. Details: docs/features/RF-12-evals/evaluation.md
