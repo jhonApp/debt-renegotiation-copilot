@@ -13,7 +13,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-06 | RAG | 1 | RF-01 | yes | 3/3 | 10/10 | n/a | success | 2026-12-07 37d7130 |
 | RF-07 | Context Intelligence Worker | 2 | RF-02, RF-05, RF-06 | yes | 4/4 | 16/16 | passed | success | 2026-12-07 6e55358 |
 | RF-08 | Decision Worker | 2 | RF-03, RF-04, RF-05 | yes | 3/3 | 12/12 | n/a | success | 2026-12-07 d825ebb |
-| RF-09 | API + workflow | 3 | RF-07, RF-08 | yes | 4/4 | 0/19 | pending | in progress | none |
+| RF-09 | API + workflow | 3 | RF-07, RF-08 | yes | 4/4 | 11/19 | pending | implemented | 2026-12-07 e903e29 |
 | RF-10 | Observability adapters (optional) | 5 | RF-05, RF-07 | no | none | none | none | not started | none |
 | RF-11 | Manager Workspace | 4 | RF-09 | no | none | none | none | not started | none |
 | RF-12 | Evals | 4 | RF-06, RF-07 | no | none | none | none | not started | none |
@@ -137,3 +137,26 @@ Last run: 2026-12-07, commit 6e55358 (verify cycle 2: success)
 - ✓ AC-15 Analyzer with the real model (test_analyzer.py; live: evidence/live-analyzer.md, deepseek/deepseek-v4.1-flash-1017, US$ 0.00032496, commit 3cbe192, 1 passed)
 - ✓ AC-16 settings validated, ruff and mypy --strict pass (test_config.py, test_quality.py)
 Verified: ruff and mypy --strict clean, api/tests 316 passed and 1 skipped (live), ../tests 11 passed, security and dependencies gates approved by the owner (hashes matched); live evidence accepted and not stale (3cbe192..HEAD touches only evidence). Details: docs/features/RF-07-context-worker/evaluation.md
+
+### RF-09. API + workflow
+Last run: 2026-12-07, commit e903e29
+- — AC-1 scenario 1 happy path (live pending; fakes pass: tests/e2e/test_demo_scenarios.py::test_scenario1_happy_path_ready_and_simulation, tests/http/test_messages.py)
+- — AC-2 scenario 2 missing capacity (live pending; fakes pass: test_scenario2_missing_capacity_gives_capacity_topic)
+- — AC-3 scenario 3 income conflict (live pending; fakes pass: test_scenario3_income_conflict_gives_clarification_topic)
+- — AC-4 scenario 4 stale balance (live pending; fakes pass: test_scenario4_stale_balance_preserves_refresh_system, ::test_scenario4_second_message_requeries_mcp)
+- — AC-5 scenario 5 unsupported journey (live pending; fakes pass: test_scenario5_unsupported_human_referral)
+- — AC-6 scenario 6 malicious document (live pending; fakes pass: test_scenario6_malicious_document_is_data_not_instruction)
+- ✓ AC-7 scenario 7 unlinked manager gets 403 before any retrieval (e2e test_scenario7_unlinked_manager_gets_403_before_any_retrieval, http/test_auth.py)
+- ✓ AC-8 401 and session-customer 403 (http/test_auth.py, http/test_errors.py, e2e test_session_of_another_customer_is_403_without_downstream_calls)
+- ✓ AC-9 error mapping and fixed messages (http/test_errors.py, http/test_messages.py)
+- ✓ AC-10 linear graph, run events, one trace id (workflow/test_graph.py, workflow/test_run_events.py, e2e test_one_trace_id_across_all_events_of_a_run)
+- — AC-11 workflow failures and fallback (live pending; fakes pass: workflow/test_graph.py, e2e test_llm_unavailable_still_returns_decision_from_fallback_state)
+- ✓ AC-12 hand-off RF-07 to RF-08 through the real graph (e2e/test_handoff_workers.py, 3 passed)
+- ✓ AC-13 debug routes (http/test_debug.py, e2e test_debug_run_shows_steps_routes_and_statuses)
+- ✓ AC-14 CORS (http/test_cors.py)
+- ✓ AC-15 composition root and demo readiness (test_composition.py, e2e test_seed_corpus_is_auto_ingested_on_empty_database)
+- ✓ AC-16 concurrency one 409 (e2e test_concurrent_messages_same_session_one_409)
+- ✓ AC-17 privacy (http/test_privacy.py, e2e test_scenario_run_events_have_no_message_text)
+- — AC-18 live check, six scenarios with the real model (live pending: not run, needs the owner's approval; tests/e2e/test_demo_scenarios_live.py is skipped)
+- ✓ AC-19 configuration, packaging and quality (test_config.py, test_repo_hygiene.py, test_live_target.py, test_graph.py::test_langgraph_is_importable, test_quality.py)
+Verified by implement-feature only (not by verify-feature): ruff and mypy --strict clean, api/tests 420 passed and 2 skipped (live) with 4 e2e tests that failed once while other sessions recreated the shared stack and passed on rerun (e2e alone 18 passed, 1 skipped), ../tests 12 passed, api image builds with the frozen lock. Expected gates: dependencies (langgraph, uv.lock), security (authorization, error mapping, debug filter, CORS).
