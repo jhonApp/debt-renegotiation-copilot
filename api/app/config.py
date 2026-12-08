@@ -69,6 +69,13 @@ class Settings:
     context_budget_chars: int = 6000
     income_conflict_tolerance_pct: float = 10.0
     balance_max_age_hours: int = 24
+    otel_enabled: bool = False
+    otel_exporter_otlp_endpoint: str | None = None
+    otel_service_name: str = "debt-renegotiation-copilot-api"
+    langfuse_enabled: bool = False
+    langfuse_host: str = "https://cloud.langfuse.com"
+    langfuse_public_key: str | None = None
+    langfuse_secret_key: str | None = None
 
     def __repr__(self) -> str:  # never print the database URL or the LLM key
         return (
@@ -80,7 +87,11 @@ class Settings:
             f"llm_timeout_s={self.llm_timeout_s}, llm_max_retries={self.llm_max_retries}, "
             f"context_budget_chars={self.context_budget_chars}, "
             f"income_conflict_tolerance_pct={self.income_conflict_tolerance_pct}, "
-            f"balance_max_age_hours={self.balance_max_age_hours})"
+            f"balance_max_age_hours={self.balance_max_age_hours}, "
+            f"otel_enabled={self.otel_enabled}, "
+            f"otel_exporter_otlp_endpoint={self.otel_exporter_otlp_endpoint!r}, "
+            f"otel_service_name={self.otel_service_name!r}, "
+            f"langfuse_enabled={self.langfuse_enabled}, langfuse_host={self.langfuse_host!r})"
         )
 
     @property
@@ -102,6 +113,24 @@ def load_settings(env: Mapping[str, str] | None = None) -> Settings:
     llm_base_url = source.get("LLM_BASE_URL", "").strip() or Settings.llm_base_url
     if not llm_base_url.startswith(("http://", "https://")):
         raise ConfigError("LLM_BASE_URL must be an http(s) URL")
+    otel_enabled = _boolean(source, "OTEL_ENABLED", False)
+    otel_endpoint = source.get("OTEL_EXPORTER_OTLP_ENDPOINT", "").strip() or None
+    if otel_enabled and not otel_endpoint:
+        raise ConfigError("OTEL_EXPORTER_OTLP_ENDPOINT is required when OTEL_ENABLED=true")
+    if otel_endpoint and not otel_endpoint.startswith(("http://", "https://")):
+        raise ConfigError("OTEL_EXPORTER_OTLP_ENDPOINT must be an http(s) URL")
+    langfuse_enabled = _boolean(source, "LANGFUSE_ENABLED", False)
+    langfuse_host = source.get("LANGFUSE_HOST", "").strip() or Settings.langfuse_host
+    if not langfuse_host.startswith(("http://", "https://")):
+        raise ConfigError("LANGFUSE_HOST must be an http(s) URL")
+    langfuse_public = source.get("LANGFUSE_PUBLIC_KEY", "").strip() or None
+    langfuse_secret = source.get("LANGFUSE_SECRET_KEY", "").strip() or None
+    if langfuse_enabled:
+        for name, value in (
+            ("LANGFUSE_PUBLIC_KEY", langfuse_public), ("LANGFUSE_SECRET_KEY", langfuse_secret)
+        ):
+            if not value:
+                raise ConfigError(f"{name} is required when LANGFUSE_ENABLED=true")
     return Settings(
         database_url=database_url,
         mcp_server_url=mcp_server_url,
@@ -123,4 +152,11 @@ def load_settings(env: Mapping[str, str] | None = None) -> Settings:
             source, "INCOME_CONFLICT_TOLERANCE_PCT", 10.0, 0, 100
         ),
         balance_max_age_hours=_integer(source, "BALANCE_MAX_AGE_HOURS", 24, 1, 8760),
+        otel_enabled=otel_enabled,
+        otel_exporter_otlp_endpoint=otel_endpoint,
+        otel_service_name=source.get("OTEL_SERVICE_NAME", "").strip() or Settings.otel_service_name,
+        langfuse_enabled=langfuse_enabled,
+        langfuse_host=langfuse_host,
+        langfuse_public_key=langfuse_public,
+        langfuse_secret_key=langfuse_secret,
     )

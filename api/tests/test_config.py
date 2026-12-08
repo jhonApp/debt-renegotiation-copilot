@@ -112,3 +112,50 @@ def test_invalid_context_settings_raise(name: str, value: str) -> None:
     with pytest.raises(ConfigError) as info:
         load_settings({"DATABASE_URL": DB, name: value})
     assert name in str(info.value)
+
+
+def test_observability_flags_default_off() -> None:
+    s = load_settings({"DATABASE_URL": DB})
+    assert s.otel_enabled is False and s.langfuse_enabled is False
+    assert s.otel_exporter_otlp_endpoint is None
+    assert s.otel_service_name == "debt-renegotiation-copilot-api"
+    assert s.langfuse_host == "https://cloud.langfuse.com"
+
+
+@pytest.mark.parametrize(
+    "env",
+    [
+        {"OTEL_ENABLED": "true"},
+        {"OTEL_ENABLED": "true", "OTEL_EXPORTER_OTLP_ENDPOINT": "collector:4318"},
+        {"OTEL_EXPORTER_OTLP_ENDPOINT": "ftp://x"},
+        {"LANGFUSE_ENABLED": "true"},
+        {"LANGFUSE_ENABLED": "true", "LANGFUSE_PUBLIC_KEY": "pk"},
+        {"LANGFUSE_ENABLED": "true", "LANGFUSE_SECRET_KEY": "sk"},
+        {"LANGFUSE_HOST": "cloud.langfuse.com"},
+        {"OTEL_ENABLED": "maybe"},
+    ],
+)
+def test_enabled_adapter_requires_its_settings(env: dict[str, str]) -> None:
+    with pytest.raises(ConfigError):
+        load_settings({"DATABASE_URL": DB, **env})
+
+
+def test_enabled_adapter_accepts_complete_settings() -> None:
+    s = load_settings({
+        "DATABASE_URL": DB, "OTEL_ENABLED": "true",
+        "OTEL_EXPORTER_OTLP_ENDPOINT": "http://collector:4318", "LANGFUSE_ENABLED": "true",
+        "LANGFUSE_PUBLIC_KEY": "pk-1", "LANGFUSE_SECRET_KEY": "sk-1",
+    })
+    assert s.otel_enabled and s.langfuse_enabled
+
+
+def test_observability_secrets_not_in_repr() -> None:
+    s = load_settings({
+        "DATABASE_URL": DB, "LANGFUSE_ENABLED": "true",
+        "LANGFUSE_PUBLIC_KEY": "pk-visible-test", "LANGFUSE_SECRET_KEY": "sk-secret-test",
+    })
+    text = repr(s)
+    assert "sk-secret-test" not in text and "pk-visible-test" not in text
+    with pytest.raises(ConfigError) as info:
+        load_settings({"DATABASE_URL": DB, "LANGFUSE_ENABLED": "true", "LANGFUSE_PUBLIC_KEY": "pk-1"})
+    assert "pk-1" not in str(info.value)
