@@ -6,7 +6,10 @@ the recorded run does.
 
 from __future__ import annotations
 
+from typing import Any
+
 from app.contracts import DecisionResponse
+from app.observability import FORBIDDEN_KEYS
 from tests.e2e.scenarios import SCENARIOS, Scenario
 
 ROUTE = {
@@ -43,3 +46,48 @@ def assert_scenario_outcome(scenario: Scenario, decision: DecisionResponse, rout
     if key == "5":
         assert [e.code for e in decision.errors] == ["HUMAN_REFERRAL"], key
     assert len(SCENARIOS) == 6
+
+
+_DIAGNOSTIC_EVENTS = ("guardrail.input", "guardrail.output", "llm.call")
+_SCALARS = (str, int, float, bool, type(None))
+
+
+def _flat(data: dict[str, Any]) -> str:
+    """Scalar entries only, sorted; forbidden keys (message, prompt, raw output...) never appear."""
+    return " ".join(
+        f"{k}={v}" for k, v in sorted(data.items())
+        if isinstance(v, _SCALARS) and k not in FORBIDDEN_KEYS
+    )
+
+
+async def diagnostic(e2e: Any, response: Any, decision: DecisionResponse, customer: str) -> str:
+    """A compact, text-free account of one run: why the status is what it is."""
+    trace = response.headers["X-Trace-Id"]
+    record = await e2e.reload(decision.session_id, customer)
+    state = record.state
+    lines = [
+        f"readiness={decision.readiness.status.value} errors={[e.code for e in decision.errors]}",
+        "blockers=" + str([
+            f"{b.rule_id}:{b.field}:{b.type.value}:{b.resolution.value}" for b in decision.pending_blockers
+        ]),
+        "topics=" + str([t.code for t in decision.investigation_topics]),
+        "facts=" + str([f"{f.field}[{f.source}]:confirmed={f.confirmed}" for f in state.facts]),
+        f"intent={state.intent.type.value if state.intent else None}",
+        "gaps=" + str([g.field for g in state.gaps]),
+        "conflicts=" + str([f"{c.field}:blocking={c.blocking}" for c in state.conflicts]),
+        f"analysis_status={state.analysis_status}",
+    ]
+    for event in e2e.events(trace):
+        if event.event in _DIAGNOSTIC_EVENTS or event.status != "ok":
+            lines.append(f"event {event.event} step={event.step} status={event.status} "
+                         + _flat(event.data))
+    return "\n".join(lines)
+
+
+def assert_with_diagnostic(
+    scenario: Scenario, decision: DecisionResponse, route: str, diag: str
+) -> None:
+    try:
+        assert_scenario_outcome(scenario, decision, route)
+    except AssertionError as exc:
+        raise AssertionError(f"{exc}\n--- diagnostic scenario {scenario.key} ---\n{diag}") from exc

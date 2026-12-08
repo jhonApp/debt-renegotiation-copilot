@@ -18,7 +18,7 @@ from app.errors import AppError, ErrorCode
 from app.llm import FakeLLMClient
 from tests.context.states import MALICIOUS
 from tests.e2e.conftest import E2E, fixture_text, scripted
-from tests.e2e.outcomes import FIXTURE, assert_scenario_outcome
+from tests.e2e.outcomes import FIXTURE, assert_scenario_outcome, assert_with_diagnostic, diagnostic
 from tests.e2e.scenarios import SCENARIOS
 
 pytestmark = pytest.mark.integration
@@ -74,6 +74,23 @@ async def test_shared_outcome_assertions_fail_on_a_wrong_status(stack_factory: A
     end = e2e.events(response.headers["X-Trace-Id"], "run.end")[-1]
     with pytest.raises(AssertionError):
         assert_scenario_outcome(scenario, decision, str(end.data["route"]))
+
+
+async def test_diagnostic_is_produced_on_a_failing_outcome(stack_factory: Any) -> None:
+    e2e: E2E = await stack_factory(scripted("scenario2_missing_capacity.json"))
+    scenario = SCENARIOS[0]  # expects READY, the recording gives NOT_READY
+    response = await e2e.post(scenario.customer, scenario.message)
+    decision = parse(response)
+    end = e2e.events(response.headers["X-Trace-Id"], "run.end")[-1]
+    diag = await diagnostic(e2e, response, decision, scenario.customer)
+    with pytest.raises(AssertionError) as caught:
+        assert_with_diagnostic(scenario, decision, str(end.data["route"]), diag)
+    text = str(caught.value)
+    for part in ("diagnostic scenario 1", "readiness=NOT_READY", "blockers=", "topics=", "facts=",
+                 "intent=", "event guardrail.input", "event guardrail.output", "event llm.call",
+                 "stop_reason=", "retries=", "output_tokens=", "cost_usd="):
+        assert part in text, part
+    assert scenario.message not in text and "<untrusted" not in text
 
 
 async def test_scenario2_missing_capacity_gives_capacity_topic(stack_factory: Any) -> None:

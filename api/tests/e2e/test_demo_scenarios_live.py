@@ -19,7 +19,7 @@ import pytest
 from app.contracts import DecisionResponse
 from app.llm import OpenRouterClient
 from tests.e2e.conftest import E2E
-from tests.e2e.outcomes import assert_scenario_outcome
+from tests.e2e.outcomes import assert_with_diagnostic, diagnostic
 from tests.e2e.scenarios import SCENARIOS
 
 COST_CAP_USD = 0.30
@@ -61,7 +61,10 @@ async def test_six_scenarios_with_real_model(stack_factory: Any) -> None:
         evidence.append({"scenario": scenario.key, "status": status, "route": end.data["route"]})
         print({"scenario": scenario.key, "status": status, "route": end.data["route"]})
         assert cost <= COST_CAP_USD, "cost cap exceeded"
-        assert_scenario_outcome(scenario, decision, str(end.data["route"]))
+        diag = await diagnostic(e2e, response, decision, scenario.customer)
+        print(f"--- diagnostic scenario {scenario.key} ---")
+        print(diag)
+        assert_with_diagnostic(scenario, decision, str(end.data["route"]), diag)
     print({"evidence": evidence, "tokens": (tokens_in, tokens_out), "cost_usd": cost})
     assert tokens_in > 0 and tokens_out > 0
     assert 0 < cost <= COST_CAP_USD
