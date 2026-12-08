@@ -6,6 +6,8 @@ The optional packages are imported lazily, so a default install never loads them
 from __future__ import annotations
 
 import importlib
+import threading
+from collections.abc import Callable
 from types import ModuleType
 
 from app.config import Settings
@@ -24,6 +26,34 @@ def require_package(module: str) -> ModuleType:
         raise ConfigError(
             f"package {module!r} is not installed; run: {INSTALL_HINT}"
         ) from exc
+
+
+def shutdown_adapters(observer: Observer, client: LLMClient, timeout_s: float = 5.0) -> None:
+    """Flush and close whatever adapters `build_observer` and `wrap_llm` put in place.
+
+    Never raises. Each step is bounded by `timeout_s`: a slow backend delays the shutdown by at
+    most that long (the work continues in a daemon thread).
+    """
+    members = observer.members if isinstance(observer, CompositeObserver) else (observer,)
+    steps: list[Callable[[], object]] = []
+    for member in members:
+        close = getattr(member, "shutdown", None)
+        if callable(close):
+            steps.append(close)
+    flush = getattr(client, "flush", None)
+    if callable(flush):
+        steps.append(lambda: flush(timeout_s))
+    for step in steps:
+        worker = threading.Thread(target=_quietly, args=(step,), daemon=True)
+        worker.start()
+        worker.join(timeout_s)
+
+
+def _quietly(step: Callable[[], object]) -> None:
+    try:
+        step()
+    except Exception:  # noqa: BLE001 - shutting down never raises
+        return
 
 
 def build_observer(settings: Settings, base: Observer) -> Observer:

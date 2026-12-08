@@ -34,6 +34,10 @@ class CompositeObserver:
     def __init__(self, *observers: Observer) -> None:
         self._observers = observers
 
+    @property
+    def members(self) -> tuple[Observer, ...]:
+        return self._observers
+
     def emit(self, event: Event) -> None:
         for observer in self._observers:
             try:
