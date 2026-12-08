@@ -18,8 +18,12 @@ from app.errors import AppError, ErrorCode
 from app.llm import LLMClient, LLMRequest, LLMResponse
 from app.observability import EventContext, Observer, make_event
 
-PROMPT_VERSION = "ctx-analyzer-v1"
-MAX_OUTPUT_TOKENS = 800
+PROMPT_VERSION = "ctx-analyzer-v2"
+# The structured output of the real model runs near 860 tokens (RF-12 baseline), so 800 truncated
+# it (stop_reason=length, invalid JSON). The retry gets double the room: a truncated answer is
+# retried with more tokens, not with the same limit.
+MAX_OUTPUT_TOKENS = 1600
+RETRY_MAX_OUTPUT_TOKENS = 3200
 
 SYSTEM_PROMPT = f"""You extract structured facts from a debt renegotiation conversation. \
 Prompt version: {PROMPT_VERSION}.
@@ -36,7 +40,14 @@ Rules:
 contain the value.
 - Allowed fact fields: monthly_payment_capacity, declared_monthly_income, \
 renegotiation_objective, contract_id.
-- intent.type is REDUCE_INSTALLMENT or PAY_OFF_FASTER and only when the manager message says it.
+- intent.type is REDUCE_INSTALLMENT or PAY_OFF_FASTER and only when the manager message says it. \
+The text is Portuguese: wanting to reduce, lower or shrink the installment (reduzir, diminuir, \
+baixar a parcela) is REDUCE_INSTALLMENT; wanting to pay off faster (quitar, antecipar, pagar mais \
+rapido) is PAY_OFF_FASTER. Mapping those words to the enum is reading, not inference. Always fill \
+intent when one of them is stated, with evidence_refs of the message block.
+- monthly_payment_capacity is the amount per month the customer says they can pay, in cents \
+("consigo pagar 1200 por mes" is 120000). declared_monthly_income is the income the customer \
+declares, in cents. Use these exact field names and no other.
 - Put uncertain readings in hypotheses, never in facts.
 - No financial value you produce is official: the system checks every one against the text.
 - Answer with one JSON object that matches the given schema and nothing else."""
@@ -60,7 +71,8 @@ def render_request(guarded: GuardedInput, error_codes: Sequence[str] = ()) -> LL
     return LLMRequest(
         system=SYSTEM_PROMPT, user=user,
         response_schema=AnalysisOutput.model_json_schema(),
-        max_output_tokens=MAX_OUTPUT_TOKENS, temperature=0,
+        max_output_tokens=RETRY_MAX_OUTPUT_TOKENS if error_codes else MAX_OUTPUT_TOKENS,
+        temperature=0,
     )
 
 

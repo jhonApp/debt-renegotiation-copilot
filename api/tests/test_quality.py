@@ -12,7 +12,7 @@ def run(*args: str) -> subprocess.CompletedProcess[str]:
 
 
 def test_ruff_and_mypy_pass() -> None:
-    ruff = run("ruff", "check", "app", "tests")
+    ruff = run("ruff", "check", "app", "tests", "evals")
     assert ruff.returncode == 0, ruff.stdout + ruff.stderr
-    mypy = run("mypy", "--strict", "app")
+    mypy = run("mypy", "--strict", "app", "evals")
     assert mypy.returncode == 0, mypy.stdout + mypy.stderr

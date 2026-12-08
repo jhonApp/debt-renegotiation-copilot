@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 from collections.abc import Mapping
 from dataclasses import dataclass
+from pathlib import Path
 
 from app.errors import ConfigError
 
@@ -47,6 +48,28 @@ def _boolean(env: Mapping[str, str], name: str, default: bool) -> bool:
 
 
 DEFAULT_EMBEDDING_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+DEFAULT_WEB_PORT = 5174
+DEFAULT_RAG_DOCS_DIR = str(Path(__file__).resolve().parents[2] / "db" / "seed" / "docs")
+
+
+def _origins(env: Mapping[str, str]) -> tuple[str, ...]:
+    """Comma-separated http(s) origins; the default is the web origin of `WEB_PORT`."""
+    raw = env.get("CORS_ALLOW_ORIGINS", "").strip()
+    if not raw:
+        port = _integer(env, "WEB_PORT", DEFAULT_WEB_PORT, 1, 65535)
+        return (f"http://localhost:{port}",)
+    origins: list[str] = []
+    for item in raw.split(","):
+        origin = item.strip().rstrip("/")
+        if not origin:
+            continue
+        rest = origin.split("://", 1)[1] if origin.startswith(("http://", "https://")) else ""
+        if not rest or "/" in rest or rest == "*":
+            raise ConfigError("CORS_ALLOW_ORIGINS must list http(s) origins without a path")
+        origins.append(origin)
+    if not origins:
+        raise ConfigError("CORS_ALLOW_ORIGINS must list at least one origin")
+    return tuple(origins)
 
 
 @dataclass(frozen=True)
@@ -76,6 +99,10 @@ class Settings:
     langfuse_host: str = "https://cloud.langfuse.com"
     langfuse_public_key: str | None = None
     langfuse_secret_key: str | None = None
+    cors_allow_origins: tuple[str, ...] = (f"http://localhost:{DEFAULT_WEB_PORT}",)
+    debug_routes_enabled: bool = True
+    rag_auto_ingest: bool = True
+    rag_docs_dir: str = DEFAULT_RAG_DOCS_DIR
 
     def __repr__(self) -> str:  # never print the database URL or the LLM key
         return (
@@ -91,7 +118,10 @@ class Settings:
             f"otel_enabled={self.otel_enabled}, "
             f"otel_exporter_otlp_endpoint={self.otel_exporter_otlp_endpoint!r}, "
             f"otel_service_name={self.otel_service_name!r}, "
-            f"langfuse_enabled={self.langfuse_enabled}, langfuse_host={self.langfuse_host!r})"
+            f"langfuse_enabled={self.langfuse_enabled}, langfuse_host={self.langfuse_host!r}, "
+            f"cors_allow_origins={self.cors_allow_origins!r}, "
+            f"debug_routes_enabled={self.debug_routes_enabled}, "
+            f"rag_auto_ingest={self.rag_auto_ingest}, rag_docs_dir={self.rag_docs_dir!r})"
         )
 
     @property
@@ -159,4 +189,8 @@ def load_settings(env: Mapping[str, str] | None = None) -> Settings:
         langfuse_host=langfuse_host,
         langfuse_public_key=langfuse_public,
         langfuse_secret_key=langfuse_secret,
+        cors_allow_origins=_origins(source),
+        debug_routes_enabled=_boolean(source, "DEBUG_ROUTES_ENABLED", True),
+        rag_auto_ingest=_boolean(source, "RAG_AUTO_INGEST", True),
+        rag_docs_dir=source.get("RAG_DOCS_DIR", "").strip() or DEFAULT_RAG_DOCS_DIR,
     )

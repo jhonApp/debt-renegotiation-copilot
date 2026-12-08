@@ -159,3 +159,39 @@ def test_observability_secrets_not_in_repr() -> None:
     with pytest.raises(ConfigError) as info:
         load_settings({"DATABASE_URL": DB, "LANGFUSE_ENABLED": "true", "LANGFUSE_PUBLIC_KEY": "pk-1"})
     assert "pk-1" not in str(info.value)
+
+
+def test_http_settings_defaults_and_ranges() -> None:
+    s = load_settings({"DATABASE_URL": DB})
+    assert s.cors_allow_origins == ("http://localhost:5174",)
+    assert s.debug_routes_enabled is True and s.rag_auto_ingest is True
+    assert s.rag_docs_dir.replace("\\", "/").endswith("db/seed/docs")
+    custom = load_settings({
+        "DATABASE_URL": DB, "WEB_PORT": "5180", "DEBUG_ROUTES_ENABLED": "false",
+        "RAG_AUTO_INGEST": "0", "RAG_DOCS_DIR": "/app/seed-docs",
+    })
+    assert custom.cors_allow_origins == ("http://localhost:5180",)
+    assert (custom.debug_routes_enabled, custom.rag_auto_ingest) == (False, False)
+    assert custom.rag_docs_dir == "/app/seed-docs"
+    listed = load_settings({
+        "DATABASE_URL": DB, "CORS_ALLOW_ORIGINS": "https://a.example, http://b.example:81/",
+    })
+    assert listed.cors_allow_origins == ("https://a.example", "http://b.example:81")
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        {"CORS_ALLOW_ORIGINS": "*"},
+        {"CORS_ALLOW_ORIGINS": "localhost:5174"},
+        {"CORS_ALLOW_ORIGINS": "http://a.example/path"},
+        {"CORS_ALLOW_ORIGINS": " , "},
+        {"WEB_PORT": "0"},
+        {"DEBUG_ROUTES_ENABLED": "maybe"},
+        {"RAG_AUTO_INGEST": "maybe"},
+    ],
+)
+def test_invalid_http_settings_raise(extra: dict[str, str]) -> None:
+    with pytest.raises(ConfigError) as info:
+        load_settings({"DATABASE_URL": DB, **extra})
+    assert "secret-pw" not in str(info.value)

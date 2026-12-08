@@ -1,6 +1,6 @@
 # Evaluation and functional verification
 
-Status: Draft · Date: 2026-12-07 · Links: [PRD RF-12](PRD.md) · [ADR-010](adr/ADR-010-test-levels.md) · [observability](observability.md)
+Status: Implemented (RF-12; baseline pending the owner's live run) · Date: 2026-12-07 · Links: [PRD RF-12](PRD.md) · [spec](features/RF-12-evals/spec.md) · [ADR-010](adr/ADR-010-test-levels.md) · [observability](observability.md)
 
 ## What is deterministic and what is not
 
@@ -13,6 +13,8 @@ Status: Draft · Date: 2026-12-07 · Links: [PRD RF-12](PRD.md) · [ADR-010](adr
 Evals cover only the non-deterministic parts. Tests never call the real LLM; `make live` and `make evals` may.
 
 ## Dataset (`evals/dataset`)
+
+Files: `analyzer.jsonl` (24 cases, 6 held-out), `rag.jsonl` (20 cases, 5 held-out), `manifest.json` (`dataset_version` and a SHA-256 of the held-out cases: the loader refuses a silent edit; change a held-out case only with a version bump and a new hash) and `recorded/analyzer.json` (recorded model outputs of fake mode, three of them deliberately defective). Tags come from a closed set defined in `api/evals/models.py`.
 
 20–30 labelled fictional conversations with intent, declared facts, conflicts and relevant documents. Must include hard cases: contradictory income, vague capacity, ambiguous objective, message with no new information, invented financial value, malicious document.
 
@@ -46,6 +48,8 @@ Computed from the events in [observability](observability.md) and the seven demo
 | Cost per run | How many tokens per run? | `llm.call` input/output tokens |
 | Resolution Rate | In how many of the seven scenarios does the flow end in the expected route and status with no manual step? | Demo scenarios (L4 and L5) |
 
+Implemented by `make evals`: Cost per run, Retry Rate (LLM) and Latency p50 / p95 of the LLM step, from the `llm.call` events. Deferred, listed in every report with the reason: Tool Selection Accuracy and Resolution Rate (they need the workflow, RF-09), Tool Success Rate and Argument Accuracy (the MCP client is faked in evals, so the numbers would be trivially 100%).
+
 Customer satisfaction is out of scope: the POC uses fictional data and has no real customer. No targets until a baseline is measured (see below).
 
 ## Repeats and pass^k
@@ -63,3 +67,5 @@ The seven demo scenarios ([PRD](PRD.md) §7) run end to end with recorded Analyz
 ## Commands
 
 `make test` (L1–L4) · `make live` (L5) · `make evals` (dataset, report in `evals/reports/`).
+
+`make evals` runs both suites in fake mode (recorded outputs, no key; the RAG suite is `skipped` when Postgres is down) and prints the report paths. Flags go through `EVALS_ARGS`: `--suite analyzer|rag|all`, `--llm fake|real`, `--k N`, `--split tune|heldout|all`, `--cost-cap USD` (hard maximum 0.25), `--baseline`, `--force`. Real mode needs `OPENROUTER_API_KEY`, `LLM_MODEL` and `LIVE_APPROVED=1` in the process environment and stops at the cost cap; for example `make evals EVALS_ARGS="--llm real --k 3 --baseline"` writes `evals/reports/baseline.json` and `baseline.md`. Fake-mode numbers are a harness self-test, never model quality. Exit codes: 0 ran, 2 usage or data error, 3 aborted by the cost cap.

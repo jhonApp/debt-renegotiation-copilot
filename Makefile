@@ -12,9 +12,12 @@ env-check:
 ports-check: env-check
 	@bash scripts/ports-check.sh
 
+# The api opens its Postgres pool as app_rw at startup, and that role is created by the migrations:
+# so the database comes up first, is migrated and seeded, and only then the rest of the stack.
 up: env-check ports-check
-	$(COMPOSE) up -d --build --wait
+	$(COMPOSE) up -d --wait postgres
 	$(MAKE) migrate seed
+	$(COMPOSE) up -d --build --wait
 
 down: env-check
 	$(COMPOSE) down
@@ -35,14 +38,13 @@ test-go: env-check
 	bash scripts/test-go.sh
 
 lint:
-	cd api && uv run ruff check app tests && uv run mypy --strict app
+	cd api && uv run ruff check app tests evals && uv run mypy --strict app evals
 
 check: lint test test-go
 
 live: env-check
-	@grep -Eq '^OPENROUTER_API_KEY=.+' $(ENV_FILE) || { echo "OPENROUTER_API_KEY is empty in $(ENV_FILE): 'make live' needs it."; exit 1; }
-	@echo "live: not implemented until RF-09"
+	@bash scripts/live-check.sh
 
-evals: env-check
-	@grep -Eq '^OPENROUTER_API_KEY=.+' $(ENV_FILE) || { echo "OPENROUTER_API_KEY is empty in $(ENV_FILE): 'make evals' needs it."; exit 1; }
-	@echo "evals: not implemented until RF-12"
+# Fake mode by default (no key, no database needed). Extra flags: make evals EVALS_ARGS="--llm real"
+evals:
+	cd api && uv run python -m evals $(EVALS_ARGS)

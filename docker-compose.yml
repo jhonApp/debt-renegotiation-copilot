@@ -44,6 +44,14 @@ services:
       LLM_MODEL: ${LLM_MODEL:-}
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
       LOG_PAYLOADS: ${LOG_PAYLOADS:-false}
+      CORS_ALLOW_ORIGINS: ${CORS_ALLOW_ORIGINS:-http://localhost:${WEB_PORT:-5174}}
+      DEBUG_ROUTES_ENABLED: ${DEBUG_ROUTES_ENABLED:-true}
+      RAG_AUTO_INGEST: ${RAG_AUTO_INGEST:-true}
+      RAG_DOCS_DIR: /app/seed-docs
+      EMBEDDING_CACHE_DIR: /models-cache
+    volumes:
+      - ./db/seed/docs:/app/seed-docs:ro
+      - modelcache:/models-cache
     ports:
       - "${API_PORT:-8001}:8001"
     depends_on:
@@ -72,3 +80,4 @@ services:
 
 volumes:
   pgdata:
+  modelcache:
