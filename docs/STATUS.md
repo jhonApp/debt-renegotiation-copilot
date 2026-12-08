@@ -14,7 +14,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-07 | Context Intelligence Worker | 2 | RF-02, RF-05, RF-06 | yes | 4/4 | 16/16 | passed | success | 2026-12-07 6e55358 |
 | RF-08 | Decision Worker | 2 | RF-03, RF-04, RF-05 | yes | 3/3 | 12/12 | n/a | success | 2026-12-07 d825ebb |
 | RF-09 | API + workflow | 3 | RF-07, RF-08 | no | none | none | none | not started | none |
-| RF-10 | Observability adapters (optional) | 5 | RF-05, RF-07 | yes | 3/3 | 0/10 | pending | in progress | none |
+| RF-10 | Observability adapters (optional) | 5 | RF-05, RF-07 | yes | 3/3 | 9/10 | pending | implemented | 2026-12-07 9c016b3 |
 | RF-11 | Manager Workspace | 4 | RF-09 | no | none | none | none | not started | none |
 | RF-12 | Evals | 4 | RF-06, RF-07 | no | none | none | none | not started | none |
 
@@ -137,3 +137,16 @@ Last run: 2026-12-07, commit 6e55358 (verify cycle 2: success)
 - ✓ AC-15 Analyzer with the real model (test_analyzer.py; live: evidence/live-analyzer.md, deepseek/deepseek-v4.1-flash-1017, US$ 0.00032496, commit 3cbe192, 1 passed)
 - ✓ AC-16 settings validated, ruff and mypy --strict pass (test_config.py, test_quality.py)
 Verified: ruff and mypy --strict clean, api/tests 316 passed and 1 skipped (live), ../tests 11 passed, security and dependencies gates approved by the owner (hashes matched); live evidence accepted and not stale (3cbe192..HEAD touches only evidence). Details: docs/features/RF-07-context-worker/evaluation.md
+
+### RF-10. Observability adapters
+Last run: 2026-12-07, commit 9c016b3 (implement-feature, not yet verified)
+- ✓ AC-1 flags off: identity, nothing imported (test_adapters_factory.py::test_flags_off_return_inputs_and_import_nothing)
+- ✓ AC-2 every event type becomes a span, trace id mapping, duration and attributes (test_otel_observer.py)
+- ✓ AC-3 error status and run root (test_otel_observer.py)
+- — AC-4 generation metadata and pass-through proven with fakes (test_langfuse_llm.py); live check pending (needs the owner's approval)
+- ✓ AC-5 backend failure never changes the result (test_otel_observer.py, test_langfuse_llm.py)
+- ✓ AC-6 no forbidden keys, hashed ids, text only with LOG_PAYLOADS (test_adapters_privacy.py)
+- ✓ AC-7 settings validation and secrets out of repr (tests/test_config.py)
+- ✓ AC-8 missing package gives ConfigError with hint (test_adapters_factory.py)
+- ✓ AC-9 real ContextWorker run reaches OTel under one trace id; wrapped client is used (test_adapters_handoff.py)
+- ✓ AC-10 env example, docs, ruff and mypy, existing suites (stack smoke tests soft-failed: no compose stack in this worktree)
