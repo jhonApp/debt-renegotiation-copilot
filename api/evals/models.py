@@ -162,13 +162,26 @@ class CaseResult:
 
 @dataclass(frozen=True)
 class RagCaseResult:
+    """Counts of one retrieval case (k=1: retrieval is deterministic)."""
+
     case_id: str
     split: Split
-    recall: float | None
-    precision: float | None
+    relevant_total: int
+    relevant_found: int
+    retrieved_total: int
     isolation_violations: int
     retrieved: tuple[str, ...]
     passed: bool
+
+    @property
+    def recall(self) -> float | None:
+        return self.relevant_found / self.relevant_total if self.relevant_total else None
+
+    @property
+    def precision(self) -> float | None:
+        if not self.relevant_total or not self.retrieved_total:
+            return None
+        return self.relevant_found / self.retrieved_total
 
 
 @dataclass(frozen=True)

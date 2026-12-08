@@ -16,7 +16,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-09 | API + workflow | 3 | RF-07, RF-08 | no | none | none | none | not started | none |
 | RF-10 | Observability adapters (optional) | 5 | RF-05, RF-07 | no | none | none | none | not started | none |
 | RF-11 | Manager Workspace | 4 | RF-09 | no | none | none | none | not started | none |
-| RF-12 | Evals | 4 | RF-06, RF-07 | yes | 1/4 | 0/13 | pending | in progress | none |
+| RF-12 | Evals | 4 | RF-06, RF-07 | yes | 2/4 | 0/13 | pending | in progress | none |
 
 ## Criteria
 
