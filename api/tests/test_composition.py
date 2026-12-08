@@ -14,6 +14,7 @@ from app.http import create_app
 from app.http.links import PostgresLinkChecker
 from app.llm import LLMRequest
 from app.observability import InMemoryRunStore
+from app.rag import KnowledgeDocument
 from app.rag.repository import PostgresKnowledgeRepository
 from app.session import PostgresSessionRepository
 from app.workflow import WorkflowRunner
@@ -139,6 +140,28 @@ async def test_bootstrap_ingests_when_empty_and_is_idempotent(corpus_dir: Path) 
     assert again.status == "ready" and len(repo.rows) == chunks
     last = [e for e in store.all_events() if e.event == "rag.bootstrap"][-1]
     assert last.data["ingested"] is False and last.data["chunks"] == chunks
+
+
+async def test_bootstrap_never_prunes_rows_it_does_not_own(corpus_dir: Path) -> None:
+    """A row written by another client while the slow ingest runs must survive it."""
+    repo, store = InMemoryKnowledgeRepository(), InMemoryRunStore()
+    await repo.replace_document(
+        KnowledgeDocument(doc_id="test-sch-other", doc_type="policy", customer_id=None,
+                          title="t", body="b"),
+        [("x", [0.0] * 12)],
+    )
+
+    class EmptyAtCount:  # the count saw an empty table, the foreign row arrived afterwards
+        async def count(self) -> int:
+            return 0
+
+    boot = KnowledgeBootstrap(
+        HashEmbeddingProvider(), repo, EmptyAtCount(),  # type: ignore[arg-type]
+        write_corpus(corpus_dir), store,
+    )
+    await boot.run()
+    assert repo.pruned_with == []
+    assert "test-sch-other" in {row[0] for row in repo.rows}
 
 
 async def test_bootstrap_with_auto_ingest_off_reports_empty(corpus_dir: Path) -> None:

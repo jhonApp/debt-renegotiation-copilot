@@ -104,8 +104,10 @@ class KnowledgeBootstrap:
             warm = True
             chunks = await self._counter.count()
             if chunks == 0 and self._auto_ingest:
+                # prune=False: the table was empty when counted, and rows written meanwhile by
+                # another client (tests, `make ingest`) are not this ingest's to delete.
                 report = await ingest_corpus(
-                    self._docs_dir, self._provider, self._repository, self._observer
+                    self._docs_dir, self._provider, self._repository, self._observer, prune=False
                 )
                 ingested, documents, chunks = True, report.documents, report.chunks
             self.status = "ready" if chunks > 0 else "empty"
