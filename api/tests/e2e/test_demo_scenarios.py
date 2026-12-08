@@ -88,7 +88,7 @@ async def test_diagnostic_is_produced_on_a_failing_outcome(stack_factory: Any) -
     text = str(caught.value)
     for part in ("diagnostic scenario 1", "readiness=NOT_READY", "blockers=", "topics=", "facts=",
                  "intent=", "event guardrail.input", "event guardrail.output", "event llm.call",
-                 "stop_reason=", "retries=", "output_tokens=", "cost_usd="):
+                 "error_code=", "stop_reason=", "retries=", "output_tokens=", "cost_usd="):
         assert part in text, part
     assert scenario.message not in text and "<untrusted" not in text
 

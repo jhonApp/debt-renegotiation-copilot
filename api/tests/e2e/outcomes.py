@@ -80,7 +80,7 @@ async def diagnostic(e2e: Any, response: Any, decision: DecisionResponse, custom
     for event in e2e.events(trace):
         if event.event in _DIAGNOSTIC_EVENTS or event.status != "ok":
             lines.append(f"event {event.event} step={event.step} status={event.status} "
-                         + _flat(event.data))
+                         f"error_code={event.error_code} " + _flat(event.data))
     return "\n".join(lines)
 
 
