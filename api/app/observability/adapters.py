@@ -11,7 +11,7 @@ from types import ModuleType
 from app.config import Settings
 from app.errors import ConfigError
 from app.llm.client import LLMClient
-from app.observability.observer import Observer
+from app.observability.observer import CompositeObserver, Observer
 
 INSTALL_HINT = "uv sync --extra observability"
 
@@ -32,7 +32,9 @@ def build_observer(settings: Settings, base: Observer) -> Observer:
         return base
     require_package("opentelemetry.sdk.trace")
     require_package("opentelemetry.exporter.otlp.proto.http.trace_exporter")
-    return base
+    from app.observability.otel import OtelObserver
+
+    return CompositeObserver(base, OtelObserver.from_settings(settings))
 
 
 def wrap_llm(settings: Settings, client: LLMClient) -> LLMClient:
