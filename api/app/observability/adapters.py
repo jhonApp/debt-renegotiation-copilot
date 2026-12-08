@@ -42,4 +42,8 @@ def wrap_llm(settings: Settings, client: LLMClient) -> LLMClient:
     if not settings.langfuse_enabled:
         return client
     require_package("langfuse")
-    return client
+    from app.observability.langfuse_llm import LangfuseLLMClient, LangfuseSink
+
+    return LangfuseLLMClient(
+        client, LangfuseSink.from_settings(settings), include_text=settings.log_payloads
+    )
