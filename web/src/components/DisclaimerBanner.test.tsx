@@ -1,4 +1,4 @@
-import { screen, waitFor } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import App from "../App";
 import { DISCLAIMER, SIMULATED_AUTH } from "../copy/pt-BR";
@@ -8,7 +8,7 @@ describe("DisclaimerBanner", () => {
   it("shows the disclaimer in every state", async () => {
     // empty
     const first = renderWithSession(<App />);
-    expect(screen.getByText(DISCLAIMER)).toBeVisible();
+    expect(within(screen.getByRole("note", { name: "Aviso" })).getByText(DISCLAIMER)).toBeVisible();
     expect(screen.getByText(SIMULATED_AUTH)).toBeVisible();
     // loading
     let release: () => void = () => undefined;
@@ -24,7 +24,7 @@ describe("DisclaimerBanner", () => {
     const second = renderWithSession(<App />, pendingClient);
     await sendMessage(second.user, screen, "oi");
     await waitFor(() => expect(screen.getByRole("button", { name: /Enviando/ })).toBeDisabled());
-    expect(screen.getByText(DISCLAIMER)).toBeVisible();
+    expect(within(screen.getByRole("note", { name: "Aviso" })).getByText(DISCLAIMER)).toBeVisible();
     release();
     second.unmount();
     // error
@@ -33,6 +33,6 @@ describe("DisclaimerBanner", () => {
     await sendMessage(third.user, screen, "oi");
     await waitFor(() => expect(failing.postMessage).toHaveBeenCalled());
     await waitFor(() => expect(screen.getByRole("button", { name: "Enviar" })).toBeInTheDocument());
-    expect(screen.getByText(DISCLAIMER)).toBeVisible();
+    expect(within(screen.getByRole("note", { name: "Aviso" })).getByText(DISCLAIMER)).toBeVisible();
   });
 });

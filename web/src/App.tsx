@@ -1,8 +1,11 @@
 import { ConversationPanel } from "./components/ConversationPanel";
 import { DisclaimerBanner } from "./components/DisclaimerBanner";
+import { ErrorBanner } from "./components/ErrorBanner";
 import { EvidencePanel } from "./components/EvidencePanel";
 import { Header } from "./components/Header";
+import { HumanReviewPanel } from "./components/HumanReviewPanel";
 import { ReadinessPanel } from "./components/ReadinessPanel";
+import { ScenariosPanel } from "./components/ScenariosPanel";
 import { TopicsPanel } from "./components/TopicsPanel";
 import { copy } from "./copy/pt-BR";
 import { errorCopy } from "./api/errors";
@@ -36,14 +39,19 @@ export default function App() {
       <DisclaimerBanner />
       <Header />
       <LiveRegion />
-      <main className="layout">
-        <div className="column">
-          <ConversationPanel />
-        </div>
-        <div className="column">
-          <ReadinessPanel />
-          <EvidencePanel />
-          <TopicsPanel />
+      <main>
+        <ErrorBanner />
+        <div className="layout">
+          <div className="column">
+            <ConversationPanel />
+            <HumanReviewPanel />
+          </div>
+          <div className="column">
+            <ReadinessPanel />
+            <EvidencePanel />
+            <TopicsPanel />
+            <ScenariosPanel />
+          </div>
         </div>
       </main>
     </div>
