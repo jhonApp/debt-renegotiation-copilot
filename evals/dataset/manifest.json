@@ -1,0 +1,9 @@
+{
+  "dataset_version": "1",
+  "analyzer_cases": 24,
+  "rag_cases": 20,
+  "heldout_analyzer": 6,
+  "heldout_rag": 5,
+  "heldout_sha256": "7367e89d5ee5c2bb9606ab9d3c26d0199fba0cfcb962dc7a5c7df8fb07eefedd",
+  "created": "2026-12-07"
+}
