@@ -27,6 +27,9 @@ class _LazyCors:
         self._inner: ASGIApp | None = None
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":  # lifespan runs before the settings exist
+            await self._app(scope, receive, send)
+            return
         if self._inner is None:
             self._inner = CORSMiddleware(
                 self._app,

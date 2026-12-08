@@ -40,8 +40,7 @@ lint:
 check: lint test test-go
 
 live: env-check
-	@grep -Eq '^OPENROUTER_API_KEY=.+' $(ENV_FILE) || { echo "OPENROUTER_API_KEY is empty in $(ENV_FILE): 'make live' needs it."; exit 1; }
-	@echo "live: not implemented until RF-09"
+	@bash scripts/live-check.sh
 
 evals: env-check
 	@grep -Eq '^OPENROUTER_API_KEY=.+' $(ENV_FILE) || { echo "OPENROUTER_API_KEY is empty in $(ENV_FILE): 'make evals' needs it."; exit 1; }

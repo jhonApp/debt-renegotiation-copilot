@@ -7,6 +7,7 @@ REQUIRED_VARIABLES = {
     "MCP_SERVER_URL", "LOG_PAYLOADS", "OTEL_ENABLED", "LANGFUSE_ENABLED",
     "LLM_TIMEOUT_S", "MCP_TIMEOUT_S", "DB_TIMEOUT_S", "BALANCE_MAX_AGE_HOURS",
     "POSTGRES_PORT", "MCP_PORT", "API_PORT", "WEB_PORT",
+    "CORS_ALLOW_ORIGINS", "DEBUG_ROUTES_ENABLED", "RAG_AUTO_INGEST", "RAG_DOCS_DIR",
 }
 
 
@@ -49,3 +50,14 @@ def test_compose_has_no_inline_secrets():
         match = re.search(r"postgresql://\w+:([^@]+)@", line)
         if match:
             assert match.group(1).startswith("${"), "password in a URL must come from the environment"
+
+
+def test_compose_wires_the_api_demo_variables():
+    text = _compose_text()
+    for name in ("CORS_ALLOW_ORIGINS", "DEBUG_ROUTES_ENABLED", "RAG_AUTO_INGEST", "RAG_DOCS_DIR",
+                 "EMBEDDING_CACHE_DIR"):
+        assert re.search(rf"^      {name}:", text, re.M), f"{name} missing in the api service"
+    assert "./db/seed/docs:/app/seed-docs:ro" in text, "seed corpus must be mounted read-only"
+    assert re.search(r"^  modelcache:\s*$", text, re.M), "named volume for the model cache"
+    values = load_env(ROOT / ".env.example")
+    assert values["DEBUG_ROUTES_ENABLED"] == "true" and values["RAG_AUTO_INGEST"] == "true"
