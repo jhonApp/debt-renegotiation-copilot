@@ -13,7 +13,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-06 | RAG | 1 | RF-01 | yes | 3/3 | 10/10 | n/a | success | 2026-12-07 37d7130 |
 | RF-07 | Context Intelligence Worker | 2 | RF-02, RF-05, RF-06 | yes | 4/4 | 16/16 | passed | success | 2026-12-07 6e55358 |
 | RF-08 | Decision Worker | 2 | RF-03, RF-04, RF-05 | yes | 3/3 | 12/12 | n/a | success | 2026-12-07 d825ebb |
-| RF-09 | API + workflow | 3 | RF-07, RF-08 | yes | 4/4 | 11/19 | pending | implemented | 2026-12-07 e903e29 |
+| RF-09 | API + workflow | 3 | RF-07, RF-08 | yes | 4/4 | 11/19 | pending | not verified against a real provider | 2026-12-08 dddbc86 |
 | RF-10 | Observability adapters (optional) | 5 | RF-05, RF-07 | no | none | none | none | not started | none |
 | RF-11 | Manager Workspace | 4 | RF-09 | no | none | none | none | not started | none |
 | RF-12 | Evals | 4 | RF-06, RF-07 | no | none | none | none | not started | none |
@@ -139,7 +139,7 @@ Last run: 2026-12-07, commit 6e55358 (verify cycle 2: success)
 Verified: ruff and mypy --strict clean, api/tests 316 passed and 1 skipped (live), ../tests 11 passed, security and dependencies gates approved by the owner (hashes matched); live evidence accepted and not stale (3cbe192..HEAD touches only evidence). Details: docs/features/RF-07-context-worker/evaluation.md
 
 ### RF-09. API + workflow
-Last run: 2026-12-07, commit e903e29
+Last run: 2026-12-08, commit dddbc86
 - — AC-1 scenario 1 happy path (live pending; fakes pass: tests/e2e/test_demo_scenarios.py::test_scenario1_happy_path_ready_and_simulation, tests/http/test_messages.py)
 - — AC-2 scenario 2 missing capacity (live pending; fakes pass: test_scenario2_missing_capacity_gives_capacity_topic)
 - — AC-3 scenario 3 income conflict (live pending; fakes pass: test_scenario3_income_conflict_gives_clarification_topic)
@@ -159,4 +159,4 @@ Last run: 2026-12-07, commit e903e29
 - ✓ AC-17 privacy (http/test_privacy.py, e2e test_scenario_run_events_have_no_message_text)
 - — AC-18 live check, six scenarios with the real model (live pending: not run, needs the owner's approval; tests/e2e/test_demo_scenarios_live.py is skipped)
 - ✓ AC-19 configuration, packaging and quality (test_config.py, test_repo_hygiene.py, test_live_target.py, test_graph.py::test_langgraph_is_importable, test_quality.py)
-Verified by implement-feature only (not by verify-feature): ruff and mypy --strict clean, api/tests 420 passed and 2 skipped (live) with 4 e2e tests that failed once while other sessions recreated the shared stack and passed on rerun (e2e alone 18 passed, 1 skipped), ../tests 12 passed, api image builds with the frozen lock. Expected gates: dependencies (langgraph, uv.lock), security (authorization, error mapping, debug filter, CORS).
+Verified: ruff and mypy --strict clean, api/tests 424 passed and 2 skipped (live), ../tests 12 passed, security and dependencies gates approved by the owner (hashes matched). Live criteria (AC-1 to AC-6, AC-11, AC-18) pending the owner's live run; RF-10 observability hand-off (build_observer, wrap_llm, set_trace_context) not wired yet, expected. Details: docs/features/RF-09-api-workflow/evaluation.md
