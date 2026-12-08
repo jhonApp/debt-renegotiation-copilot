@@ -16,7 +16,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-09 | API + workflow | 3 | RF-07, RF-08 | no | none | none | none | not started | none |
 | RF-10 | Observability adapters (optional) | 5 | RF-05, RF-07 | no | none | none | none | not started | none |
 | RF-11 | Manager Workspace | 4 | RF-09 | no | none | none | none | not started | none |
-| RF-12 | Evals | 4 | RF-06, RF-07 | yes | 3/4 | 0/13 | pending | in progress | none |
+| RF-12 | Evals | 4 | RF-06, RF-07 | yes | 3/4 | 11/13 | pending | implemented | 2026-12-07 805e232 |
 
 ## Criteria
 
@@ -137,3 +137,20 @@ Last run: 2026-12-07, commit 6e55358 (verify cycle 2: success)
 - ✓ AC-15 Analyzer with the real model (test_analyzer.py; live: evidence/live-analyzer.md, deepseek/deepseek-v4.1-flash-1017, US$ 0.00032496, commit 3cbe192, 1 passed)
 - ✓ AC-16 settings validated, ruff and mypy --strict pass (test_config.py, test_quality.py)
 Verified: ruff and mypy --strict clean, api/tests 316 passed and 1 skipped (live), ../tests 11 passed, security and dependencies gates approved by the owner (hashes matched); live evidence accepted and not stale (3cbe192..HEAD touches only evidence). Details: docs/features/RF-07-context-worker/evaluation.md
+
+### RF-12. Evals
+Last run: 2026-12-07, commit 805e232 (implement-feature, not yet verified)
+- ✓ AC-1 dataset loads and validates, held-out hash (test_eval_dataset.py, 10 passed)
+- ✓ AC-2 graders 1 and 2 (test_eval_graders.py)
+- ✓ AC-3 graders 3, 4 and 5 (test_eval_graders.py)
+- ✓ AC-4 metric definitions, splits, null denominators (test_eval_metrics.py)
+- ✓ AC-5 hand-off RF-07: real ContextWorker with recorded outputs (test_eval_runner_fake.py)
+- ✓ AC-6 recorded defects fail the graders (test_eval_runner_fake.py)
+- ✓ AC-7 hand-off RF-06: real RagService over pgvector (test_eval_rag.py, 4 passed)
+- ✓ AC-8 flow metrics and deferred list (test_eval_metrics.py, test_eval_report.py)
+- ✓ AC-9 reports and baseline rules (test_eval_report.py, test_eval_cli.py)
+- — AC-10 real-mode safety: fake half passes (test_eval_real_mode_config.py, test_eval_cost_guard.py); live half pending
+- ✓ AC-11 make evals works without a key (test_eval_cli.py)
+- ✓ AC-12 ruff and mypy --strict over app, tests, evals; files under 400 lines (test_quality.py, test_eval_cli.py)
+- — AC-13 live (live pending: test_baseline_live.py written and skipped, baseline not run, no approval and no key read)
+Verified: ruff and mypy --strict clean, api/tests 377 passed and 1 skipped (live), ../tests 11 passed, nothing changed under api/app.
