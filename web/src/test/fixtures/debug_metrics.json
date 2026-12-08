@@ -1,0 +1,109 @@
+{
+  "request": {},
+  "status": 200,
+  "trace_id_header": null,
+  "body": {
+    "runs": 8,
+    "runs_by_readiness_status": {
+      "READY": 1,
+      "NOT_READY": 4,
+      "UNSUPPORTED": 1,
+      "UNKNOWN": 1
+    },
+    "step_latency": {
+      "session": {
+        "count": 13,
+        "p50_ms": 6,
+        "p95_ms": 25
+      },
+      "mcp": {
+        "count": 13,
+        "p50_ms": 143,
+        "p95_ms": 2467
+      },
+      "rag": {
+        "count": 6,
+        "p50_ms": 68,
+        "p95_ms": 78
+      },
+      "analyzer": {
+        "count": 6,
+        "p50_ms": 0,
+        "p95_ms": 0
+      },
+      "context_intelligence": {
+        "count": 7,
+        "p50_ms": 250,
+        "p95_ms": 2552
+      },
+      "readiness": {
+        "count": 6,
+        "p50_ms": 140,
+        "p95_ms": 153
+      },
+      "simulation": {
+        "count": 1,
+        "p50_ms": 143,
+        "p95_ms": 143
+      },
+      "persist": {
+        "count": 6,
+        "p50_ms": 8,
+        "p95_ms": 28
+      },
+      "decision": {
+        "count": 6,
+        "p50_ms": 152,
+        "p95_ms": 297
+      }
+    },
+    "mcp_error_rate": {
+      "get_customer_context": {
+        "calls": 6,
+        "errors": 0,
+        "error_rate": 0.0,
+        "by_code": {}
+      },
+      "validate_decision_readiness": {
+        "calls": 6,
+        "errors": 0,
+        "error_rate": 0.0,
+        "by_code": {}
+      },
+      "simulate_renegotiation": {
+        "calls": 1,
+        "errors": 0,
+        "error_rate": 0.0,
+        "by_code": {}
+      }
+    },
+    "lock_conflicts": 0,
+    "rag_empty_rate": {
+      "searches": 6,
+      "empty": 0,
+      "empty_rate": 0.0
+    },
+    "tokens_per_run": {
+      "runs": 6,
+      "input_tokens": 1834,
+      "output_tokens": 287,
+      "avg_input_per_run": 305.6666666666667,
+      "avg_output_per_run": 47.833333333333336
+    },
+    "llm": {
+      "calls": 6,
+      "errors": 0,
+      "error_rate": 0.0,
+      "retry_rate": 0.0,
+      "transport_retries": 0
+    },
+    "guardrails": {
+      "output_checks": 6,
+      "output_rejection_rate": 0.0,
+      "invalid_reference_rate": 0.0,
+      "chunks_removed": 1,
+      "chunks_budget_dropped": 0
+    },
+    "dropped_keys": 0
+  }
+}

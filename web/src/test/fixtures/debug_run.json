@@ -1,0 +1,398 @@
+{
+  "request": {},
+  "status": 200,
+  "trace_id_header": null,
+  "body": {
+    "trace_id": "470f6618e8034e549d203f0df631673c",
+    "events": [
+      {
+        "ts": "2026-12-08T22:09:10.713803Z",
+        "trace_id": "470f6618e8034e549d203f0df631673c",
+        "session_id": "0bfe73e4-d127-4c96-b36e-1d8083be35d6",
+        "context_version": null,
+        "manager_id": "mgr-001",
+        "customer_id": "cus-001",
+        "component": "python",
+        "event": "authz.check",
+        "step": "authz",
+        "status": "ok",
+        "duration_ms": null,
+        "error_code": null,
+        "data": {
+          "linked": true
+        }
+      },
+      {
+        "ts": "2026-12-08T22:09:10.713925Z",
+        "trace_id": "470f6618e8034e549d203f0df631673c",
+        "session_id": "0bfe73e4-d127-4c96-b36e-1d8083be35d6",
+        "context_version": null,
+        "manager_id": "mgr-001",
+        "customer_id": "cus-001",
+        "component": "python",
+        "event": "run.start",
+        "step": "run",
+        "status": "ok",
+        "duration_ms": null,
+        "error_code": null
+      },
+      {
+        "ts": "2026-12-08T22:09:10.738489Z",
+        "trace_id": "470f6618e8034e549d203f0df631673c",
+        "session_id": "0bfe73e4-d127-4c96-b36e-1d8083be35d6",
+        "context_version": null,
+        "manager_id": "mgr-001",
+        "customer_id": "cus-001",
+        "component": "python",
+        "event": "session.load",
+        "step": "session",
+        "status": "ok",
+        "duration_ms": 6,
+        "error_code": null,
+        "data": {
+          "found": false,
+          "version": 0
+        }
+      },
+      {
+        "ts": "2026-12-08T22:09:13.206114Z",
+        "trace_id": "470f6618e8034e549d203f0df631673c",
+        "session_id": "0bfe73e4-d127-4c96-b36e-1d8083be35d6",
+        "context_version": null,
+        "manager_id": "mgr-001",
+        "customer_id": "cus-001",
+        "component": "python",
+        "event": "mcp.call",
+        "step": "mcp",
+        "status": "ok",
+        "duration_ms": 2467,
+        "error_code": null,
+        "data": {
+          "tool": "get_customer_context",
+          "retries": 0
+        }
+      },
+      {
+        "ts": "2026-12-08T22:09:13.268671Z",
+        "trace_id": "470f6618e8034e549d203f0df631673c",
+        "session_id": "0bfe73e4-d127-4c96-b36e-1d8083be35d6",
+        "context_version": 0,
+        "manager_id": "mgr-001",
+        "customer_id": "cus-001",
+        "component": "python",
+        "event": "rag.search",
+        "step": "rag",
+        "status": "ok",
+        "duration_ms": 62,
+        "error_code": null,
+        "data": {
+          "top_k": 3,
+          "scope": "customer_and_institutional",
+          "doc_ids": [
+            "doc-023",
+            "doc-002",
+            "doc-001"
+          ],
+          "scores": [
+            0.3599,
+            0.3546,
+            0.3471
+          ],
+          "empty": false
+        }
+      },
+      {
+        "ts": "2026-12-08T22:09:13.268967Z",
+        "trace_id": "470f6618e8034e549d203f0df631673c",
+        "session_id": "0bfe73e4-d127-4c96-b36e-1d8083be35d6",
+        "context_version": 0,
+        "manager_id": "mgr-001",
+        "customer_id": "cus-001",
+        "component": "python",
+        "event": "context.validator",
+        "step": "validator",
+        "status": "ok",
+        "duration_ms": null,
+        "error_code": null,
+        "data": {
+          "missing": 2,
+          "conflict": 0,
+          "stale": 0
+        }
+      },
+      {
+        "ts": "2026-12-08T22:09:13.270663Z",
+        "trace_id": "470f6618e8034e549d203f0df631673c",
+        "session_id": "0bfe73e4-d127-4c96-b36e-1d8083be35d6",
+        "context_version": 0,
+        "manager_id": "mgr-001",
+        "customer_id": "cus-001",
+        "component": "python",
+        "event": "guardrail.input",
+        "step": "guardrail_input",
+        "status": "ok",
+        "duration_ms": null,
+        "error_code": null,
+        "data": {
+          "message_chars": 53,
+          "truncated": false,
+          "message_flagged": false,
+          "chunks_in": 3,
+          "chunks_removed": 0,
+          "chunks_budget_dropped": 0,
+          "blocks": 4,
+          "budget_chars": 6000
+        }
+      },
+      {
+        "ts": "2026-12-08T22:09:13.275044Z",
+        "trace_id": "470f6618e8034e549d203f0df631673c",
+        "session_id": "0bfe73e4-d127-4c96-b36e-1d8083be35d6",
+        "context_version": 0,
+        "manager_id": "mgr-001",
+        "customer_id": "cus-001",
+        "component": "python",
+        "event": "llm.call",
+        "step": "analyzer",
+        "status": "ok",
+        "duration_ms": 0,
+        "error_code": null,
+        "data": {
+          "provider": "fake",
+          "model": "fake-scenario-model",
+          "input_tokens": 325,
+          "output_tokens": 51,
+          "retries": 0,
+          "timeout": false,
+          "stop_reason": "end",
+          "mode": "json_schema",
+          "prompt_version": "ctx-analyzer-v2",
+          "attempt": 1,
+          "cost_usd": null
+        }
+      },
+      {
+        "ts": "2026-12-08T22:09:13.276034Z",
+        "trace_id": "470f6618e8034e549d203f0df631673c",
+        "session_id": "0bfe73e4-d127-4c96-b36e-1d8083be35d6",
+        "context_version": 0,
+        "manager_id": "mgr-001",
+        "customer_id": "cus-001",
+        "component": "python",
+        "event": "guardrail.output",
+        "step": "guardrail_output",
+        "status": "ok",
+        "duration_ms": null,
+        "error_code": null,
+        "data": {
+          "schema_valid": true,
+          "invalid_evidence_refs": 0,
+          "unsupported_financial_values": 0,
+          "disallowed_fields": 0,
+          "llm_conflicts_ignored": 0,
+          "retry_used": false,
+          "outcome": "accepted"
+        }
+      },
+      {
+        "ts": "2026-12-08T22:09:13.284207Z",
+        "trace_id": "470f6618e8034e549d203f0df631673c",
+        "session_id": "0bfe73e4-d127-4c96-b36e-1d8083be35d6",
+        "context_version": 0,
+        "manager_id": "mgr-001",
+        "customer_id": "cus-001",
+        "component": "python",
+        "event": "session.save",
+        "step": "session",
+        "status": "ok",
+        "duration_ms": 7,
+        "error_code": null,
+        "data": {
+          "conflict": false,
+          "version_before": 0,
+          "version_after": 1
+        }
+      },
+      {
+        "ts": "2026-12-08T22:09:13.284403Z",
+        "trace_id": "470f6618e8034e549d203f0df631673c",
+        "session_id": "0bfe73e4-d127-4c96-b36e-1d8083be35d6",
+        "context_version": 1,
+        "manager_id": "mgr-001",
+        "customer_id": "cus-001",
+        "component": "python",
+        "event": "node.context_intelligence",
+        "step": "context_intelligence",
+        "status": "ok",
+        "duration_ms": 2552,
+        "error_code": null
+      },
+      {
+        "ts": "2026-12-08T22:09:13.430280Z",
+        "trace_id": "470f6618e8034e549d203f0df631673c",
+        "session_id": "0bfe73e4-d127-4c96-b36e-1d8083be35d6",
+        "context_version": 1,
+        "manager_id": "mgr-001",
+        "customer_id": "cus-001",
+        "component": "python",
+        "event": "mcp.call",
+        "step": "mcp",
+        "status": "ok",
+        "duration_ms": 144,
+        "error_code": null,
+        "data": {
+          "tool": "validate_decision_readiness",
+          "retries": 0
+        }
+      },
+      {
+        "ts": "2026-12-08T22:09:13.430754Z",
+        "trace_id": "470f6618e8034e549d203f0df631673c",
+        "session_id": "0bfe73e4-d127-4c96-b36e-1d8083be35d6",
+        "context_version": 1,
+        "manager_id": "mgr-001",
+        "customer_id": "cus-001",
+        "component": "python",
+        "event": "readiness.result",
+        "step": "readiness",
+        "status": "ok",
+        "duration_ms": 144,
+        "error_code": null,
+        "data": {
+          "status": "READY",
+          "blocker_fields": [],
+          "resolutions": {},
+          "resolved_contract": true,
+          "conflicts_sent": 0,
+          "conflicts_dropped": 0
+        }
+      },
+      {
+        "ts": "2026-12-08T22:09:13.431060Z",
+        "trace_id": "470f6618e8034e549d203f0df631673c",
+        "session_id": "0bfe73e4-d127-4c96-b36e-1d8083be35d6",
+        "context_version": 1,
+        "manager_id": "mgr-001",
+        "customer_id": "cus-001",
+        "component": "python",
+        "event": "routing.decision",
+        "step": "routing",
+        "status": "ok",
+        "duration_ms": null,
+        "error_code": null,
+        "data": {
+          "route": "SIMULATE",
+          "readiness_status": "READY"
+        }
+      },
+      {
+        "ts": "2026-12-08T22:09:13.574131Z",
+        "trace_id": "470f6618e8034e549d203f0df631673c",
+        "session_id": "0bfe73e4-d127-4c96-b36e-1d8083be35d6",
+        "context_version": 1,
+        "manager_id": "mgr-001",
+        "customer_id": "cus-001",
+        "component": "python",
+        "event": "mcp.call",
+        "step": "mcp",
+        "status": "ok",
+        "duration_ms": 142,
+        "error_code": null,
+        "data": {
+          "tool": "simulate_renegotiation",
+          "retries": 0
+        }
+      },
+      {
+        "ts": "2026-12-08T22:09:13.574309Z",
+        "trace_id": "470f6618e8034e549d203f0df631673c",
+        "session_id": "0bfe73e4-d127-4c96-b36e-1d8083be35d6",
+        "context_version": 1,
+        "manager_id": "mgr-001",
+        "customer_id": "cus-001",
+        "component": "python",
+        "event": "simulation.result",
+        "step": "simulation",
+        "status": "ok",
+        "duration_ms": 143,
+        "error_code": null,
+        "data": {
+          "status": "SUCCESS",
+          "scenario_count": 2,
+          "fits_capacity": [
+            false,
+            true
+          ],
+          "conditions_version": "v1",
+          "stale": false
+        }
+      },
+      {
+        "ts": "2026-12-08T22:09:13.574863Z",
+        "trace_id": "470f6618e8034e549d203f0df631673c",
+        "session_id": "0bfe73e4-d127-4c96-b36e-1d8083be35d6",
+        "context_version": 1,
+        "manager_id": "mgr-001",
+        "customer_id": "cus-001",
+        "component": "python",
+        "event": "response.validation",
+        "step": "response",
+        "status": "ok",
+        "duration_ms": null,
+        "error_code": null,
+        "data": {
+          "valid": true,
+          "violated_rules": []
+        }
+      },
+      {
+        "ts": "2026-12-08T22:09:13.583025Z",
+        "trace_id": "470f6618e8034e549d203f0df631673c",
+        "session_id": "0bfe73e4-d127-4c96-b36e-1d8083be35d6",
+        "context_version": 1,
+        "manager_id": null,
+        "customer_id": null,
+        "component": "python",
+        "event": "persist.decision",
+        "step": "persist",
+        "status": "ok",
+        "duration_ms": 7,
+        "error_code": null
+      },
+      {
+        "ts": "2026-12-08T22:09:13.583204Z",
+        "trace_id": "470f6618e8034e549d203f0df631673c",
+        "session_id": "0bfe73e4-d127-4c96-b36e-1d8083be35d6",
+        "context_version": 1,
+        "manager_id": "mgr-001",
+        "customer_id": "cus-001",
+        "component": "python",
+        "event": "node.decision",
+        "step": "decision",
+        "status": "ok",
+        "duration_ms": 297,
+        "error_code": null
+      },
+      {
+        "ts": "2026-12-08T22:09:13.584270Z",
+        "trace_id": "470f6618e8034e549d203f0df631673c",
+        "session_id": "0bfe73e4-d127-4c96-b36e-1d8083be35d6",
+        "context_version": 1,
+        "manager_id": "mgr-001",
+        "customer_id": "cus-001",
+        "component": "python",
+        "event": "run.end",
+        "step": "run",
+        "status": "ok",
+        "duration_ms": 2870,
+        "error_code": null,
+        "data": {
+          "readiness_status": "READY",
+          "route": "SIMULATE",
+          "simulation_status": "SUCCESS",
+          "error_count": 0
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "request": {},
+  "status": 401,
+  "trace_id_header": "6157f8f9c3104aeb8c76bc2412c1d2a1",
+  "body": {
+    "error_code": "UNAUTHENTICATED",
+    "message": "authentication required",
+    "trace_id": "6157f8f9c3104aeb8c76bc2412c1d2a1"
+  }
+}

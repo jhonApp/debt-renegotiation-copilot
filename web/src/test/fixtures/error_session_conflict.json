@@ -1,0 +1,11 @@
+{
+  "request": {},
+  "status": 409,
+  "trace_id_header": "0f0e0d0c0b0a09080706050403020100",
+  "synthetic": true,
+  "body": {
+    "error_code": "SESSION_CONFLICT",
+    "message": "session was changed by another request",
+    "trace_id": "0f0e0d0c0b0a09080706050403020100"
+  }
+}

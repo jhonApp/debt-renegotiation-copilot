@@ -1,0 +1,131 @@
+{
+  "request": {
+    "manager_id": "mgr-001",
+    "schema_version": "1",
+    "session_id": "64819574-4244-44be-bb1c-dc6650bf4fef",
+    "customer_id": "cus-003",
+    "message": "Minha renda e 8000 por mes e consigo pagar 1200 de parcela."
+  },
+  "status": 200,
+  "trace_id_header": "e4b6b8cf11694835b282fe00ba4357e9",
+  "body": {
+    "schema_version": "1",
+    "session_id": "64819574-4244-44be-bb1c-dc6650bf4fef",
+    "context_version": 1,
+    "readiness": {
+      "schema_version": "1",
+      "status": "NOT_READY",
+      "context_version": 1,
+      "resolved_contract_id": "ctr-003",
+      "rules": [
+        {
+          "rule_id": "R1",
+          "result": "PASS"
+        },
+        {
+          "rule_id": "R2",
+          "result": "PASS"
+        },
+        {
+          "rule_id": "R3",
+          "result": "PASS"
+        },
+        {
+          "rule_id": "R4",
+          "result": "PASS"
+        },
+        {
+          "rule_id": "R5",
+          "result": "BLOCK"
+        }
+      ],
+      "blockers": [
+        {
+          "rule_id": "R5",
+          "field": "declared_monthly_income",
+          "type": "CONTRADICTION",
+          "resolution": "ASK_CUSTOMER",
+          "detail": null
+        }
+      ],
+      "errors": []
+    },
+    "investigation_topics": [
+      {
+        "code": "declared_monthly_income",
+        "title": "Renda mensal declarada",
+        "description": "A renda informada na conversa diverge da renda registrada no banco.",
+        "question": "A renda mensal informada difere da registrada. Qual é a renda mensal atual do cliente?",
+        "blocker_refs": [
+          "R5"
+        ]
+      }
+    ],
+    "pending_blockers": [],
+    "simulation": null,
+    "evidence": {
+      "facts": [
+        {
+          "field": "declared_monthly_income",
+          "value": 800000,
+          "source": "conversation",
+          "as_of": "2026-12-08T22:09:18.264389Z",
+          "ref": "msg-1",
+          "confirmed": true
+        },
+        {
+          "field": "monthly_payment_capacity",
+          "value": 120000,
+          "source": "conversation",
+          "as_of": "2026-12-08T22:09:18.264389Z",
+          "ref": "msg-1",
+          "confirmed": true
+        },
+        {
+          "field": "renegotiation_objective",
+          "value": "REDUCE_INSTALLMENT",
+          "source": "conversation",
+          "as_of": "2026-12-08T22:09:18.264389Z",
+          "ref": "msg-1",
+          "confirmed": true
+        },
+        {
+          "field": "declared_monthly_income",
+          "value": 400000,
+          "source": "mcp",
+          "as_of": "2026-12-08T22:07:41.485892Z",
+          "ref": null,
+          "confirmed": true
+        },
+        {
+          "field": "conditions_version",
+          "value": "v1",
+          "source": "mcp",
+          "as_of": "2026-12-08T22:09:18.128356Z",
+          "ref": null,
+          "confirmed": true
+        },
+        {
+          "field": "balance:ctr-003",
+          "value": 1800000,
+          "source": "mcp",
+          "as_of": "2026-12-08T22:07:42.835771Z",
+          "ref": "ctr-003",
+          "confirmed": true
+        }
+      ],
+      "hypotheses": [],
+      "conflicts": [
+        {
+          "field": "declared_monthly_income",
+          "sources": [
+            "conversation:msg-1",
+            "mcp"
+          ],
+          "blocking": true
+        }
+      ]
+    },
+    "errors": []
+  }
+}

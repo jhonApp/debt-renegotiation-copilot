@@ -1,0 +1,10 @@
+{
+  "request": {},
+  "status": 404,
+  "trace_id_header": "be4a2c1192d1459e8ebfb78b121e1b02",
+  "body": {
+    "error_code": "NOT_FOUND",
+    "message": "not found",
+    "trace_id": "be4a2c1192d1459e8ebfb78b121e1b02"
+  }
+}

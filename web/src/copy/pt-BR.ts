@@ -1,0 +1,147 @@
+// Every user-facing text (pt-BR). Identifiers in the code stay in English.
+export const DISCLAIMER = "Valores fictícios, não são ofertas";
+export const SIMULATED_AUTH = "Autenticação simulada (POC): não é login real";
+export const DECISION_LABEL = "Decisão do gerente: a IA não decide. Nada é contratado.";
+
+/** Copy by `error_code`; the server `message` is never shown. */
+export const ERROR_COPY: Record<string, string> = {
+  UNAUTHENTICATED: "Gerente inválido ou ausente.",
+  NOT_AUTHORIZED: "Este gerente não tem acesso a este cliente.",
+  SESSION_CUSTOMER_MISMATCH: "Este gerente não tem acesso a este cliente.",
+  INVALID_ARGS: "Mensagem inválida (1 a 4000 caracteres).",
+  SESSION_CONFLICT: "A sessão foi alterada por outra requisição. Envie novamente.",
+  DB_UNAVAILABLE: "Banco de dados indisponível. Tente em instantes.",
+  NOT_FOUND: "Não encontrado.",
+  INTERNAL: "Erro interno.",
+};
+export const NETWORK_ERROR = "Não foi possível falar com a API.";
+export const TIMEOUT_ERROR = "A API demorou demais para responder.";
+export const BAD_SHAPE_ERROR = "Resposta inesperada da API.";
+export const DEBUG_DISABLED = "Depuração desativada no servidor";
+
+export const copy = {
+  appTitle: "Manager Workspace",
+  retry: "Tentar novamente",
+  newConversation: "Nova conversa",
+  manager: "Gerente",
+  customer: "Cliente",
+  otherManager: "Outro",
+  otherManagerLabel: "Id do gerente",
+  invalidManagerId: "Id inválido: use letras, números, _ ou - (1 a 64 caracteres).",
+  health: {
+    checking: "Verificando a API...",
+    ok: "API disponível",
+    apiDown: "API indisponível",
+    dbDown: "Banco indisponível",
+    llmMissing: "Modelo de linguagem não configurado: respostas em modo reduzido.",
+    knowledgeWarming: "Base de conhecimento carregando",
+    knowledgeFailed: "Base de conhecimento indisponível",
+    knowledgeReady: "Base de conhecimento pronta",
+    knowledgeEmpty: "Base de conhecimento vazia",
+  },
+  conversation: {
+    title: "Conversa",
+    empty: "Nenhuma mensagem ainda. Escreva a primeira mensagem do cliente abaixo.",
+    inputLabel: "Mensagem",
+    send: "Enviar",
+    sending: "Enviando",
+    counter: (n: number, max: number) => `${n}/${max}`,
+    outcome: (status: string, route: string, topics: number) =>
+      `Resultado: ${status} · ${route} · ${topics} ${topics === 1 ? "tópico" : "tópicos"}`,
+    youSaid: "Você",
+    routes: {
+      READY: "simulação",
+      NOT_READY: "investigação",
+      UNSUPPORTED: "encaminhamento humano",
+      ERROR: "falha controlada",
+    } as Record<string, string>,
+  },
+  evidence: {
+    title: "Contexto e evidências",
+    empty: "Sem evidências ainda.",
+    facts: "Fatos",
+    hypotheses: "Hipóteses",
+    conflicts: "Conflitos",
+    fact: "Fato",
+    hypothesis: "Hipótese (não confirmada)",
+    conflict: "Conflito",
+    blocking: "bloqueante",
+    confirmed: "confirmado",
+    notConfirmed: "não confirmado",
+    source: "Fonte",
+    correct: "Corrigir",
+    correctPrefix: (field: string) => `Corrigindo: ${field}: `,
+    noFacts: "Nenhum fato.",
+    noHypotheses: "Nenhuma hipótese.",
+    noConflicts: "Nenhum conflito.",
+  },
+  readiness: {
+    title: "Prontidão",
+    empty: "A prontidão aparece depois da primeira mensagem.",
+    status: {
+      READY: "Pronto para simular",
+      NOT_READY: "Não pronto: falta investigar",
+      UNSUPPORTED: "Jornada não suportada",
+      ERROR: "Erro na avaliação",
+    } as Record<string, string>,
+    rules: "Regras",
+    blockers: "Pendências",
+    noBlockers: "Nenhuma pendência.",
+    refreshSystem: "o sistema consulta de novo na próxima mensagem",
+    humanReview: "revisão humana",
+    askCustomer: "perguntar ao cliente",
+    humanReferral:
+      "Esta jornada não é suportada pelo copiloto. Encaminhe o caso para atendimento humano.",
+    errors: "Erros",
+  },
+  topics: {
+    title: "Tópicos de investigação",
+    empty: "Nenhum tópico no momento.",
+    question: "Pergunta sugerida",
+    use: "Usar pergunta",
+  },
+  scenarios: {
+    title: "Cenários de simulação",
+    empty: "Os cenários aparecem quando o caso estiver pronto.",
+    term: "Prazo",
+    installment: "Parcela",
+    charges: "Encargos",
+    total: "Total",
+    months: (n: number) => `${n} meses`,
+    fits: "cabe na capacidade",
+    notFits: "não cabe na capacidade",
+    indicatorNote: "O indicador de capacidade é informativo: nenhum cenário foi excluído.",
+    noScenarios: "Nenhum cenário disponível para este caso.",
+    staleContext: "O contexto mudou. Envie uma nova mensagem para simular de novo.",
+    error: "A simulação não pôde ser feita.",
+    notSimulated: "Sem simulação para esta resposta.",
+  },
+  review: {
+    title: "Revisão humana",
+    empty: "Nenhuma decisão registrada.",
+    choose: "Escolha um cenário",
+    none: "Nenhum",
+    note: "Observação",
+    register: "Registrar decisão do gerente",
+    registered: "Decisões registradas",
+    chosen: (label: string) => `Cenário escolhido: ${label}`,
+    nothing: "Nenhum cenário escolhido",
+    noScenarioChoice: "A escolha de cenário aparece quando a simulação for bem-sucedida.",
+  },
+  debug: {
+    title: "Depuração",
+    toggle: "Depuração",
+    timeline: "Linha do tempo",
+    runs: "Execuções",
+    metrics: "Métricas",
+    empty: "Sem execução para mostrar.",
+    off: "A depuração está desligada.",
+    slowest: "mais lento",
+    loading: "Carregando...",
+    columns: { step: "Etapa", event: "Evento", status: "Status", duration: "Duração", error: "Erro" },
+  },
+  error: {
+    traceId: "Código de rastreio",
+    apiUrl: "API configurada",
+  },
+};
