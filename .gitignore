@@ -8,3 +8,6 @@ __pycache__/
 dist/
 *.log
 .claude/launch.json
+evals/reports/*
+!evals/reports/baseline.json
+!evals/reports/baseline.md

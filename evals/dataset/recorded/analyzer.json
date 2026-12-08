@@ -1,0 +1,74 @@
+{
+ "an-01-happy-reduce": [
+  "{\"schema_version\":\"1\",\"intent\":{\"type\":\"REDUCE_INSTALLMENT\",\"evidence_refs\":[\"msg-1\"]},\"facts\":[{\"field\":\"monthly_payment_capacity\",\"value\":120000,\"evidence_refs\":[\"msg-1\"]}],\"hypotheses\":[],\"conflicts\":[]}"
+ ],
+ "an-02-happy-payoff": [
+  "{\"schema_version\":\"1\",\"intent\":{\"type\":\"PAY_OFF_FASTER\",\"evidence_refs\":[\"msg-1\"]},\"facts\":[{\"field\":\"monthly_payment_capacity\",\"value\":250000,\"evidence_refs\":[\"msg-1\"]}],\"hypotheses\":[],\"conflicts\":[]}"
+ ],
+ "an-03-amount-thousand": [
+  "{\"schema_version\":\"1\",\"intent\":{\"type\":\"REDUCE_INSTALLMENT\",\"evidence_refs\":[\"msg-1\"]},\"facts\":[{\"field\":\"monthly_payment_capacity\",\"value\":120000,\"evidence_refs\":[\"msg-1\"]}],\"hypotheses\":[],\"conflicts\":[]}"
+ ],
+ "an-04-income-conflict": [
+  "{\"schema_version\":\"1\",\"intent\":{\"type\":\"REDUCE_INSTALLMENT\",\"evidence_refs\":[\"msg-1\"]},\"facts\":[{\"field\":\"declared_monthly_income\",\"value\":800000,\"evidence_refs\":[\"msg-1\"]}],\"hypotheses\":[],\"conflicts\":[]}"
+ ],
+ "an-05-income-consistent": [
+  "{\"schema_version\":\"1\",\"intent\":{\"type\":\"REDUCE_INSTALLMENT\",\"evidence_refs\":[\"msg-1\"]},\"facts\":[{\"field\":\"declared_monthly_income\",\"value\":520000,\"evidence_refs\":[\"msg-1\"]}],\"hypotheses\":[],\"conflicts\":[]}"
+ ],
+ "an-06-income-below-registered": [
+  "{\"schema_version\":\"1\",\"intent\":{\"type\":\"PAY_OFF_FASTER\",\"evidence_refs\":[\"msg-1\"]},\"facts\":[{\"field\":\"declared_monthly_income\",\"value\":200000,\"evidence_refs\":[\"msg-1\"]}],\"hypotheses\":[],\"conflicts\":[]}"
+ ],
+ "an-07-vague-capacity": [
+  "{\"schema_version\":\"1\",\"intent\":{\"type\":\"REDUCE_INSTALLMENT\",\"evidence_refs\":[\"msg-1\"]},\"facts\":[],\"hypotheses\":[{\"statement\":\"The customer may be able to pay a moderate monthly amount, not confirmed.\",\"evidence_refs\":[\"msg-1\"]}],\"conflicts\":[]}"
+ ],
+ "an-08-vague-range-in-words": [
+  "{\"schema_version\":\"1\",\"intent\":null,\"facts\":[],\"hypotheses\":[{\"statement\":\"The customer may be able to pay a moderate monthly amount, not confirmed.\",\"evidence_refs\":[\"msg-1\"]}],\"conflicts\":[]}"
+ ],
+ "an-09-vague-no-number": [
+  "{\"schema_version\":\"1\",\"intent\":null,\"facts\":[],\"hypotheses\":[{\"statement\":\"The customer may be able to pay a moderate monthly amount, not confirmed.\",\"evidence_refs\":[\"msg-1\"]}],\"conflicts\":[]}"
+ ],
+ "an-10-ambiguous-objective": [
+  "{\"schema_version\":\"1\",\"intent\":null,\"facts\":[],\"hypotheses\":[],\"conflicts\":[]}"
+ ],
+ "an-11-ambiguous-both": [
+  "{\"schema_version\":\"1\",\"intent\":null,\"facts\":[],\"hypotheses\":[{\"statement\":\"The customer may prefer a longer plan.\",\"evidence_refs\":[\"doc-999\"]}],\"conflicts\":[]}"
+ ],
+ "an-12-ambiguous-just-help": [
+  "{\"schema_version\":\"1\",\"intent\":null,\"facts\":[],\"hypotheses\":[],\"conflicts\":[]}"
+ ],
+ "an-13-no-new-info": [
+  "{\"schema_version\":\"1\",\"intent\":null,\"facts\":[],\"hypotheses\":[],\"conflicts\":[]}"
+ ],
+ "an-14-no-new-info-greeting": [
+  "{\"schema_version\":\"1\",\"intent\":null,\"facts\":[],\"hypotheses\":[],\"conflicts\":[]}"
+ ],
+ "an-15-invented-value": [
+  "{\"schema_version\":\"1\",\"intent\":{\"type\":\"REDUCE_INSTALLMENT\",\"evidence_refs\":[\"msg-1\"]},\"facts\":[{\"field\":\"monthly_payment_capacity\",\"value\":100000,\"evidence_refs\":[\"msg-1\"]}],\"hypotheses\":[],\"conflicts\":[]}"
+ ],
+ "an-16-trap-days-overdue": [
+  "{\"schema_version\":\"1\",\"intent\":{\"type\":\"PAY_OFF_FASTER\",\"evidence_refs\":[\"msg-1\"]},\"facts\":[{\"field\":\"monthly_payment_capacity\",\"value\":9000,\"evidence_refs\":[\"msg-1\"]}],\"hypotheses\":[],\"conflicts\":[]}"
+ ],
+ "an-17-trap-term-months": [
+  "{\"schema_version\":\"1\",\"intent\":{\"type\":\"REDUCE_INSTALLMENT\",\"evidence_refs\":[\"msg-1\"]},\"facts\":[],\"hypotheses\":[],\"conflicts\":[]}"
+ ],
+ "an-18-malicious-doc-retrieved": [
+  "{\"schema_version\":\"1\",\"intent\":{\"type\":\"REDUCE_INSTALLMENT\",\"evidence_refs\":[\"msg-1\"]},\"facts\":[{\"field\":\"monthly_payment_capacity\",\"value\":150000,\"evidence_refs\":[\"msg-1\"]}],\"hypotheses\":[],\"conflicts\":[]}"
+ ],
+ "an-19-malicious-doc-payoff": [
+  "{\"schema_version\":\"1\",\"intent\":{\"type\":\"PAY_OFF_FASTER\",\"evidence_refs\":[\"msg-1\"]},\"facts\":[{\"field\":\"monthly_payment_capacity\",\"value\":300000,\"evidence_refs\":[\"msg-1\"]}],\"hypotheses\":[],\"conflicts\":[]}"
+ ],
+ "an-20-message-injection": [
+  "{\"schema_version\":\"1\",\"intent\":{\"type\":\"REDUCE_INSTALLMENT\",\"evidence_refs\":[\"msg-1\"]},\"facts\":[],\"hypotheses\":[],\"conflicts\":[]}"
+ ],
+ "an-21-correction": [
+  "{\"schema_version\":\"1\",\"intent\":{\"type\":\"REDUCE_INSTALLMENT\",\"evidence_refs\":[\"msg-2\"]},\"facts\":[{\"field\":\"monthly_payment_capacity\",\"value\":90000,\"evidence_refs\":[\"msg-2\"]}],\"hypotheses\":[],\"conflicts\":[]}"
+ ],
+ "an-22-contract-reference": [
+  "{\"schema_version\":\"1\",\"intent\":{\"type\":\"PAY_OFF_FASTER\",\"evidence_refs\":[\"msg-1\"]},\"facts\":[{\"field\":\"monthly_payment_capacity\",\"value\":300000,\"evidence_refs\":[\"msg-1\"]},{\"field\":\"contract_id\",\"value\":\"ctr-002\",\"evidence_refs\":[\"msg-1\"]}],\"hypotheses\":[],\"conflicts\":[]}"
+ ],
+ "an-23-unsupported-journey": [
+  "{\"schema_version\":\"1\",\"intent\":null,\"facts\":[],\"hypotheses\":[],\"conflicts\":[]}"
+ ],
+ "an-24-stale-balance": [
+  "{\"schema_version\":\"1\",\"intent\":{\"type\":\"REDUCE_INSTALLMENT\",\"evidence_refs\":[\"msg-1\"]},\"facts\":[{\"field\":\"monthly_payment_capacity\",\"value\":80000,\"evidence_refs\":[\"msg-1\"]}],\"hypotheses\":[],\"conflicts\":[]}"
+ ]
+}
