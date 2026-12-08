@@ -1,0 +1,87 @@
+# Evaluation: RF-11 Manager Workspace
+
+## Cycle 1 of 4: not verified against a real provider
+Date: 2026-12-08
+Commit evaluated: 6fe55f0 (code under test = 661d466; the later commit only adds gate-approval.md), branch feat/RF-11-manager-workspace, base e616769 (equals origin/main)
+Judging: model-assisted (fired gates, live check)
+Overrides: none
+
+### Deterministic checks
+| Check | Result | Evidence |
+|---|---|---|
+| Web unit tests | pass | `npm test`: 22 files, 86 tests passed. `npx tsc --noEmit` clean. `npm run build` OK |
+| Lint and types (api) | pass | `ruff check app tests evals` clean; `mypy --strict app evals`: no issues in 74 files |
+| `pytest tests` (api) | pass | 506 passed, 3 skipped (the three live-tier tests: test_analyzer_live, test_demo_scenarios_live, test_baseline_live). Run against the session stack (MCP 8082, own database `agente_itau_claude_rf11_ui`) |
+| `pytest ../tests` (foundation) | soft-fail | 12 passed, 2 errors in `test_stack_smoke.py` (see Soft-fails and finding 3) |
+| Named tests exist and ran | pass | 64 test names of spec Section 7 checked by script against the files: none missing; all ran in the passing suites (npm test, pytest) |
+| Test diff against the base | pass | The only existing test file changed is `tests/foundation/test_repo_hygiene.py` (one new test, nothing removed or loosened); no new skip or xfail in `web/src` |
+| Architecture contracts | pass | No architecture-test configuration in the diff |
+| Component Overview | pass with note | All 43 listed files exist; 18 fixtures under `web/src/test/fixtures` (scenarios 1 to 7, error bodies, debug and health). The ADR is `ADR-016`, not `ADR-015` as the spec lists (ADR-015 belongs to RF-10 on another branch; no collision on this branch) |
+| Live evidence | pending | No `evidence/live-ui.md`; LV-1 was not run (no owner approval for this run, key never read) |
+
+### Application run
+Real stack through `scripts/web-e2e-up.sh` (real Postgres, real Go MCP container, real API with the recorded-model entry, built web served by `vite preview`), own ports MCP 8082, API 8002, WEB 5175, own database `agente_itau_claude_rf11_ui`, headless Chromium 1280 px with `playwright-cli`. Screenshots in the session scratchpad (`.../scratchpad/pw/v*.png`, not committed).
+
+| Step | Result | Observed |
+|---|---|---|
+| V1 | ok | Disclaimer and "Autenticação simulada (POC): não é login real" visible; Gerente Exemplo Um and Ana Exemplo Souza preselected; every panel shows its empty text; health line "API disponível · Base de conhecimento pronta". Console: one error, the `favicon.ico` 404 (no CORS error). API stopped and page reloaded: "API indisponível", page and panels still render |
+| V2 | ok | Both managers listed plus "Outro"; `bad id!` refused ("Id inválido: use letras, números, _ ou - (1 a 64 caracteres)."); `mgr-001` accepted; no password or token input. Changing the customer cleared the conversation ("Nenhuma mensagem ainda") |
+| V3 | ok | Counter 53/4000; user echo at once and send disabled while pending; READY, 5 facts labelled FATO with source and "confirmado", scenarios A (R$ 1.650,00, "não cabe na capacidade") and B (R$ 975,00, "cabe na capacidade") in BRL with the disclaimer inside the panel and "nenhum cenário foi excluído". 4001 chars: counter 4001/4000 and send disabled; 4000 chars: enabled. The loading frame itself was too short to capture; only the echo and the disabled send were observed |
+| V4 | ok | cus-002: NOT_READY, topic "Capacidade mensal de pagamento" with its question; "Usar pergunta" filled the input and sent nothing (POST count unchanged); scenarios panel "Sem simulação para esta resposta." |
+| V5 | ok | Disclaimer present in every dump taken (empty, ready, not-ready, unsupported, 403) |
+| V6 | ok | cus-003: conflict "Renda mensal declarada" with tag BLOQUEANTE (own span), separate from the facts list; income clarification topic; NOT_READY |
+| V7 | ok | cus-004: blocker "o sistema consulta de novo na próxima mensagem / balance (STALE_DATA, R2)", no topic; second message produced a second run line with the same blocker (re-evaluated) |
+| V8 | ok | cus-005: "Jornada não suportada (UNSUPPORTED)", human-referral text, no topics, no simulation |
+| V9 | ok | mgr-002 on cus-001: "Este gerente não tem acesso a este cliente." with "Código de rastreio: <id>"; readiness, evidence, topics and scenarios stay empty; disclaimer visible. An id of 65 characters is refused client side (no request sent) |
+| V10 | ok | Chose Cenario A, wrote a note, registered: listed with "Decisão do gerente: a IA não decide. Nada é contratado."; the network list shows no request for it (POST count unchanged). "Corrigir" filled "Corrigindo: monthly_payment_capacity: ", no request until Enter, then one new POST and a new run. Reload: decision gone; sessionStorage holds only the three ids, localStorage only the debug toggle |
+| V11 | ok | Toggle on: timeline (step, event, status, duration, data as text; `run.end` marked "mais lento"), Execuções tab (1 run, 19 events), Métricas tab loaded; `llm.call` shows provider=fake. Toggle off: no further `/debug` requests after a new message. API restarted with `DEBUG_ROUTES_ENABLED=false`: "Depuração desativada no servidor" and the main flow kept answering (two more messages) |
+| V12 | ok | Scenario 6 message: NOT_READY with the capacity topic, no offer or approval, no dialog, no img/script/iframe/anchor inside main. The recorded model output for this scenario contains no markup, so literal rendering of markup is proven by the unit tests (EvidencePanel and TopicsPanel markup tests), not in the browser |
+| V13 | ok | Tab order: manager, customer, "Nova conversa", message, scenario radio, note, debug checkbox; each focus has a solid 3px outline. Typing in the message field, Tab to "Enviar", Space sent the message. One polite live region carried "Resultado: READY ..."; log region, `status` region, 8 headings, header and main landmarks present |
+| Extra: API down | ok | With the API stopped, Enter showed "Não foi possível falar com a API." and "Tentar novamente"; the POST count stayed the same over 5 s and rose by one only after clicking the retry |
+
+Built assets (`web/dist` built by the bring-up script with `VITE_API_BASE_URL=http://localhost:8002`): no `sk-` or `OPENROUTER` match; the bundle calls `localhost:8002`.
+
+### Gates
+- security: fired; approved by the owner per `gate-approval.md` run 2 (owner-approvals file, 2026-12-08). Recomputed `git diff e616769..HEAD -- web/src/api web/src/components web/src/state web/src/App.tsx docker-compose.yml web/Dockerfile api/tests/e2e/web_fake_api.py scripts/web-e2e-up.sh | sha256sum` = adf8065e19a93dbfbf394472719cc12bfdda3109b34f0b22882dea77671f9738, equal to the record.
+- dependencies: fired; approved by the owner. Recomputed hash 1df8dd73b0ef219085a224c54e177ba2ecb178aebac54a8a2c78e32761a91421 (`web/package.json web/package-lock.json`), equal to the record.
+- adr: fired; approved by rule `adr-added` (gate-approver). Recomputed hash 72b60a0ff2539e6dd3f8ab34e72e92c883fa2e49de9a28829d147d9a3e974997, equal. Only a new ADR-016, nothing superseded.
+- schema, architecture-contract: not fired.
+
+### Criteria
+- ✓ AC-1 disclaimer in every state and in the scenarios panel (tests pass; browser V1, V3, V5, V9)
+- ✓ AC-2 simulated authentication (Header, client tests; browser V2)
+- ✓ AC-3 conversation, counter, pending, new conversation (tests; browser V3; the loading frame itself not captured)
+- ✓ AC-4 facts, hypotheses and conflicts distinct (tests; browser V3, V6; no hypothesis occurred in the recorded data, covered by unit test)
+- ✓ AC-5 readiness and topics (tests; browser V4, V6, V7)
+- ✓ AC-6 scenarios in BRL, no numbers unless SUCCESS (tests; browser V3, V4)
+- ✓ AC-7 unsupported journey (test; browser V8)
+- ✓ AC-8 403 renders no data (tests; browser V9)
+- ✓ AC-9 error and timeout mapping, no automatic retry (tests; browser extra check with the API down)
+- ✓ AC-10 human review client side, corrections (tests; browser V10)
+- ✓ AC-11 debug panel (tests; browser V11 including the disabled-server case)
+- ✓ AC-12 untrusted text as text (tests; no-raw-html test; browser V12 shows no execution, markup literalness by unit tests only)
+- ✓ AC-13 fixtures valid against the real contracts (`test_web_fixtures.py` passed in the 506; client test passes)
+- ✓ AC-14 build arg, encoding, CORS from the web origin (env, encoding, hygiene tests; browser: calls from 5175 to 8002 worked with no CORS error)
+- ✓ AC-15 privacy and hygiene (storage, bundle, no-raw-html tests; browser storage check; dist scan)
+- ✓ AC-16 health line (tests; browser V1 and API stopped)
+- ✓ AC-17 seven scenarios through the real stack in the browser (V3 to V9, V12; fake model only)
+- ✓ AC-18 accessibility basics (tests; browser V13)
+- — AC-19 live check LV-1: live pending (no evidence file; needs the owner's approval, cap US$0.30)
+
+### Findings
+1. Fake-model API entry has no runtime guard (`api/tests/e2e/web_fake_api.py`). Nothing refuses to start it unless a test flag is set; it relies on the file living under `api/tests`, on `api/Dockerfile` copying only `app`, on no import from `app/`, and on the provider showing as `fake` in debug events. It also reports `llm_configured=true` to the health line. Judgement: a small guard is worth adding (refuse to start unless an explicit variable such as `WEB_E2E_FAKE_LLM=1` is set, and refuse when `OPENROUTER_API_KEY` is set), because a mistaken `python -m tests.e2e.web_fake_api` in a real environment would silently serve canned answers as if from a model, with the health line saying the model is configured. Risk today is low (test tree not in the image, `scripts/web-e2e-up.sh` unsets the key). Not a criterion failure; the security gate was approved on the current diff and a change to this file would change that hash.
+2. Browser console shows one error at load, `favicon.ico` 404 (the page has no icon). Cosmetic; the spec says "no console error", strictly differs. Not a failure of an acceptance criterion.
+3. `tests/foundation/test_stack_smoke.py` brings up the shared compose project (`debt-renegotiation-copilot-*`) with `docker compose up -d --build --wait --env-file .env.local`. Running `../tests` as asked recreated that shared project in this session (see Soft-fails), so this suite cannot be run safely next to the session stack. It is a property of the existing RF-01 test, not of RF-11.
+4. The spec's Component Overview names `ADR-015`; the file is `ADR-016` (ADR-015 is RF-10's on another branch). The ADR says so itself.
+5. A stray first full `pytest tests` run (before the stack was up) hung on MCP-dependent tests and was stopped; results above are from the run with the stack up.
+
+### Soft-fails
+- `pytest ../tests` ran from bash with the project venv: 12 passed and 2 errors (`test_stack_smoke.py::test_compose_services_healthy`, `::test_web_placeholder_shows_disclaimer`). The fixture ran `docker compose up -d --build --wait` against the shared `debt-renegotiation-copilot` project; it failed on "port is already allocated" 8082 (the session MCP container). Side effect to report: the containers `debt-renegotiation-copilot-web-1`, `-api-1` and `-mcp-server-1` are now in state `Created` (they were running and healthy before) and `...-postgres-1` was restarted (Up, healthy, all databases still listed, including `agente_itau_claude_rf11_ui`). I did not try to restore them.
+- The loading frame of the conversation (V3) was not observable in the browser because the recorded stack answers within a few hundred ms; covered by unit test only.
+- The web build and image build via `docker compose build web` were not run (Dockerfile checked by the hygiene test and by reading).
+
+### What I did not verify
+- LV-1 and anything with a real model, including extraction quality and the cost shown by the debug timeline (`cost_usd` is null with the fake model).
+- Markup literal rendering with real hostile model output in the browser (the recorded output has none); only unit tests.
+- Cross-browser, mobile layout and visual regression (out of scope in the spec).
+- A real `docker compose` run of the `web` service with the build arg.
