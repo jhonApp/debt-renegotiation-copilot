@@ -56,6 +56,12 @@ export const copy = {
       ERROR: "falha controlada",
     } as Record<string, string>,
   },
+  fieldLabels: {
+    monthly_payment_capacity: "Capacidade mensal de pagamento",
+    declared_monthly_income: "Renda mensal declarada",
+    renegotiation_objective: "Objetivo da renegociação",
+  } as Record<string, string>,
+  loading: "Carregando...",
   evidence: {
     title: "Contexto e evidências",
     empty: "Sem evidências ainda.",

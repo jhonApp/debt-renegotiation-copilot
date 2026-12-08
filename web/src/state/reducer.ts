@@ -8,6 +8,7 @@ export interface ChatMessage {
 
 export interface RunEntry {
   id: number;
+  messageId: number;
   traceId: string;
   message: string;
   decision: DecisionResponse;
@@ -35,7 +36,7 @@ export interface State {
 }
 
 export type Action =
-  | { type: "send_start"; message: string }
+  | { type: "send_start"; message: string; retry?: boolean }
   | { type: "send_ok"; message: string; traceId: string; decision: DecisionResponse }
   | { type: "send_fail"; error: ApiError; message: string }
   | { type: "set_manager"; managerId: string; sessionId: string }
@@ -86,9 +87,12 @@ export function reducer(state: State, action: Action): State {
         ...state,
         pending: true,
         error: null,
-        draft: "",
-        messages: [...state.messages, { id: state.nextId, text: action.message }],
-        nextId: state.nextId + 1,
+        draft: action.retry ? state.draft : "",
+        // A retry resends the same message: it is not echoed twice.
+        messages: action.retry
+          ? state.messages
+          : [...state.messages, { id: state.nextId, text: action.message }],
+        nextId: action.retry ? state.nextId : state.nextId + 1,
       };
     case "send_ok":
       return {
@@ -97,7 +101,13 @@ export function reducer(state: State, action: Action): State {
         error: null,
         runs: [
           ...state.runs,
-          { id: state.nextId, traceId: action.traceId, message: action.message, decision: action.decision },
+          {
+            id: state.nextId,
+            messageId: state.messages[state.messages.length - 1]?.id ?? 0,
+            traceId: action.traceId,
+            message: action.message,
+            decision: action.decision,
+          },
         ],
         nextId: state.nextId + 1,
       };

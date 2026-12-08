@@ -23,7 +23,7 @@ import {
 } from "./storage";
 
 export interface SessionActions {
-  send: (message: string) => Promise<void>;
+  send: (message: string, retry?: boolean) => Promise<void>;
   retry: () => Promise<void>;
   setManager: (managerId: string) => boolean;
   setCustomer: (customerId: string) => void;
@@ -69,12 +69,12 @@ export function SessionProvider({
   }, [state.managerId, state.customerId, state.sessionId]);
 
   const send = useCallback(
-    async (message: string) => {
+    async (message: string, retry = false) => {
       const text = message.trim();
       if (inFlight.current || text.length < 1 || text.length > MAX_MESSAGE_LENGTH) return;
       inFlight.current = true;
       const { managerId, customerId, sessionId } = live.current;
-      dispatch({ type: "send_start", message: text });
+      dispatch({ type: "send_start", message: text, retry });
       try {
         const reply = await client.postMessage(managerId, {
           schema_version: "1",
@@ -103,7 +103,7 @@ export function SessionProvider({
       send,
       retry: async () => {
         const failed = live.current.error;
-        if (failed) await send(failed.message);
+        if (failed) await send(failed.message, true);
       },
       setManager: (managerId) => {
         if (!MANAGER_ID_PATTERN.test(managerId)) return false;
