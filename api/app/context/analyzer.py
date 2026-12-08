@@ -19,7 +19,11 @@ from app.llm import LLMClient, LLMRequest, LLMResponse
 from app.observability import EventContext, Observer, make_event
 
 PROMPT_VERSION = "ctx-analyzer-v2"
-MAX_OUTPUT_TOKENS = 800
+# The structured output of the real model runs near 860 tokens (RF-12 baseline), so 800 truncated
+# it (stop_reason=length, invalid JSON). The retry gets double the room: a truncated answer is
+# retried with more tokens, not with the same limit.
+MAX_OUTPUT_TOKENS = 1600
+RETRY_MAX_OUTPUT_TOKENS = 3200
 
 SYSTEM_PROMPT = f"""You extract structured facts from a debt renegotiation conversation. \
 Prompt version: {PROMPT_VERSION}.
@@ -67,7 +71,8 @@ def render_request(guarded: GuardedInput, error_codes: Sequence[str] = ()) -> LL
     return LLMRequest(
         system=SYSTEM_PROMPT, user=user,
         response_schema=AnalysisOutput.model_json_schema(),
-        max_output_tokens=MAX_OUTPUT_TOKENS, temperature=0,
+        max_output_tokens=RETRY_MAX_OUTPUT_TOKENS if error_codes else MAX_OUTPUT_TOKENS,
+        temperature=0,
     )
 
 
