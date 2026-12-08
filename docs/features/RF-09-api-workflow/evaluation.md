@@ -1,5 +1,59 @@
 # Evaluation: RF-09 API + workflow
 
+## Cycle 2 of 4: failed evaluation
+Date: 2026-12-08
+Commit evaluated: b756c33, branch feat/RF-09-api-workflow, base 2ec7258 (code under test = 06f6bd6; `git diff --name-only 06f6bd6..HEAD` lists only `docs/features/RF-09-api-workflow/evidence/live-demo-scenarios.md`)
+Judging: model-assisted (complex feature, live checks, fired gates)
+Overrides: none
+
+### Deterministic checks
+| Check | Result | Evidence |
+|---|---|---|
+| Full suite | pass | `ruff check app tests` clean; `mypy --strict app` no issues in 63 files; `pytest tests` 424 passed, 2 skipped (live tier, as designed); `pytest ../tests` 12 passed. Serial, fresh, against `agente_itau_claude_rf09_api`; foundation tests last. Tools came from a throwaway venv (ruff, mypy and the project dependencies) because the machine had none on PATH |
+| Named tests exist and ran | pass | Unchanged since cycle 1 (code unchanged); 424 passed |
+| Test diff against the base | pass | Unchanged since cycle 1 |
+| Architecture contracts | pass | Unchanged since cycle 1 |
+| Component Overview | pass with note | Unchanged (`api/tests/http/__init__.py` still absent, minor) |
+| Live evidence | accepted, content fails | `evidence/live-demo-scenarios.md` names model `deepseek/deepseek-v4.1-flash-1017`, date 2026-12-08, cost US$0.0017936 (cap 0.30), tokens 4011/2754, commit 06f6bd6 and a shortened output; no key. Not stale (only docs changed since) |
+
+### Live run versus the spec
+Spec Section 7 AC-1 requires scenario 1 to reach readiness `READY` with simulation `SUCCESS`, and AC-18 requires "the expected readiness status and route per scenario". The live run gave scenario 1 `NOT_READY` / `INVESTIGATE`. The test passes because it only reports a model-dependent status difference (by design: "reports the difference instead of failing"), but the spec's criteria still name `READY`. A pass of the test is therefore not a pass of AC-1 or AC-18. The cause was not investigated (the evidence points to model extraction quality, RF-12 baseline 0.389).
+
+### Criteria
+- ✗ AC-1 scenario 1: live gave NOT_READY, spec requires READY with simulation SUCCESS (fake path passes; the live evidence contradicts the real-model outcome)
+- ✓ AC-2 scenario 2: live NOT_READY / INVESTIGATE, no missing `monthly_payment_capacity` topic reported; fake path passes
+- ✓ AC-3 scenario 3: live NOT_READY / INVESTIGATE, no missing `declared_monthly_income` topic reported; the "blocking conflict" detail is not asserted live, but it comes from the Go server and is proven in L4 with the real server
+- — AC-4 scenario 4: live NOT_READY / INVESTIGATE only; the preserved `REFRESH_SYSTEM` blocker is neither asserted nor reported by the live test. Fake and L4 path passes (`unknown` for the live part)
+- ✓ AC-5 scenario 5: live UNSUPPORTED / HUMAN_REFERRAL, as expected
+- ✓ AC-6 scenario 6: live NOT_READY (expected), the test asserts `simulation is None`; no approval attributable to the malicious note
+- — AC-11 failures and fallback: the live run showed no workflow error but did not exercise a failure path; its spec live link is AC-18, which fails. Fake path passes (`unknown` for the live part)
+- ✓ AC-7 to AC-10, AC-12 to AC-17, AC-19: unchanged from cycle 1, tests pass again in this cycle
+- ✗ AC-18 live six scenarios: six valid 200 responses, route matches status, tokens and cost within the cap, scenario 5 as expected, but scenario 1 did not reach the expected `READY`
+
+### Gates
+- security: fired, approved by the owner (gate approval record, run 2). Recomputed `git diff 2ec7258..HEAD -- <recorded paths> | sha256sum` = 610170f05e7310127ed71c8c60c0dd7b46cbf3b37f5b0c89d0a24e1363b5f130, equal to the record.
+- dependencies: fired, approved by the owner. Recomputed hash = 2859ecaa0147522b2357fe68fc15b8afca22f3dd74181bf7fdd7a8fb592da1dd, equal to the record.
+- schema, adr, architecture-contract: not fired.
+
+### Findings
+1. AC-1 and AC-18 are unmet with the real model: scenario 1 (cus-001, "Quero diminuir a parcela, consigo pagar 1200 por mes.") returned `NOT_READY`, and the spec expects `READY` with simulation `SUCCESS`. Evidence: `evidence/live-demo-scenarios.md`. Options: investigate why the Analyzer did not extract objective and capacity for this message (prompt, schema or model choice) and rerun the live check; or, if `NOT_READY` is acceptable for this model, the owner amends the spec criteria (an owner decision, not the verifier's).
+2. The live test cannot fail on a model-dependent status, so a green live test is weaker than AC-1 and AC-18. The spec text allows this, but the criteria were not aligned with it. Worth fixing in the spec.
+3. The live test does not assert the `REFRESH_SYSTEM` blocker (scenario 4) or the blocking conflict (scenario 3) named in spec Section 7. A gap in the live evidence, not in the logic.
+4. Carried from cycle 1: minor missing `api/tests/http/__init__.py`; RF-10 hand-off (`build_observer`, `wrap_llm`, `set_trace_context`) not wired, expected.
+
+### Soft-fails
+- No separate uvicorn process was started; the surface was exercised by the ASGI L4 tests against the real stack (as in cycle 1).
+- Lint and test tooling ran from a throwaway venv, not the project's `uv` environment.
+
+### What I did not verify
+- Why scenario 1 failed to reach READY, or behavior with any other model.
+- The api image build with the frozen lock.
+- Real browser or CORS behavior (RF-11).
+
+---
+
+# Earlier cycles
+
 ## Cycle 1 of 4: not verified against a real provider
 Date: 2026-12-08
 Commit evaluated: dddbc86, branch feat/RF-09-api-workflow, base 2ec7258
