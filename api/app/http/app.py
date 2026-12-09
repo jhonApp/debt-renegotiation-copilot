@@ -17,6 +17,8 @@ from app.http import debug, health, routes
 from app.http.deps import Deps
 from app.http.errors import TRACE_HEADER, install_error_handlers
 
+SHUTDOWN_TIMEOUT_S = 5.0
+
 
 class _LazyCors:
     """CORS built on the first request, from the settings of the app (known after startup)."""
@@ -69,6 +71,9 @@ def create_app(deps: Deps | None = None) -> FastAPI:
             for item in reversed(opened):
                 with contextlib.suppress(Exception):
                     await item.close()
+            for hook in current.shutdown:  # RF-10: flush the optional adapters, bounded
+                with contextlib.suppress(Exception):
+                    await asyncio.wait_for(asyncio.to_thread(hook), SHUTDOWN_TIMEOUT_S + 1)
 
     app = FastAPI(title="debt-renegotiation-copilot api", version=health.VERSION, lifespan=lifespan)
     if deps is not None:

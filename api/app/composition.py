@@ -28,7 +28,10 @@ from app.observability import (
     InMemoryRunStore,
     JsonLinesObserver,
     Observer,
+    build_observer,
     make_event,
+    shutdown_adapters,
+    wrap_llm,
 )
 from app.rag.embedding import EmbeddingProvider, FastEmbedProvider
 from app.rag.ingest import ingest_corpus
@@ -37,6 +40,7 @@ from app.rag.service import RagService
 from app.session import PostgresSessionRepository
 from app.workflow import WorkflowRunner, build_graph
 
+SHUTDOWN_TIMEOUT_S = 5.0
 KnowledgeStatus = Literal["warming", "ready", "empty", "failed"]
 
 
@@ -133,7 +137,7 @@ def build_deps(settings: Settings) -> Deps:
     """Build every adapter once. No connection is opened here: the lifespan opens the pools."""
     store = InMemoryRunStore()
     log = JsonLinesObserver()
-    observer = CompositeObserver(log, store)
+    observer = build_observer(settings, CompositeObserver(log, store))
 
     sessions = PostgresSessionRepository(settings.database_url, settings.db_timeout_s, observer)
     knowledge = PostgresKnowledgeRepository(settings.database_url, settings.db_timeout_s)
@@ -145,8 +149,8 @@ def build_deps(settings: Settings) -> Deps:
     )
     rag = RagService(provider, knowledge, observer, settings.rag_top_k)
     llm_configured = bool(settings.openrouter_api_key and settings.llm_model)
-    llm: LLMClient = (
-        OpenRouterClient.from_settings(settings) if llm_configured else LlmUnavailable()
+    llm: LLMClient = wrap_llm(
+        settings, OpenRouterClient.from_settings(settings) if llm_configured else LlmUnavailable()
     )
     context = ContextWorker(sessions, mcp, rag, llm, settings, observer)
     decision = DecisionWorker(mcp, sessions, observer)
@@ -158,4 +162,5 @@ def build_deps(settings: Settings) -> Deps:
     return Deps(
         settings=settings, runner=runner, links=links, store=store, bootstrap=bootstrap,
         lifecycle=(sessions, knowledge, links), llm_configured=llm_configured, observer=observer,
+        shutdown=(lambda: shutdown_adapters(observer, llm, SHUTDOWN_TIMEOUT_S),),
     )
