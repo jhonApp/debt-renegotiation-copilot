@@ -20,3 +20,7 @@ Notes on the method:
 - Report: `report.md` / `report.json`: 2265 pass, 72 allowed, 0 fail, 0 global fail. Allow-list entry A-07 was not needed (no glyph box is compared).
 - Map adjustments made while fixing, all of selection and never of tolerance: D-02c (prototype nested span, nth 1), D-06d (the prototype blocks R2 in its own sample data; the product row selects its `.rule-BLOCK` disc), E-04c (compares the pill shape only: the prototype sample shows an unconfirmed fact where the API fixture has only confirmed ones, so the colour is a data difference, A-04), S-04a (prototype "Parcela mensal" label selector).
 - Side-by-side images: `side-by-side/*.png` (prototype left, product right), all 12 frames at 1440 and 1024.
+
+## Note 2026-12-09 (CI finding, PR #42)
+
+The `stack` CI job builds the web image with `web/` as the Docker build context, so `scripts/` does not exist there. `npm run build` runs `tsc --noEmit`, and `web/src/test/fidelity-compare.test.ts` and `web/src/test/fidelity-map.test.ts` import `../../../scripts/fidelity/compare-lib.mjs`, which failed with TS2307. The `web` job passes because it checks out the whole repository. Fix: `web/tsconfig.json` now has an `exclude` for those two files only (every other file stays type-checked). They still run under vitest, which does not read the tsconfig `exclude`. Nothing under `web/src` or `scripts/fidelity` changed (security diff hash unchanged). Checked with a copy of `web/` alone (no `scripts/`, no `node_modules`): `npm ci` and `npm run build` exit 0.
