@@ -17,7 +17,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-10 | Observability adapters (optional) | 5 | RF-05, RF-07 | yes | 3/3 | 10/10 | passed | success | 2026-12-09 2898064 |
 | RF-11 | Manager Workspace | 4 | RF-09 | yes | 4/4 | 19/19 | passed | success | 2026-12-09 cf7335e |
 | RF-12 | Evals | 4 | RF-06, RF-07 | yes | 4/4 | 13/13 | passed | success | 2026-12-08 aa04f0b |
-| RF-13 | Manager Workspace visual redesign | 5 | RF-11 | yes | 2/3 | 0/14 | n/a | in progress | none |
+| RF-13 | Manager Workspace visual redesign | 5 | RF-11 | yes | 3/3 | 14/14 | n/a | implemented | 2026-12-09 9afdc22 |
 
 ## Criteria
 
@@ -184,6 +184,24 @@ Last run: 2026-12-09, commit cf7335e (verify-feature, cycle 4 of 4; code under t
 - ✓ AC-18 accessibility basics (App.test, ConversationPanel.test, browser V13)
 - ✓ AC-19 live check LV-1 (run 2 on 1658495, same code as HEAD: L1 to L5 pass, 0 console errors, cost about US$0.005; an 18 s run completed under the 60 s timeout; a first send above 15 s was not observed)
 Open for the owner: stack smoke not run by the verifier (shared compose project): accept the green PR `stack` CI check in your own words to set `success`, or have it run on a clean environment. Cycle limit reached (4 of 4). Details: docs/features/RF-11-manager-workspace/evaluation.md Closed 2026-12-09 by the owner (typed in chat: "marque o RF-11 como success com base no CI"): the stack smoke, updated to the SPA shell in 8576fa0, ran green in the PR #31 `stack` CI check (3m18s) together with CodeQL and the other checks, so the soft-fail is resolved.
+
+### RF-13. Manager Workspace visual redesign
+Last run: 2026-12-09, commit 9afdc22 (implement-feature; web 116 tests, api contracts 25, browser V1-V9 on a private stack with the fake model)
+- ✓ AC-1 tokens, orange never text, 4.5:1 (tokens.test, browser V3, V5: minimum measured 5.00:1)
+- ✓ AC-2 self-hosted font, no third-party request (fonts.test, browser V2)
+- ✓ AC-3 desktop 1440, columns 360/fluid/400 and debug footer (browser V4, V6)
+- ✓ AC-4 tablet 1024, columns 300/fluid, scenarios on the full row (browser V4, V6)
+- ✓ AC-5 status chip and rule donut (visuals.test, StatusChip.test, RuleDonut.test, ReadinessPanel.test, browser V4, V7)
+- ✓ AC-6 capacity bar on a common scale, no number (visuals.test, CapacityBar.test, ScenariosPanel.test, browser V4)
+- ✓ AC-7 scenarios in BRL with big installment (money.test, ScenariosPanel.test, browser V4)
+- ✓ AC-8 evidence and topics (EvidencePanel.test, TopicsPanel.test, browser V4)
+- ✓ AC-9 debug footer timeline bars (visuals.test, TimelineBars.test, DebugPanel.test, browser V4)
+- ✓ AC-10 header and identity (visuals.test initials, Header.test, DisclaimerBanner.test, browser V4, V9)
+- ✓ AC-11 error states and 403 view (ErrorBanner.test, browser V4)
+- ✓ AC-12 accessibility (App.test, StatusChip.test, browser V7, V8)
+- ✓ AC-13 behaviour unchanged (87 RF-11 tests unedited, bundle.test, no-raw-html.test, browser V9)
+- ✓ AC-14 nine frames plus extras at 1440 and 1024 as evidence (docs/features/RF-13-manager-workspace-redesign/evidence)
+Open: plan step 14 (verbatim prototype copy into docs/design/manager-workspace/) belongs to the owner/main session; gate-approver and verify-feature not run yet.
 
 ### RF-12. Evals
 Last run: 2026-12-08, commit aa04f0b (verify-feature, cycle 2)
