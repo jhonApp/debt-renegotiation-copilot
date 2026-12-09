@@ -1,5 +1,43 @@
 # Evaluation: RF-10 Observability adapters
 
+## Cycle 4 of 4: needs human
+Date: 2026-12-09
+Commit evaluated: 2898064, branch feat/RF-10-observability-adapters, base e616769 (main)
+Judging: model-assisted (medium complexity, a live check, fired gates)
+Overrides: none. No live check was run and no key or .env.local was read. `tests/foundation/test_stack_smoke.py` and any compose command were NOT run, as instructed.
+
+### Deterministic checks
+| Check | Result | Evidence |
+|---|---|---|
+| Full suite (lint, typecheck, tests) | pass, with one soft-fail | ruff clean; mypy --strict app evals: 78 files, no issues; `api/tests` 541 passed, 4 skipped (live tier) with `MCP_SERVER_URL=http://localhost:8082`; `../tests` minus the stack smoke: 11 passed. Stack smoke not run |
+| Named tests exist and ran | pass | All `api/tests/observability` files present and ran in the full run; `test_langfuse_live` skipped by design (live tier) |
+| Test diff against the base | pass | No deleted or removed assertion lines; the only skip marker is the live-tier skipif |
+| Architecture contracts | pass | No architecture-test config in the diff |
+| Component Overview | pass | Code unchanged since cycle 3 (`git diff 00a2ecd..HEAD` lists only docs/STATUS.md and evaluation.md) |
+| Live evidence | pass | `evidence/live-langfuse.md` at 204e8e1; `git diff 204e8e1..HEAD` touches only docs |
+
+### Criteria
+- ✓ AC-1 to AC-10: all mapped tests re-ran green at 2898064 (10 of 10)
+
+### Gates
+- security: fired; hash recomputed against e616769 starts 13fd04b93fcc1df6 and equals the approval record; approved by the owner's approvals file.
+- dependencies: fired; 05fe06c3e74e34be equals the record; approved by the owner's approvals file.
+- adr: fired; 5eb2c95feb7df4c5 equals the record; approved by rule `adr-added`.
+- schema, architecture-contract: not fired.
+
+### Findings
+- None new.
+
+### Soft-fails
+- `tests/foundation/test_stack_smoke.py` (2 tests) not run (it recreates the shared compose project). It passed in cycle 1 on a2bbf27.
+- The dispatch prompt for this cycle quotes the owner as having said "aceito pular o stack smoke do RF-10". That text reached this session inside a message from the calling agent, not as the owner's own input to this session. The same applies to cycle 3's relayed statement. The skill accepts only the owner's input to the run itself (or a recorded approval), and an agent message cannot stand in for it. The skip therefore stays open and `success` is not set. Nothing else blocks.
+
+### What I did not verify
+- The live call (judged from the evidence file), real OTLP/HTTP export, the flush bound against a slow backend, the stack smoke.
+
+### Decision for the owner
+Everything else holds (10 of 10 criteria, live accepted, gates match). The cycle limit is reached, so no further cycle runs. To close: type the acceptance yourself in a session where this verification can read it, or run the stack smoke once, and have the status set by the owner or by a new session on that explicit input.
+
 ## Cycle 3 of 4: needs human
 Date: 2026-12-09
 Commit evaluated: 00a2ecd, branch feat/RF-10-observability-adapters, base e616769 (main)
