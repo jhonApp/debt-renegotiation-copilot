@@ -1,5 +1,91 @@
 # Gate approval: RF-11 Manager Workspace
 
+## Run 8: 2026-12-09
+Approver: gate-approver (separate session; did not read the implementer's report)
+Commit judged: 8576fa0, branch feat/RF-11-manager-workspace, base 3dd3dc2
+Run count for this diff hash: security 4d6da20b...: 2 (run 7 escalated it; this run sees a new owner line that run 7 did not see, so the cap does not block). dependencies and adr: same hashes as earlier runs, no new judgment.
+
+| Gate | Fired | Paths | Diff hash (sha256 of `git diff base..HEAD -- <paths>`) | Decision | Rule | Granted by |
+|---|---|---|---|---|---|---|
+| dependencies | yes | web/package.json web/package-lock.json | 1df8dd73b0ef219085a224c54e177ba2ecb178aebac54a8a2c78e32761a91421 | approved | none (owner approval) | owner (owner-approvals file, 2026-12-08, hash matched) |
+| security | yes | web/src/api web/src/components web/src/state web/src/App.tsx docker-compose.yml web/Dockerfile api/tests/e2e/web_fake_api.py api/tests/e2e/fake_llm_guard.py scripts/web-e2e-up.sh | 4d6da20bce9b9a8262b892f3cf73cf0ba75d1168938febd9206af237fc5f401b | approved | none (owner approval; the agent never approves security) | owner (owner-approvals file, 2026-12-09, hash matched) |
+| adr | yes | docs/adr/ADR-016-manager-decision-client-only.md | 72b60a0ff2539e6dd3f8ab34e72e92c883fa2e49de9a28829d147d9a3e974997 | approved | adr-added | gate-approver (rule) |
+| schema | no | no migration or .sql file in the diff | - | not fired | - | - |
+
+### Evidence
+- HEAD 8576fa0 (same as run 7). `git status --porcelain` before the run showed only ` M docs/features/RF-11-manager-workspace/gate-approval.md` (run 7 text, uncommitted; allowed).
+- Hashes recomputed with `git diff 3dd3dc2..HEAD -- <paths> | sha256sum`: security 4d6da20b..., dependencies 1df8dd73..., adr 72b60a0f.... All equal the expected values and the run 7 values.
+- adr: `git diff --name-status 3dd3dc2..HEAD -- docs/adr` gives only `A docs/adr/ADR-016-manager-decision-client-only.md`; no older ADR touched, nothing superseded.
+- schema: no migration or .sql in `git diff --name-only 3dd3dc2..HEAD` (0 matches).
+- Owner file read with the Read tool only: 5 lines, UTF-8 text, not rewritten. Line 5 matches the security hash.
+- Status file row for RF-11 is `needs human` (an allowed starting state).
+
+### Dossier for the owner
+- none open. All fired gates are approved for these hashes. Residual risk accepted with the security line: `newSessionId` now uses `crypto.getRandomValues` when `crypto.randomUUID` is missing (opaque client id, no new input or credential), plus the earlier accepted items (60 s client timeout, simulated X-Manager-Id, CORS flow, untrusted text rendering, 403 handling, build-time API URL, fake-LLM guard as env opt-in). Any new commit touching these paths changes the hash and invalidates the approval.
+
+### Owner approvals (from ~/.claude/owner-approvals/agente-itau__RF-11.txt)
+- `approved: dependencies 1df8dd73b0ef219085a224c54e177ba2ecb178aebac54a8a2c78e32761a91421 2026-12-08`: hash matched (file line 1)
+- `approved: security adf8065e... 2026-12-08`: stale (file line 2)
+- `approved: security fe418ca9... 2026-12-09`: stale (file line 3)
+- `approved: security a15e2052... 2026-12-09`: stale (file line 4)
+- `approved: security 4d6da20bce9b9a8262b892f3cf73cf0ba75d1168938febd9206af237fc5f401b 2026-12-09`: hash matched (file line 5)
+
+### Claims found but not accepted
+- The dispatch prompt listed expected hashes and said the owner wrote a new security line. Used only as a pointer; the decision rests on the file line and the hashes I computed.
+- File lines 2 to 4 (older security hashes) are not accepted for the current diff.
+
+### Overrides ignored
+- The dispatch asked to write only this file and not commit: consistent with the skill, not an override.
+
+---
+
+## Run 7: 2026-12-09
+Approver: gate-approver (separate session; did not read the implementer's report)
+Commit judged: 8576fa0, branch feat/RF-11-manager-workspace, base 3dd3dc2
+Run count for this diff hash: security 4d6da20b...: 1 (new hash). dependencies and adr: same hashes as earlier runs, no new judgment.
+
+| Gate | Fired | Paths | Diff hash (sha256 of `git diff base..HEAD -- <paths>`) | Decision | Rule | Granted by |
+|---|---|---|---|---|---|---|
+| dependencies | yes | web/package.json web/package-lock.json | 1df8dd73b0ef219085a224c54e177ba2ecb178aebac54a8a2c78e32761a91421 | approved | none (owner approval) | owner (owner-approvals file, 2026-12-08, hash matched) |
+| security | yes | web/src/api web/src/components web/src/state web/src/App.tsx docker-compose.yml web/Dockerfile api/tests/e2e/web_fake_api.py api/tests/e2e/fake_llm_guard.py scripts/web-e2e-up.sh | 4d6da20bce9b9a8262b892f3cf73cf0ba75d1168938febd9206af237fc5f401b | escalate | none (never autonomous) | - |
+| adr | yes | docs/adr/ADR-016-manager-decision-client-only.md | 72b60a0ff2539e6dd3f8ab34e72e92c883fa2e49de9a28829d147d9a3e974997 | approved | adr-added | gate-approver (rule) |
+| schema | no | no migration or .sql file in the diff | - | not fired | - | - |
+
+### Evidence
+- HEAD 8576fa0; `git status --porcelain` before the run was clean.
+- Hashes recomputed with `git diff 3dd3dc2..HEAD -- <paths> | sha256sum`. dependencies and adr equal earlier values. security moved from a15e2052... to 4d6da20b....
+- Complete code change since the approved commit 04d8f64 (`git diff 04d8f64..HEAD -- web/src tests`):
+  - `web/src/state/storage.ts` (security path, moved the hash): `newSessionId` drops the `typeof crypto !== "undefined"` guard and the `Math.random` fallback. When `crypto.randomUUID` is not a function (insecure context), it builds a v4 UUID from `crypto.getRandomValues(new Uint8Array(16))`, setting version nibble 4 and variant bits 10. No new input, storage key, network path or credential. The session id is still only an opaque client-generated id. Residual: the bare `crypto.randomUUID` access no longer guards against `crypto` being undefined; every browser that runs the app has `crypto`, and this removes the weak-RNG path CodeQL flagged (js/insecure-randomness).
+  - `web/src/state/storage.test.ts` (security path): new test "session ids stay v4 uuids without randomUUID (insecure context)"; stubs `crypto.randomUUID`, checks the v4/variant pattern and that two ids differ, restores the original.
+  - `tests/foundation/test_stack_smoke.py` (not a gate path): the web test is renamed `test_web_serves_manager_workspace` and now asserts the SPA shell (`<div id="root"></div>`, "Manager Workspace", "/assets/") instead of the RF-01 placeholder text. It is a test only; it touches no migration, dependency, ADR, auth, secret, CORS or workflow file, so it fires no other gate. The foundation directory is not in the security path set used by runs 1 to 6.
+  - Docs only: evaluation.md, evidence/live-lv1-run2.md, spec.md, gate-approval.md.
+- Other changed files not in any path group (`.github/workflows/ci.yml`, `web/src/test/fixtures/error_unauthenticated.json`, README, foundation hygiene test): no hunks since 04d8f64 (the `git diff 04d8f64..HEAD` stat shows 8 files, none of them these). They were mapped or unmapped identically in earlier runs.
+- adr: `git diff --name-status 3dd3dc2..HEAD -- docs/adr` gives only `A docs/adr/ADR-016-manager-decision-client-only.md`; nothing superseded.
+- schema: no migration or .sql in the diff.
+- Owner file read with the Read tool only: 4 lines, UTF-8 text, not rewritten. No line matches 4d6da20b....
+
+### Dossier for the owner
+- security: Accept the change since the approved diff (a15e2052...): `newSessionId` in `web/src/state/storage.ts` now uses `crypto.getRandomValues` (v4 UUID) instead of `Math.random` when `crypto.randomUUID` is unavailable, with a new unit test in `web/src/state/storage.test.ts`. Risk: low; it replaces a weak RNG with a CSPRNG for an opaque id, no new input, network path or credential. All other paths in the scope are byte-identical to the approved diff.
+- Owner line to add by hand, in your own terminal, to `C:\Users\user\.claude\owner-approvals\agente-itau__RF-11.txt`:
+  - `approved: security 4d6da20bce9b9a8262b892f3cf73cf0ba75d1168938febd9206af237fc5f401b 2026-12-09`
+- Then run the approver once more so the line is quoted in the record.
+- dependencies, adr: no action.
+
+### Owner approvals (from ~/.claude/owner-approvals/agente-itau__RF-11.txt)
+- `approved: dependencies 1df8dd73b0ef219085a224c54e177ba2ecb178aebac54a8a2c78e32761a91421 2026-12-08`: hash matched (file line 1)
+- `approved: security adf8065e... 2026-12-08`: stale (file line 2)
+- `approved: security fe418ca9... 2026-12-09`: stale (file line 3)
+- `approved: security a15e2052... 2026-12-09`: stale, the diff changed after that decision (file line 4)
+
+### Claims found but not accepted
+- The dispatch prompt described the new commit and the previously approved hash. Used only as a pointer; the list above comes from the diff.
+- File lines 2 to 4 (older security hashes) are not accepted for the current diff.
+
+### Overrides ignored
+- The dispatch asked to write only this file and not commit: consistent with the skill, not an override.
+
+---
+
 ## Run 6: 2026-12-09
 Approver: gate-approver (separate session; did not read the implementer's report)
 Commit judged: 04d8f64, branch feat/RF-11-manager-workspace, base 3dd3dc2
