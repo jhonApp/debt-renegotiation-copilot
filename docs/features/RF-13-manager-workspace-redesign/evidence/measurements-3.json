@@ -1,0 +1,101 @@
+[
+ {
+  "k": "V8-tab-stops",
+  "v": [
+   {
+    "tag": "SELECT",
+    "label": "Gerente Exemplo Um Geren",
+    "outline": "3px solid rgb(43, 63, 255)"
+   },
+   {
+    "tag": "SELECT",
+    "label": "Ana Exemplo Souza Bruno ",
+    "outline": "3px solid rgb(43, 63, 255)"
+   },
+   {
+    "tag": "BUTTON",
+    "label": "Nova conversa",
+    "outline": "3px solid rgb(43, 63, 255)"
+   },
+   {
+    "tag": "TEXTAREA",
+    "label": "message-input",
+    "outline": "3px solid rgb(43, 63, 255)"
+   },
+   {
+    "tag": "INPUT",
+    "label": "",
+    "outline": "3px solid rgb(43, 63, 255)"
+   },
+   {
+    "tag": "TEXTAREA",
+    "label": "review-note",
+    "outline": "3px solid rgb(43, 63, 255)"
+   },
+   {
+    "tag": "INPUT",
+    "label": "",
+    "outline": "3px solid rgb(43, 63, 255)"
+   },
+   {
+    "tag": "BODY",
+    "label": "Valores fictícios, não s",
+    "outline": "3px none rgb(43, 42, 40)"
+   },
+   {
+    "tag": "SELECT",
+    "label": "Gerente Exemplo Um Geren",
+    "outline": "3px solid rgb(43, 63, 255)"
+   },
+   {
+    "tag": "SELECT",
+    "label": "Ana Exemplo Souza Bruno ",
+    "outline": "3px solid rgb(43, 63, 255)"
+   },
+   {
+    "tag": "BUTTON",
+    "label": "Nova conversa",
+    "outline": "3px solid rgb(43, 63, 255)"
+   },
+   {
+    "tag": "TEXTAREA",
+    "label": "message-input",
+    "outline": "3px solid rgb(43, 63, 255)"
+   },
+   {
+    "tag": "INPUT",
+    "label": "",
+    "outline": "3px solid rgb(43, 63, 255)"
+   },
+   {
+    "tag": "TEXTAREA",
+    "label": "review-note",
+    "outline": "3px solid rgb(43, 63, 255)"
+   }
+  ]
+ },
+ {
+  "k": "V8-live-region",
+  "v": "Resultado: READY · simulação · 0 tópicos"
+ },
+ {
+  "k": "V8-focus-ring-primary",
+  "v": {
+   "outline": "3px solid rgb(43, 63, 255)",
+   "bg": "rgb(255, 106, 19)",
+   "color": "rgb(43, 42, 40)"
+  }
+ },
+ {
+  "k": "reduced-motion",
+  "v": "none"
+ },
+ {
+  "k": "font-blocked",
+  "v": {
+   "docW": 1440,
+   "winW": 1440,
+   "loaded": 0
+  }
+ }
+]

@@ -29,3 +29,5 @@ WEB_PORT=5175 npm run dev
 
 Browser checks without a model key: `bash scripts/web-e2e-up.sh` starts, on the ports and database of `.env.local`, the Go MCP server, the API with a scenario-aware fake model (`api/tests/e2e/web_fake_api.py`, real stack, no cost) and the web build; `bash scripts/web-e2e-up.sh down` stops them. The verification script is in section 7 of [the spec](docs/features/RF-11-manager-workspace/spec.md). The manager's decision is client-side only ([ADR-016](docs/adr/ADR-016-manager-decision-client-only.md)).
 
+Visual redesign (RF-13): the screen follows the Manager Workspace design system (tokens in `web/src/styles/tokens.css`, self-hosted Hanken Grotesk in `web/public/fonts`, [ADR-017](docs/adr/ADR-017-design-tokens-plain-css-self-hosted-font.md)). To verify it, bring the stack up as above on your own ports and database, then run the `playwright-cli` scripts of [the evidence folder](docs/features/RF-13-manager-workspace-redesign/evidence/NOTES.md) (`playwright-cli run-code --filename=script-1-states.js`, then the other two) at 1440 and 1024 wide; they capture the screenshots and measure layout, fonts, contrast and focus rings.
+

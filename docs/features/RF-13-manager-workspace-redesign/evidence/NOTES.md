@@ -1,0 +1,19 @@
+# RF-13 browser evidence
+
+Run: 2026-12-09, `playwright-cli` (headless Chromium), real stack with the fake model (`api/tests/e2e/web_fake_api.py`), own database, MCP container, API and `vite preview` build, never the shared stack. No key was read or printed. Scripts: `script-*.js` (run with `playwright-cli run-code --filename=...`); raw measurements: `measurements-*.json`. Screenshots are full-page at 1440 x 900 and 1024 x 768 (`<frame>-1440.png`, `<frame>-1024.png`). The sticky disclaimer banner appears mid-page in some full-page captures; that is a capture artefact of `position: sticky`.
+
+| Step | Result |
+|---|---|
+| V1 | Disclaimer and "Autenticação simulada (POC): não é login real" present, "Gerente Exemplo Um" / "Ana Exemplo Souza" selected, `h1` "Manager Workspace". Console clean on load. |
+| V2 | Requests only to `http://localhost:5188` (web) and `http://localhost:8015` (API). Both font files served (200, then 304 from cache), `document.fonts` reports Hanken Grotesk normal and italic loaded, `font-family` of the body starts with "Hanken Grotesk". |
+| V3 | Computed tokens: orange #ff6a13, off-white #eee9e1, graphite #2b2a28, light grey #d9d6d2, blue #2b3fff, radii 32px and 999px; panel radius 32px; `h1` 44px weight 300; send button on orange with graphite text (rgb 43,42,40); focus ring 3px solid rgb(43,63,255) on every tab stop; no text element has the orange colour (all frames). |
+| V4 | Frames captured at both widths: 01-vazio, 02-carregando, 03-ready, 04-not-ready, 05-unsupported, 06-erro-de-api, 07-tempo-esgotado (real 60 s wait), 08-acesso-negado, 09-depuracao, extras 10-extra-conflito-renda, 11-extra-saldo-desatualizado, 12-extra-fonte-bloqueada (1440 only). |
+| V5 | Contrast measured on every visible text node of every frame (computed colour against the nearest opaque background): minimum 5.00:1, zero failures below 4.5:1 (disabled controls excluded by WCAG). The muted token is `#5a524b` (the prototype `#6b635b` fails on off-white). |
+| V6 | 1440: grid `360px 584px 400px`, debug panel full width below. 1024: grid `300px 652px`, scenarios panel on the full row below. Document width equals window width in every frame (no horizontal scroll). |
+| V7 | Chip, rule pills (icon disc + word + raw code), capacity badge (check / x icon), conflict ("CONFLITO" + "BLOQUEANTE" tags), hypothesis tag and error banner (orange "!" disc) all carry icon and text. |
+| V8 | Tab order reaches every control; focus ring is blue 3px; Enter in the message box sends; the polite live region reads "Resultado: READY · simulação · 0 tópicos". `prefers-reduced-motion` turns the skeleton animation off. Font files blocked: fallback stack, no overflow. |
+| V9 | Only seeded names, R1..R5, real event names (`authz.check`, `llm.call`, `mcp.call`, ...), the 60 s timeout text and a "bloqueante" income conflict appear. The only console errors are the ones the script induces on purpose (aborted request, 403, 60 s timeout, logged by the app as `api error: ...`). |
+
+Visual checklist against the prototype (relayed in the spec; the prototype files were not readable by the implementer, so this is a checklist of the spec's geometry, not a side-by-side): 3-column / 2-column layout, section labels with divider, orange chip with check, italic callout, 104 px donut with `n/N`, rule pills, big italic installment with small "R$", capacity bar with dark mark on one common scale (A: fill 83.3%, B: fill 49.2%, mark 60.6% for both), graphite error banner with giant italic "403", pill-row timeline with orange `llm.call` and graphite others, initials avatar in an orange ring, sparkle kicker, highlighted `h1`. Not done: pixel comparison (out of scope by the spec).
+
+Open item for the owner/main session: plan step 14 (verbatim copy of the three prototype files into `docs/design/manager-workspace/`).
