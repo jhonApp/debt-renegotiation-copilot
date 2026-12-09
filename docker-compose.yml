@@ -35,7 +35,10 @@ services:
       retries: 20
 
   api:
-    build: ./api
+    build:
+      context: ./api
+      args:
+        UV_EXTRAS: ${API_UV_EXTRAS:-}
     environment:
       DATABASE_URL: postgresql://app_rw:${APP_DB_PASSWORD:?set APP_DB_PASSWORD in .env.local}@postgres:5432/${POSTGRES_DB:-debt_renegotiation_copilot}
       MCP_SERVER_URL: http://mcp-server:8081
@@ -44,6 +47,13 @@ services:
       LLM_MODEL: ${LLM_MODEL:-}
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
       LOG_PAYLOADS: ${LOG_PAYLOADS:-false}
+      OTEL_ENABLED: ${OTEL_ENABLED:-false}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      OTEL_SERVICE_NAME: ${OTEL_SERVICE_NAME:-}
+      LANGFUSE_ENABLED: ${LANGFUSE_ENABLED:-false}
+      LANGFUSE_HOST: ${LANGFUSE_HOST:-}
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
       CORS_ALLOW_ORIGINS: ${CORS_ALLOW_ORIGINS:-http://localhost:${WEB_PORT:-5174}}
       DEBUG_ROUTES_ENABLED: ${DEBUG_ROUTES_ENABLED:-true}
       RAG_AUTO_INGEST: ${RAG_AUTO_INGEST:-true}
