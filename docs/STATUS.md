@@ -18,7 +18,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-11 | Manager Workspace | 4 | RF-09 | yes | 4/4 | 19/19 | passed | success | 2026-12-09 cf7335e |
 | RF-12 | Evals | 4 | RF-06, RF-07 | yes | 4/4 | 13/13 | passed | success | 2026-12-08 aa04f0b |
 | RF-13 | Manager Workspace visual redesign | 5 | RF-11 | yes | 3/3 | 14/14 | n/a | needs human | 2026-12-09 95a8cd3 |
-| RF-14 | Evals sync to Langfuse (optional) | 5 | RF-10, RF-12 | yes | 0/3 | 0/9 | pending | spec ready | none |
+| RF-14 | Evals sync to Langfuse (optional) | 5 | RF-10, RF-12 | yes | 3/3 | 7/9 | pending | success | 2026-12-09 ba0c05d |
 
 ## Criteria
 
@@ -234,3 +234,16 @@ Last run: 2026-12-09, commit 2898064 (verify-feature cycle 4 of 4)
 - ✓ AC-9 real ContextWorker run reaches OTel under one trace id; wrapped client is used; end to end through build_deps and the real graph (test_adapters_handoff.py, test_adapters_wiring.py)
 - ✓ AC-10 env example, docs, ruff and mypy, existing suites (api/tests and ../tests pass, no skips among them)
 Verified: ruff and mypy --strict clean, api/tests 541 passed and 4 skipped (live tier; needs MCP_SERVER_URL for the running stack), ../tests 11 passed with the stack smoke test not run (soft-fail: the owner acceptance reached this session only as a relayed message, which does not count; the owner must state it directly or run the smoke). Live evidence on 204e8e1 accepted (only docs changed since); langfuse>=5 pin and docs recommendations resolved; gate hashes match the approval record. Details: docs/features/RF-10-observability-adapters/evaluation.md Closed 2026-12-09 by the owner (typed in chat: "marque o RF-10 como success com base no CI"): the stack smoke ran green in the PR #30 `stack` CI check (3m12s), so the soft-fail is resolved.
+
+### RF-14. Evals sync to Langfuse (optional)
+Last run: 2026-12-09, commit 6153952 (verify-feature cycle 1: needs human; details in docs/features/RF-14-evals-langfuse-sync/evaluation.md). Closed 2026-12-09 by the owner (typed in chat: "marque o RF-14 como success com base no CI"): every check of the PR #37 CI is green on ba0c05d (`stack`, `web`, `secrets`, CodeQL and the three analyses), after the CodeQL finding py/clear-text-logging-sensitive-data on the summary line was fixed in 700de6e (the host is no longer printed) and the `security` gate was re-approved by the owner for the new hash 009681f2. The live check (AC-4 and AC-6) was not run and stays `pending`: it is the owner's optional run against Langfuse US with LIVE_APPROVED=1 (test_langfuse_sync_live.py), so those two criteria are proven with fakes only.
+- ✓ AC-1 flag off: byte-identical to RF-12, no langfuse import, committed baseline untouched (test_eval_langfuse_cli.py::test_flag_off_identical_to_rf12, ::test_flag_off_never_imports_langfuse, ::test_committed_baseline_untouched)
+- ✓ AC-2 package missing: exit 2 before any suite, install hint (::test_flag_on_package_missing_exits_2)
+- ✓ AC-3 missing key, bad host or bad flag value: exit 2, names the variable only (::test_flag_on_missing_keys_or_bad_host_exits_2)
+- — (live pending) AC-4 items with prefixed ids, same ids on rerun (test_eval_langfuse_sync.py::test_items_cover_all_cases_with_prefixed_ids, ::test_second_sync_reuses_same_ids, ::test_items_synced_even_with_split_filter pass with fakes; test_langfuse_sync_live.py::test_live_sync_to_langfuse not run)
+- ✓ AC-5 held-out flagged (test_eval_langfuse_sync.py::test_heldout_cases_flagged)
+- — (live pending) AC-6 run name and metadata, recorded marking, aborted has no run (::test_run_name_and_metadata, ::test_fake_mode_marked_recorded, ::test_aborted_report_has_no_run pass with fakes; live test not run)
+- ✓ AC-7 case and run scores, null omitted (::test_analyzer_case_scores, ::test_rag_case_scores_skip_null, ::test_run_level_scores_from_metrics)
+- ✓ AC-8 no secrets or model text sent (::test_payload_has_no_secrets_or_model_text)
+- ✓ AC-9 backend failure keeps exit code and reports, flush bounded (test_eval_langfuse_cli.py::test_backend_failure_keeps_exit_code_and_reports, test_eval_langfuse_sync.py::test_flush_is_bounded)
+- ✓ Hand-off RF-12 report to client (test_eval_langfuse_cli.py::test_handoff_rf12_report_reaches_fake_client; RAG run not exercised, no database)
