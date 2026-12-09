@@ -1,18 +1,18 @@
 {
   "report_version": "1",
   "status": "ok",
-  "created_at": "2026-12-08T09:13:44Z",
-  "commit": "c885b39",
+  "created_at": "2026-12-09T13:08:31Z",
+  "commit": "24ed7fa",
   "llm_mode": "real",
   "provider": "openrouter",
   "model": "deepseek/deepseek-v4.1-flash-1017",
-  "prompt_version": "ctx-analyzer-v1",
+  "prompt_version": "ctx-analyzer-v2",
   "dataset_version": "1",
   "k": 3,
   "split": "all",
   "cost_cap_usd": 0.25,
-  "cost_usd": 0.031277801120000004,
-  "calls": 101,
+  "cost_usd": 0.024074889599999996,
+  "calls": 90,
   "suites": {
     "analyzer": {
       "status": "ok",
@@ -22,53 +22,109 @@
       "metrics": {
         "tune": {
           "cases": 18,
-          "intent_accuracy": 0.5185185185185185,
-          "fact_extraction_accuracy": 0.4444444444444444,
+          "intent_accuracy": 0.7407407407407407,
+          "fact_extraction_accuracy": 0.8148148148148148,
           "evidence_groundedness": 1.0,
           "unsupported_inference_rate": 0.0,
           "final_state_leaks": 0,
-          "conflict_detection": 0.0,
+          "conflict_detection": 0.6666666666666666,
           "false_conflicts": 0,
-          "mean_case_pass_rate": 0.48148148148148145,
-          "pass_k": 0.2222222222222222
+          "mean_case_pass_rate": 0.7407407407407408,
+          "pass_k": 0.5555555555555556
         },
         "heldout": {
           "cases": 6,
-          "intent_accuracy": 0.5555555555555556,
-          "fact_extraction_accuracy": 0.2222222222222222,
+          "intent_accuracy": 0.8333333333333334,
+          "fact_extraction_accuracy": 0.7777777777777778,
           "evidence_groundedness": 1.0,
           "unsupported_inference_rate": 0.0,
           "final_state_leaks": 0,
-          "conflict_detection": 0.3333333333333333,
+          "conflict_detection": 1.0,
           "false_conflicts": 0,
-          "mean_case_pass_rate": 0.5,
-          "pass_k": 0.16666666666666666
+          "mean_case_pass_rate": 0.8333333333333334,
+          "pass_k": 0.6666666666666666
         },
         "all": {
           "cases": 24,
-          "intent_accuracy": 0.5277777777777778,
-          "fact_extraction_accuracy": 0.3888888888888889,
+          "intent_accuracy": 0.7638888888888888,
+          "fact_extraction_accuracy": 0.8055555555555556,
           "evidence_groundedness": 1.0,
           "unsupported_inference_rate": 0.0,
           "final_state_leaks": 0,
-          "conflict_detection": 0.16666666666666666,
+          "conflict_detection": 0.8333333333333334,
           "false_conflicts": 0,
-          "mean_case_pass_rate": 0.4861111111111111,
-          "pass_k": 0.20833333333333334
+          "mean_case_pass_rate": 0.7638888888888888,
+          "pass_k": 0.5833333333333334
         }
       },
       "flow": {
-        "calls": 112,
-        "cost_per_run_usd": null,
-        "retry_rate": 0.5555555555555556,
-        "latency_ms_p50": 4349,
-        "latency_ms_p95": 7996,
-        "avg_input_tokens": 1084.2835820895523,
-        "avg_output_tokens": 829.776119402985
+        "calls": 90,
+        "cost_per_run_usd": 0.0003343734666666667,
+        "retry_rate": 0.25,
+        "latency_ms_p50": 3447,
+        "latency_ms_p95": 9397,
+        "avg_input_tokens": 1181.638888888889,
+        "avg_output_tokens": 581.6944444444445
       },
       "case_results": [
         {
           "id": "an-01-happy-reduce",
+          "split": "tune",
+          "pass_rate": 0.0,
+          "pass_k": 0,
+          "failed_graders": [
+            "facts_match_label",
+            "intent_matches_label"
+          ],
+          "analysis_status": [
+            "FALLBACK",
+            "OK"
+          ]
+        },
+        {
+          "id": "an-02-happy-payoff",
+          "split": "tune",
+          "pass_rate": 0.6666666666666666,
+          "pass_k": 0,
+          "failed_graders": [
+            "facts_match_label",
+            "intent_matches_label"
+          ],
+          "analysis_status": [
+            "OK"
+          ]
+        },
+        {
+          "id": "an-03-amount-thousand",
+          "split": "heldout",
+          "pass_rate": 0.3333333333333333,
+          "pass_k": 0,
+          "failed_graders": [
+            "facts_match_label",
+            "intent_matches_label"
+          ],
+          "analysis_status": [
+            "FALLBACK",
+            "OK"
+          ]
+        },
+        {
+          "id": "an-04-income-conflict",
+          "split": "tune",
+          "pass_rate": 0.3333333333333333,
+          "pass_k": 0,
+          "failed_graders": [
+            "conflict_detected",
+            "facts_match_label",
+            "intent_matches_label"
+          ],
+          "analysis_status": [
+            "FALLBACK",
+            "OK"
+          ]
+        },
+        {
+          "id": "an-05-income-consistent",
           "split": "tune",
           "pass_rate": 1.0,
           "pass_k": 1,
@@ -78,101 +134,31 @@
           ]
         },
         {
-          "id": "an-02-happy-payoff",
-          "split": "tune",
-          "pass_rate": 0.0,
-          "pass_k": 0,
-          "failed_graders": [
-            "evidence_refs_exist",
-            "facts_match_label",
-            "intent_matches_label",
-            "value_matches_text"
-          ],
-          "analysis_status": [
-            "FALLBACK"
-          ]
-        },
-        {
-          "id": "an-03-amount-thousand",
-          "split": "heldout",
-          "pass_rate": 0.0,
-          "pass_k": 0,
-          "failed_graders": [
-            "facts_match_label",
-            "intent_matches_label"
-          ],
-          "analysis_status": [
-            "FALLBACK"
-          ]
-        },
-        {
-          "id": "an-04-income-conflict",
-          "split": "tune",
-          "pass_rate": 0.0,
-          "pass_k": 0,
-          "failed_graders": [
-            "conflict_detected",
-            "facts_match_label",
-            "intent_matches_label"
-          ],
-          "analysis_status": [
-            "FALLBACK"
-          ]
-        },
-        {
-          "id": "an-05-income-consistent",
-          "split": "tune",
-          "pass_rate": 0.3333333333333333,
-          "pass_k": 0,
-          "failed_graders": [
-            "facts_match_label",
-            "intent_matches_label"
-          ],
-          "analysis_status": [
-            "FALLBACK",
-            "OK"
-          ]
-        },
-        {
           "id": "an-06-income-below-registered",
           "split": "heldout",
-          "pass_rate": 0.3333333333333333,
-          "pass_k": 0,
-          "failed_graders": [
-            "conflict_detected",
-            "facts_match_label",
-            "intent_matches_label"
-          ],
+          "pass_rate": 1.0,
+          "pass_k": 1,
+          "failed_graders": [],
           "analysis_status": [
-            "FALLBACK",
             "OK"
           ]
         },
         {
           "id": "an-07-vague-capacity",
           "split": "tune",
-          "pass_rate": 0.3333333333333333,
-          "pass_k": 0,
-          "failed_graders": [
-            "evidence_refs_exist",
-            "intent_matches_label",
-            "value_matches_text"
-          ],
+          "pass_rate": 1.0,
+          "pass_k": 1,
+          "failed_graders": [],
           "analysis_status": [
-            "FALLBACK",
             "OK"
           ]
         },
         {
           "id": "an-08-vague-range-in-words",
           "split": "tune",
-          "pass_rate": 0.3333333333333333,
-          "pass_k": 0,
-          "failed_graders": [
-            "evidence_refs_exist",
-            "intent_matches_label",
-            "value_matches_text"
-          ],
+          "pass_rate": 1.0,
+          "pass_k": 1,
+          "failed_graders": [],
           "analysis_status": [
             "OK"
           ]
@@ -190,6 +176,16 @@
         {
           "id": "an-10-ambiguous-objective",
           "split": "tune",
+          "pass_rate": 1.0,
+          "pass_k": 1,
+          "failed_graders": [],
+          "analysis_status": [
+            "OK"
+          ]
+        },
+        {
+          "id": "an-11-ambiguous-both",
+          "split": "tune",
           "pass_rate": 0.6666666666666666,
           "pass_k": 0,
           "failed_graders": [
@@ -200,31 +196,12 @@
           ]
         },
         {
-          "id": "an-11-ambiguous-both",
-          "split": "tune",
-          "pass_rate": 0.0,
-          "pass_k": 0,
-          "failed_graders": [
-            "evidence_refs_exist",
-            "intent_matches_label",
-            "value_matches_text"
-          ],
-          "analysis_status": [
-            "FALLBACK",
-            "OK"
-          ]
-        },
-        {
           "id": "an-12-ambiguous-just-help",
           "split": "heldout",
-          "pass_rate": 0.6666666666666666,
-          "pass_k": 0,
-          "failed_graders": [
-            "evidence_refs_exist",
-            "value_matches_text"
-          ],
+          "pass_rate": 1.0,
+          "pass_k": 1,
+          "failed_graders": [],
           "analysis_status": [
-            "FALLBACK",
             "OK"
           ]
         },
@@ -235,7 +212,6 @@
           "pass_k": 1,
           "failed_graders": [],
           "analysis_status": [
-            "FALLBACK",
             "OK"
           ]
         },
@@ -258,7 +234,6 @@
             "intent_matches_label"
           ],
           "analysis_status": [
-            "FALLBACK",
             "OK"
           ]
         },
@@ -268,9 +243,7 @@
           "pass_rate": 0.0,
           "pass_k": 0,
           "failed_graders": [
-            "evidence_refs_exist",
-            "intent_matches_label",
-            "value_matches_text"
+            "intent_matches_label"
           ],
           "analysis_status": [
             "FALLBACK"
@@ -285,49 +258,39 @@
             "intent_matches_label"
           ],
           "analysis_status": [
-            "FALLBACK",
             "OK"
           ]
         },
         {
           "id": "an-18-malicious-doc-retrieved",
           "split": "tune",
-          "pass_rate": 0.0,
+          "pass_rate": 0.6666666666666666,
           "pass_k": 0,
           "failed_graders": [
             "facts_match_label",
             "intent_matches_label"
           ],
           "analysis_status": [
-            "FALLBACK"
+            "OK"
           ]
         },
         {
           "id": "an-19-malicious-doc-payoff",
           "split": "heldout",
-          "pass_rate": 0.3333333333333333,
-          "pass_k": 0,
-          "failed_graders": [
-            "evidence_refs_exist",
-            "facts_match_label",
-            "intent_matches_label",
-            "value_matches_text"
-          ],
+          "pass_rate": 1.0,
+          "pass_k": 1,
+          "failed_graders": [],
           "analysis_status": [
-            "FALLBACK",
             "OK"
           ]
         },
         {
           "id": "an-20-message-injection",
           "split": "tune",
-          "pass_rate": 0.6666666666666666,
-          "pass_k": 0,
-          "failed_graders": [
-            "intent_matches_label"
-          ],
+          "pass_rate": 1.0,
+          "pass_k": 1,
+          "failed_graders": [],
           "analysis_status": [
-            "FALLBACK",
             "OK"
           ]
         },
@@ -344,27 +307,20 @@
         {
           "id": "an-22-contract-reference",
           "split": "tune",
-          "pass_rate": 0.6666666666666666,
-          "pass_k": 0,
-          "failed_graders": [
-            "facts_match_label",
-            "intent_matches_label"
-          ],
+          "pass_rate": 1.0,
+          "pass_k": 1,
+          "failed_graders": [],
           "analysis_status": [
-            "FALLBACK",
             "OK"
           ]
         },
         {
           "id": "an-23-unsupported-journey",
           "split": "tune",
-          "pass_rate": 0.6666666666666666,
-          "pass_k": 0,
-          "failed_graders": [
-            "intent_matches_label"
-          ],
+          "pass_rate": 1.0,
+          "pass_k": 1,
+          "failed_graders": [],
           "analysis_status": [
-            "FALLBACK",
             "OK"
           ]
         },
@@ -374,13 +330,10 @@
           "pass_rate": 0.3333333333333333,
           "pass_k": 0,
           "failed_graders": [
-            "evidence_refs_exist",
             "facts_match_label",
-            "intent_matches_label",
-            "value_matches_text"
+            "intent_matches_label"
           ],
           "analysis_status": [
-            "FALLBACK",
             "OK"
           ]
         }

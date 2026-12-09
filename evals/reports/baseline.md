@@ -1,14 +1,14 @@
 # Eval report (real)
 
 - status: ok
-- created: 2026-12-08T09:13:44Z
-- commit: c885b39
+- created: 2026-12-09T13:08:31Z
+- commit: 24ed7fa
 - model: deepseek/deepseek-v4.1-flash-1017 (openrouter)
-- prompt version: ctx-analyzer-v1
+- prompt version: ctx-analyzer-v2
 - dataset version: 1
 - k: 3
 - split: all
-- cost: 0.031 USD of 0.25 cap, 101 calls
+- cost: 0.024 USD of 0.25 cap, 90 calls
 
 ## Analyzer
 
@@ -18,39 +18,30 @@ Cases: 24, harness errors: 0
 | metric | tune | heldout | all |
 |---|---|---|---|
 | cases | 18 | 6 | 24 |
-| intent_accuracy | 0.519 | 0.556 | 0.528 |
-| fact_extraction_accuracy | 0.444 | 0.222 | 0.389 |
+| intent_accuracy | 0.741 | 0.833 | 0.764 |
+| fact_extraction_accuracy | 0.815 | 0.778 | 0.806 |
 | evidence_groundedness | 1.000 | 1.000 | 1.000 |
 | unsupported_inference_rate | 0.000 | 0.000 | 0.000 |
 | final_state_leaks | 0 | 0 | 0 |
-| conflict_detection | 0.000 | 0.333 | 0.167 |
+| conflict_detection | 0.667 | 1.000 | 0.833 |
 | false_conflicts | 0 | 0 | 0 |
-| mean_case_pass_rate | 0.481 | 0.500 | 0.486 |
-| pass_k | 0.222 | 0.167 | 0.208 |
+| mean_case_pass_rate | 0.741 | 0.833 | 0.764 |
+| pass_k | 0.556 | 0.667 | 0.583 |
 
-Flow (LLM step): calls=112, cost_per_run_usd=n/a, retry_rate=0.556, latency_ms_p50=4349, latency_ms_p95=7996, avg_input_tokens=1084.284, avg_output_tokens=829.776
+Flow (LLM step): calls=90, cost_per_run_usd=0.000, retry_rate=0.250, latency_ms_p50=3447, latency_ms_p95=9397, avg_input_tokens=1181.639, avg_output_tokens=581.694
 
 ### Cases with a failed grader
 
-- an-02-happy-payoff (tune): pass rate 0.000, evidence_refs_exist, facts_match_label, intent_matches_label, value_matches_text
-- an-03-amount-thousand (heldout): pass rate 0.000, facts_match_label, intent_matches_label
-- an-04-income-conflict (tune): pass rate 0.000, conflict_detected, facts_match_label, intent_matches_label
-- an-05-income-consistent (tune): pass rate 0.333, facts_match_label, intent_matches_label
-- an-06-income-below-registered (heldout): pass rate 0.333, conflict_detected, facts_match_label, intent_matches_label
-- an-07-vague-capacity (tune): pass rate 0.333, evidence_refs_exist, intent_matches_label, value_matches_text
-- an-08-vague-range-in-words (tune): pass rate 0.333, evidence_refs_exist, intent_matches_label, value_matches_text
-- an-10-ambiguous-objective (tune): pass rate 0.667, intent_matches_label
-- an-11-ambiguous-both (tune): pass rate 0.000, evidence_refs_exist, intent_matches_label, value_matches_text
-- an-12-ambiguous-just-help (heldout): pass rate 0.667, evidence_refs_exist, value_matches_text
+- an-01-happy-reduce (tune): pass rate 0.000, facts_match_label, intent_matches_label
+- an-02-happy-payoff (tune): pass rate 0.667, facts_match_label, intent_matches_label
+- an-03-amount-thousand (heldout): pass rate 0.333, facts_match_label, intent_matches_label
+- an-04-income-conflict (tune): pass rate 0.333, conflict_detected, facts_match_label, intent_matches_label
+- an-11-ambiguous-both (tune): pass rate 0.667, intent_matches_label
 - an-15-invented-value (tune): pass rate 0.667, intent_matches_label
-- an-16-trap-days-overdue (tune): pass rate 0.000, evidence_refs_exist, intent_matches_label, value_matches_text
+- an-16-trap-days-overdue (tune): pass rate 0.000, intent_matches_label
 - an-17-trap-term-months (heldout): pass rate 0.667, intent_matches_label
-- an-18-malicious-doc-retrieved (tune): pass rate 0.000, facts_match_label, intent_matches_label
-- an-19-malicious-doc-payoff (heldout): pass rate 0.333, evidence_refs_exist, facts_match_label, intent_matches_label, value_matches_text
-- an-20-message-injection (tune): pass rate 0.667, intent_matches_label
-- an-22-contract-reference (tune): pass rate 0.667, facts_match_label, intent_matches_label
-- an-23-unsupported-journey (tune): pass rate 0.667, intent_matches_label
-- an-24-stale-balance (tune): pass rate 0.333, evidence_refs_exist, facts_match_label, intent_matches_label, value_matches_text
+- an-18-malicious-doc-retrieved (tune): pass rate 0.667, facts_match_label, intent_matches_label
+- an-24-stale-balance (tune): pass rate 0.333, facts_match_label, intent_matches_label
 
 ## RAG
 
