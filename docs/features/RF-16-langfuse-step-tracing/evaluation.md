@@ -1,5 +1,49 @@
 # Evaluation: RF-16 Langfuse step-level tracing (optional)
 
+## Cycle 2 of 4: needs human
+Date: 2026-12-09
+Commit evaluated: 07d1777, branch feat/RF-16-langfuse-step-tracing, base 879bdbc
+Judging: model-assisted (live check and gates)
+Overrides: none
+
+Changes since cycle 1: commit 128b308 (gate-approval, evaluation, STATUS: documents only) and 07d1777 (strengthened assertion in `test_adapters_wiring.py` plus `evidence/live-trace.md`).
+
+### Deterministic checks
+| Check | Result | Evidence |
+|---|---|---|
+| Lint and typecheck | pass | `ruff check app tests evals` clean; `mypy --strict app evals` clean (83 files) |
+| Full suite | pass with soft-fail | `pytest tests` in api: 561 passed, 6 skipped, 67 errors (same `.env.local` / stack errors as cycle 1 and as main 879bdbc); `pytest ../tests`: 9 passed, 7 skipped. Total 570 passed, 13 skipped. `tests/observability` + `tests/workflow`: 100 passed, 2 skipped. Clean-main baseline not redone (counts identical to cycle 1) |
+| Edited wiring test | pass | `test_adapters_wiring.py`: 8 passed. The diff 128b308..07d1777 replaces `"SYS" not in str(gen.input)` with `set(gen.input) == {"provider", "model"}` (payloads off). Not a loosening: it closes cycle 1 Finding 1 |
+| Application code unchanged | pass | `git diff --name-only ec30b66..07d1777` outside `docs/` lists only `api/tests/observability/test_adapters_wiring.py`; `ec30b66..128b308` is documents only |
+| Live evidence | pass | See below |
+
+### Live evidence (AC-12)
+`evidence/live-trace.md` has model (none, replay through the real `LangfuseTraceSink`), date 2026-12-09, cost US$ 0, commit (128b308; application code is that of ec30b66, confirmed by git above), command, and shortened output (trace id, session, scores, tree). The tree lists every observation of `EXPECTED_PARENTS` in `live_trace_check.py` with the expected parent, plus extra observations the check does not require. The three scores `analysis_accepted`, `readiness_status`, `tool_success` equal `SCORES`. No key is printed. Accepted as evidence; I did not run the check and did not call Langfuse. Limit: it is the owner's own report in a file, not independently reproduced.
+
+### Criteria
+- ✓ AC-1 to AC-11 unchanged from cycle 1 (tests re-run, same results)
+- ✓ AC-12 live evidence accepted (above)
+
+### Gates
+- security: approved by the owner. Recomputed `git diff 879bdbc..HEAD -- <11 recorded paths> | sha256sum` = `cd836cbee1834a3eaed147c2f5af3516f016fa03d86bc9c4af7a241ae199c342`; the owner's approval line for RF-16 (read with the Read tool) matches.
+- adr: approved by the gate-approver (rule adr-added). Recomputed hash `32814942660c08d783afdb1a7179a4035c213c9b20b9035fefe39b04e3062651` equals the record.
+- schema, dependencies, architecture-contract: not fired.
+
+### Findings
+- Cycle 1 Finding 1 (weak assertion): closed.
+- No new finding.
+
+### Soft-fails
+- The 67 api tests and 7 root tests that need `.env.local` and the compose stack cannot run here, and the changed `McpClient._call` / `RagService.search` hooks were not seen against the real stack by me. `gh pr checks 43` shows `stack` and `web` as pass (plus CodeQL, analyze go/js-ts/python, secrets), PR head 07d1777. I did not read the CI logs, so I did not confirm that the `stack` job runs those 67 tests.
+
+### Who closes what
+- Owner: to set `success`, say 'marque o RF-16 como success com base no CI' (CI green on 07d1777). Nothing else is open.
+
+### What I did not verify
+- That the CI `stack` job executes the 67 errored tests (logs not read).
+- The live check was not reproduced by me; Langfuse UI panels not seen.
+
+
 ## Cycle 1 of 4: not verified against a real provider
 Date: 2026-12-09
 Commit evaluated: 7d7680a, branch feat/RF-16-langfuse-step-tracing, base 879bdbc (main; merge-base equals it)

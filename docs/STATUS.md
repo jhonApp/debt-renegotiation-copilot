@@ -20,7 +20,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-13 | Manager Workspace visual redesign | 5 | RF-11 | yes | 3/3 | 14/14 | n/a | success | 2026-12-09 95a8cd3 |
 | RF-14 | Evals sync to Langfuse (optional) | 5 | RF-10, RF-12 | yes | 3/3 | 7/9 | pending | success | 2026-12-09 ba0c05d |
 | RF-15 | Manager Workspace prototype fidelity | 6 | RF-13 | yes | 0/4 | 0/16 | n/a | spec ready | none |
-| RF-16 | Langfuse step-level tracing (optional) | 6 | RF-09, RF-10 | yes | 4/4 | 11/12 | pending | not verified against a real provider | 2026-12-09 7d7680a |
+| RF-16 | Langfuse step-level tracing (optional) | 6 | RF-09, RF-10 | yes | 4/4 | 12/12 | passed | needs human | 2026-12-09 07d1777 |
 
 ## Criteria
 
@@ -251,7 +251,7 @@ Last run: 2026-12-09, commit 6153952 (verify-feature cycle 1: needs human; detai
 - ✓ Hand-off RF-12 report to client (test_eval_langfuse_cli.py::test_handoff_rf12_report_reaches_fake_client; RAG run not exercised, no database)
 
 ### RF-16. Langfuse step-level tracing (optional)
-Last run: 2026-12-09, commit 7d7680a (verify-feature cycle 1: not verified against a real provider; details in docs/features/RF-16-langfuse-step-tracing/evaluation.md)
+Last run: 2026-12-09, commit 07d1777 (verify-feature cycle 2: needs human, waiting for the owner to close the stack-dependent soft-fail on the green CI; details in docs/features/RF-16-langfuse-step-tracing/evaluation.md)
 - ✓ AC-1 flag off: nothing imported or built, factories return their input, events identical (test_langfuse_trace_observer.py::test_flag_off_builds_nothing_and_imports_nothing, test_adapters_factory.py::test_flag_off_returns_inputs_unchanged, test_run_events.py::test_events_identical_with_trace_turns_on_and_off)
 - ✓ AC-2 one trace per turn with ids, session and tags (test_langfuse_trace_observer.py::test_one_trace_per_turn_with_ids_session_and_tags, test_turn_trace.py::test_root_input_and_output_summaries)
 - ✓ AC-3 tree, parents, durations, retries folded, rules and scenarios (test_turn_trace.py)
@@ -263,5 +263,5 @@ Last run: 2026-12-09, commit 7d7680a (verify-feature cycle 1: not verified again
 - ✓ AC-9 three scores (test_turn_trace.py)
 - ✓ AC-10 concurrent turns do not mix; own events, /debug/runs and RF-14 sync unchanged (test_langfuse_trace_observer.py::test_concurrent_turns_do_not_mix; existing suites green)
 - ✓ AC-11 hand-off through the real runner, graph and both workers (test_langfuse_trace_handoff.py)
-- — (live pending) AC-12 trace read back from Langfuse US (test_langfuse_trace_live.py::test_live_trace_tree_in_langfuse not run; the owner runs it, see docs/observability.md)
-Verified (verify-feature): ruff and mypy --strict clean; api/tests 561 passed, 6 skipped, 67 errors in 4 runs, plus ../tests 9 passed, 7 skipped; the 67 errors are identical on main 879bdbc (need .env.local and the stack); no intermittent failure reproduced; security (owner line, hash cd836cbe) and adr (rule adr-added) gates approved; one weak assertion noted in test_adapters_wiring.py (evaluation.md, Findings 1).
+- ✓ AC-12 trace read back from Langfuse US (evidence/live-trace.md, owner run 2026-12-09, model none, cost US$ 0; tree and scores agree with live_trace_check.py)
+Verified (verify-feature): ruff and mypy --strict clean; api/tests 561 passed, 6 skipped, 67 errors in 4 runs, plus ../tests 9 passed, 7 skipped; the 67 errors are identical on main 879bdbc (need .env.local and the stack); no intermittent failure reproduced; security (owner line, hash cd836cbe) and adr (rule adr-added) gates approved; cycle 2 (07d1777): weak assertion strengthened, live evidence accepted, same 561/6/67 counts, gate hashes recomputed and matching; open: owner sentence closing the stack-dependent soft-fail on CI.
