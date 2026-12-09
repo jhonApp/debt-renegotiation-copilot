@@ -87,4 +87,21 @@ describe("ErrorBanner", () => {
     expect(within(banner).queryByRole("button", { name: "Tentar novamente" })).not.toBeInTheDocument();
     expect(screen.queryByTestId("readiness-status")).not.toBeInTheDocument();
   });
+
+  it("403 hides the panel grid and Nova conversa brings it back", async () => {
+    const client = fakeClient({ postMessage: failWith("NOT_AUTHORIZED", 403, "trace-403") as never });
+    const { user } = renderWithSession(<App />, client);
+    await sendMessage(user, screen, "oi");
+    const banner = await screen.findByTestId("error-banner");
+    expect(banner).toHaveTextContent("NOT_AUTHORIZED");
+    expect(banner).toHaveTextContent("trace-403");
+    for (const id of ["conversation", "review", "readiness", "evidence", "topics", "scenarios"]) {
+      expect(screen.queryByTestId(id)).not.toBeInTheDocument();
+    }
+    expect(screen.getByTestId("debug")).toBeInTheDocument();
+    expect(screen.getByRole("banner")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Nova conversa" }));
+    expect(await screen.findByTestId("conversation")).toBeInTheDocument();
+    expect(screen.queryByTestId("error-banner")).not.toBeInTheDocument();
+  });
 });

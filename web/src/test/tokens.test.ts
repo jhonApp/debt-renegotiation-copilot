@@ -68,6 +68,9 @@ describe("design tokens", () => {
       ["muted on light grey", muted, lightGrey],
       ["white on graphite", white, graphite],
       ["light grey on graphite", lightGrey, graphite],
+      ["graphite on white chip", graphite, white],
+      ["white on graphite chip", white, graphite],
+      ["muted on white rule result", muted, white],
     ];
     for (const [name, fg, bg] of pairs) {
       expect(contrast(fg, bg), name).toBeGreaterThanOrEqual(4.5);

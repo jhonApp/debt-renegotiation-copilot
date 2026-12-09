@@ -1,0 +1,152 @@
+{
+ "baseline": false,
+ "total": {
+  "pass": 2265,
+  "fail": 0,
+  "allowed": 72
+ },
+ "groups": {
+  "F": {
+   "rows": 35,
+   "fail": 0,
+   "allowed": 24
+  },
+  "H": {
+   "rows": 21,
+   "fail": 0,
+   "allowed": 6
+  },
+  "C": {
+   "rows": 9,
+   "fail": 0,
+   "allowed": 6
+  },
+  "R": {
+   "rows": 10,
+   "fail": 0,
+   "allowed": 6
+  },
+  "D": {
+   "rows": 20,
+   "fail": 0,
+   "allowed": 4
+  },
+  "E": {
+   "rows": 26,
+   "fail": 0,
+   "allowed": 10
+  },
+  "S": {
+   "rows": 18,
+   "fail": 0,
+   "allowed": 6
+  },
+  "G": {
+   "rows": 10,
+   "fail": 0,
+   "allowed": 8
+  },
+  "X": {
+   "rows": 20,
+   "fail": 0,
+   "allowed": 2
+  }
+ },
+ "mapGroups": {
+  "F": 35,
+  "H": 21,
+  "C": 9,
+  "R": 10,
+  "D": 20,
+  "E": 26,
+  "S": 18,
+  "G": 10,
+  "X": 20
+ },
+ "allowUsed": {
+  "A-02": [
+   "F-06a/vazio/1440/color",
+   "F-06a/vazio/1024/color",
+   "F-06a/ready/1440/color",
+   "F-06a/ready/1024/color",
+   "F-06b/ready/1440/color",
+   "F-06b/ready/1024/color",
+   "F-06b/notready/1440/color",
+   "F-06b/notready/1024/color",
+   "F-06c/ready/1440/color",
+   "F-06c/ready/1024/color",
+   "F-06c/notready/1440/color",
+   "F-06c/notready/1024/color",
+   "F-06d/ready/1440/color",
+   "F-06d/ready/1024/color",
+   "F-06d/notready/1440/color",
+   "F-06d/notready/1024/color",
+   "F-06e/ready/1440/color",
+   "F-06e/ready/1024/color",
+   "F-06f/ready/1440/color",
+   "F-06f/ready/1024/color",
+   "F-06g/notready/1440/color",
+   "F-06g/notready/1024/color",
+   "F-06h/ready/1440/color",
+   "F-06h/ready/1024/color",
+   "H-03b/ready/1440/color",
+   "H-03b/ready/1024/color",
+   "H-07/ready/1440/color",
+   "H-07/ready/1024/color",
+   "C-01/ready/1440/color",
+   "C-01/ready/1024/color",
+   "C-06a/vazio/1440/color",
+   "C-06a/vazio/1024/color",
+   "R-02e/vazio/1440/color",
+   "R-02e/vazio/1024/color",
+   "R-03a/ready/1440/color",
+   "R-03a/ready/1024/color",
+   "D-06g/ready/1440/color",
+   "D-06g/ready/1024/color",
+   "D-06g/notready/1440/color",
+   "D-06g/notready/1024/color",
+   "E-03a/ready/1440/color",
+   "E-03a/ready/1024/color",
+   "E-03a/notready/1440/color",
+   "E-03a/notready/1024/color",
+   "E-05d/ready/1440/color",
+   "E-05d/ready/1024/color",
+   "E-06f/conflito/1440/color",
+   "E-06f/conflito/1024/color",
+   "S-04a/ready/1440/color",
+   "S-04a/ready/1024/color",
+   "S-05d/ready/1440/color",
+   "S-05d/ready/1024/color",
+   "S-07b/ready/1440/color",
+   "S-07b/ready/1024/color",
+   "G-02c/ready/1440/color",
+   "G-02c/ready/1024/color",
+   "G-02c/debug/1440/color",
+   "G-02c/debug/1024/color",
+   "G-03/debug/1440/color",
+   "G-03/debug/1024/color"
+  ],
+  "A-01": [
+   "H-04b/ready/1440/color",
+   "H-04b/ready/1024/color",
+   "X-01d/negado/1440/color",
+   "X-01d/negado/1024/color"
+  ],
+  "A-06": [
+   "C-06b/vazio/1440/backgroundColor",
+   "C-06b/vazio/1024/backgroundColor",
+   "R-04/ready/1440/backgroundColor",
+   "R-04/ready/1024/backgroundColor"
+  ],
+  "A-10": [
+   "E-08a/notready/1440/borderRadius",
+   "E-08a/notready/1024/borderRadius"
+  ],
+  "A-12": [
+   "G-04a/debug/1440/height",
+   "G-04a/debug/1024/height"
+  ]
+ },
+ "failures": [],
+ "globals": []
+}

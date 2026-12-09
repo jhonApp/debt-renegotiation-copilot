@@ -27,6 +27,22 @@ export function donutSegments(rules: RuleOutcome[], status?: string): Donut | nu
   };
 }
 
+const ARC_ORDER: Record<string, number> = { PASS: 0, BLOCK: 1, SKIPPED: 2 };
+
+/** The segments laid out contiguously by result (PASS, BLOCK, SKIPPED), each keeping its length: no gaps, one ring. */
+export function donutArcs(segments: DonutSegment[]): DonutSegment[] {
+  const ordered = segments
+    .map((s, i) => ({ s, i }))
+    .sort((a, b) => (ARC_ORDER[a.s.result] ?? 3) - (ARC_ORDER[b.s.result] ?? 3) || a.i - b.i)
+    .map(({ s }) => s);
+  let cursor = 0;
+  return ordered.map((s) => {
+    const arc = { ...s, start: cursor };
+    cursor += s.length;
+    return arc;
+  });
+}
+
 const HEADROOM = 1.2;
 
 function positiveSafe(n: number): boolean {

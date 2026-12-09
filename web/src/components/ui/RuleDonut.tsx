@@ -1,12 +1,11 @@
 import type { RuleOutcome } from "../../api/types";
 import { copy } from "../../copy/pt-BR";
-import { donutSegments } from "../../lib/visuals";
+import { donutArcs, donutSegments } from "../../lib/visuals";
 
-const R = 40;
+const R = 44; // centre line of a 16 px ring in a 104 px box (outer 52, hole 72)
 const C = 2 * Math.PI * R;
-const GAP = 0.012; // fraction of the circle left between segments
 
-/** 104 px donut: one segment per rule. The rule pills below it are the text equivalent. */
+/** 104 px donut, ring 16 px, one contiguous arc per rule. The rule rows next to it are the text equivalent. */
 export function RuleDonut({ rules, status }: { rules: RuleOutcome[]; status?: string }) {
   const donut = donutSegments(rules, status);
   if (!donut) return null;
@@ -22,7 +21,7 @@ export function RuleDonut({ rules, status }: { rules: RuleOutcome[]; status?: st
       aria-label={copy.readiness.donutLabel(donut.passed, donut.total, blocked, skipped)}
     >
       <g transform="rotate(-90 52 52)">
-        {donut.segments.map((s) => (
+        {donutArcs(donut.segments).map((s) => (
           <circle
             key={s.ruleId}
             className={`seg seg-${s.result}`}
@@ -30,14 +29,16 @@ export function RuleDonut({ rules, status }: { rules: RuleOutcome[]; status?: st
             cy={52}
             r={R}
             fill="none"
-            strokeWidth={14}
-            strokeDasharray={`${Math.max(0, s.length - GAP) * C} ${C}`}
+            strokeWidth={16}
+            strokeDasharray={`${s.length * C} ${C}`}
             strokeDashoffset={-s.start * C}
           />
         ))}
       </g>
-      <text x={52} y={52} textAnchor="middle" dominantBaseline="central" className="donut-text">
-        {donut.passed}/{donut.total}
+      <path className="donut-hole" d="M52 16a36 36 0 1 0 0 72a36 36 0 1 0 0-72z" />
+      <text x={52} y={52} textAnchor="middle" dominantBaseline="central" className="donut-n">
+        {donut.passed}
+        <tspan className="donut-total">/{donut.total}</tspan>
       </text>
     </svg>
   );

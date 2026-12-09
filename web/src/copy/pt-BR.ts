@@ -54,7 +54,9 @@ export const copy = {
     counter: (n: number, max: number) => `${n}/${max}`,
     outcome: (status: string, route: string, topics: number) =>
       `Resultado: ${status} · ${route} · ${topics} ${topics === 1 ? "tópico" : "tópicos"}`,
-    youSaid: "Você",
+    caption: (n: number) => `Gerente · msg-${n}`,
+    unsent: "Não enviada",
+    placeholder: "O que o cliente disse?",
     routes: {
       READY: "simulação",
       NOT_READY: "investigação",
@@ -66,7 +68,22 @@ export const copy = {
     monthly_payment_capacity: "Capacidade mensal de pagamento",
     declared_monthly_income: "Renda mensal declarada",
     renegotiation_objective: "Objetivo da renegociação",
+    conditions_version: "Versão das condições",
+    contract_id: "Contrato",
+    balance: "Saldo",
   } as Record<string, string>,
+  /** pt-BR for the values the API returns as codes (web/src/lib/labels.ts falls back to the raw text). */
+  labels: {
+    objectives: { REDUCE_INSTALLMENT: "reduzir parcela", PAY_OFF_FASTER: "quitar mais rápido" } as Record<string, string>,
+    sources: { conversation: "conversa", mcp: "mcp" } as Record<string, string>,
+    balanceOf: (contractId: string) => `Saldo do contrato ${contractId}`,
+    blockerTitles: {
+      MISSING_FIELD: "Dado ausente",
+      STALE_DATA: "Dado desatualizado",
+      CONTRADICTION: "Dado divergente",
+      UNKNOWN: "Pendência",
+    } as Record<string, string>,
+  },
   loading: "Carregando...",
   evidence: {
     title: "Contexto e evidências",
@@ -84,6 +101,7 @@ export const copy = {
     correct: "Corrigir",
     correctPrefix: (field: string) => `Corrigindo: ${field}: `,
     noFacts: "Nenhum fato.",
+    evidences: "Evidências",
     noHypotheses: "Nenhuma hipótese.",
     noConflicts: "Nenhum conflito.",
   },
@@ -97,15 +115,15 @@ export const copy = {
       ERROR: "Erro na avaliação",
     } as Record<string, string>,
     rules: "Regras",
-    /** Short descriptors of R1..R5, from the readiness rule meanings in the Go code (flagged for owner review). */
-    ruleDescriptors: {
-      R1: "contrato identificado",
-      R2: "saldo atualizado",
-      R3: "condições consultadas",
-      R4: "objetivo confirmado",
-      R5: "capacidade mensal declarada e confirmada",
+    /** Names of R1..R5 (the prototype names; they match the rule meanings in mcp-server/internal/readiness/types.go). */
+    ruleNames: {
+      R1: "Contrato identificado",
+      R2: "Saldo atualizado",
+      R3: "Condições consultadas",
+      R4: "Objetivo confirmado",
+      R5: "Capacidade confirmada",
     } as Record<string, string>,
-    ruleResults: { PASS: "aprovada", BLOCK: "bloqueada", SKIPPED: "não avaliada" } as Record<string, string>,
+    ruleResults: { PASS: "aprovada", BLOCK: "falhou", SKIPPED: "não avaliada" } as Record<string, string>,
     callout: {
       READY: "pronto para simular",
       NOT_READY: "atenção",
@@ -134,6 +152,8 @@ export const copy = {
     empty: "Os cenários aparecem quando o caso estiver pronto.",
     term: "Prazo",
     installment: "Parcela",
+    monthlyInstallment: "Parcela mensal",
+    capacity: "capacidade",
     charges: "Encargos",
     total: "Total",
     months: (n: number) => `${n} meses`,
@@ -156,6 +176,7 @@ export const copy = {
     chosen: (label: string) => `Cenário escolhido: ${label}`,
     nothing: "Nenhum cenário escolhido",
     noScenarioChoice: "A escolha de cenário aparece quando a simulação for bem-sucedida.",
+    onlyThisScreen: "apenas nesta tela",
   },
   debug: {
     title: "Depuração",
@@ -165,6 +186,11 @@ export const copy = {
     metrics: "Métricas",
     empty: "Sem execução para mostrar.",
     off: "A depuração está desligada.",
+    stateOn: "ligada",
+    stateOff: "desligada",
+    traceLabel: "Rastreio",
+    legend: "laranja = chamada ao modelo, grafite = ferramenta",
+    timelineColumn: "Linha do tempo",
     slowest: "mais lento",
     loading: "Carregando...",
     columns: {
@@ -180,6 +206,9 @@ export const copy = {
   },
   error: {
     traceId: "Código de rastreio",
+    traceShort: "id de rastreio",
+    nothingRecorded: "Nenhuma decisão foi registrada por este erro.",
+    accessText: "Nenhum dado do cliente foi carregado. Escolha outro cliente ou fale com o administrador.",
     apiUrl: "API configurada",
   },
 };

@@ -75,3 +75,20 @@ async def test_all_events_share_one_trace_id() -> None:
     assert {e.trace_id for e in store.all_events()} == {"t-9"}
     assert len(store) == 1
     assert "texto secreto" not in str([e.to_dict() for e in store.all_events()])
+
+
+async def test_events_identical_with_trace_turns_on_and_off() -> None:
+    """RF-16 AC-1: the bag changes no event of a turn (only the data it carries stays the same)."""
+
+    def shape(events: list) -> list[tuple]:  # type: ignore[type-arg]
+        return [(e.event, e.step, e.status, e.error_code, e.data, e.dropped_keys) for e in events]
+
+    runs = []
+    for trace in (False, True):
+        store = InMemoryRunStore()
+        graph = build_graph(FakeContextRunner(), FakeDecisionRunner("READY"), store)
+        await WorkflowRunner(graph, store, trace_turns=trace, trace_payloads=trace).run(
+            "mgr-001", "t-1", REQUEST
+        )
+        runs.append(shape(store.get_run("t-1") or []))
+    assert runs[0] == runs[1] and len(runs[0]) == 4

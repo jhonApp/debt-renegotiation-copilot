@@ -44,8 +44,12 @@
   --fs-value: 60px;
 
   /* radius and spacing */
+  --r-frame: 36px;
   --r-panel: 32px;
+  --r-bubble: 28px;
   --r-card: 24px;
+  --r-note: 20px;
+  --r-source: 18px;
   --r-pill: 999px;
   --gap: 24px;
   --focus-ring: 3px;

@@ -57,14 +57,23 @@ def _quietly(step: Callable[[], object]) -> None:
 
 
 def build_observer(settings: Settings, base: Observer) -> Observer:
-    """Return `base`, composed with the OpenTelemetry observer when OTEL_ENABLED is true."""
-    if not settings.otel_enabled:
-        return base
-    require_package("opentelemetry.sdk.trace")
-    require_package("opentelemetry.exporter.otlp.proto.http.trace_exporter")
-    from app.observability.otel import OtelObserver
+    """Return `base`, composed with the OpenTelemetry observer when OTEL_ENABLED is true and with
+    the Langfuse trace observer when LANGFUSE_ENABLED is true. Both off: `base` itself."""
+    extra: list[Observer] = []
+    if settings.otel_enabled:
+        require_package("opentelemetry.sdk.trace")
+        require_package("opentelemetry.exporter.otlp.proto.http.trace_exporter")
+        from app.observability.otel import OtelObserver
 
-    return CompositeObserver(base, OtelObserver.from_settings(settings))
+        extra.append(OtelObserver.from_settings(settings))
+    if settings.langfuse_enabled:
+        require_package("langfuse")
+        from app.observability.langfuse_trace import LangfuseTraceObserver, LangfuseTraceSink
+
+        extra.append(LangfuseTraceObserver(
+            LangfuseTraceSink.from_settings(settings), include_payloads=settings.log_payloads
+        ))
+    return CompositeObserver(base, *extra) if extra else base
 
 
 def wrap_llm(settings: Settings, client: LLMClient) -> LLMClient:
@@ -73,7 +82,11 @@ def wrap_llm(settings: Settings, client: LLMClient) -> LLMClient:
         return client
     require_package("langfuse")
     from app.observability.langfuse_llm import LangfuseLLMClient, LangfuseSink
+    from app.observability.langfuse_trace import TurnRecorderSink
 
+    # Inside a turn the generation goes to the turn's tree (ADR-019); outside one, to the loose
+    # generation sink of ADR-015, which is built on first use.
     return LangfuseLLMClient(
-        client, LangfuseSink.from_settings(settings), include_text=settings.log_payloads
+        client, TurnRecorderSink(lambda: LangfuseSink.from_settings(settings)),
+        include_text=settings.log_payloads,
     )

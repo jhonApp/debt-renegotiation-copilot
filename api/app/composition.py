@@ -154,7 +154,10 @@ def build_deps(settings: Settings) -> Deps:
     )
     context = ContextWorker(sessions, mcp, rag, llm, settings, observer)
     decision = DecisionWorker(mcp, sessions, observer)
-    runner = WorkflowRunner(build_graph(context, decision, observer), observer)
+    runner = WorkflowRunner(
+        build_graph(context, decision, observer), observer,
+        trace_turns=settings.langfuse_enabled, trace_payloads=settings.log_payloads,
+    )
     bootstrap = KnowledgeBootstrap(
         provider, knowledge, ChunkCounter(settings.database_url, settings.db_timeout_s),
         Path(settings.rag_docs_dir), log, auto_ingest=settings.rag_auto_ingest,

@@ -11,5 +11,6 @@
     "resolveJsonModule": true,
     "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom"]
   },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": ["src/test/fidelity-compare.test.ts", "src/test/fidelity-map.test.ts"]
 }

@@ -1,0 +1,470 @@
+{
+ "events": [
+  {
+   "ts": "2026-12-09T12:00:00Z",
+   "trace_id": "t-1",
+   "session_id": "5b7f3c1e-0d52-4a8e-9a47-6c2f8b1d9e10",
+   "context_version": 2,
+   "manager_id": "mgr-001",
+   "customer_id": "cus-001",
+   "component": "python",
+   "event": "run.start",
+   "step": "run",
+   "status": "ok",
+   "duration_ms": null,
+   "error_code": null
+  },
+  {
+   "ts": "2026-12-09T12:00:00.010000Z",
+   "trace_id": "t-1",
+   "session_id": "5b7f3c1e-0d52-4a8e-9a47-6c2f8b1d9e10",
+   "context_version": 2,
+   "manager_id": "mgr-001",
+   "customer_id": "cus-001",
+   "component": "python",
+   "event": "session.load",
+   "step": "session",
+   "status": "ok",
+   "duration_ms": 10,
+   "error_code": null,
+   "data": {
+    "found": true,
+    "version": 1
+   }
+  },
+  {
+   "ts": "2026-12-09T12:00:00.060000Z",
+   "trace_id": "t-1",
+   "session_id": "5b7f3c1e-0d52-4a8e-9a47-6c2f8b1d9e10",
+   "context_version": 2,
+   "manager_id": "mgr-001",
+   "customer_id": "cus-001",
+   "component": "python",
+   "event": "mcp.call",
+   "step": "mcp",
+   "status": "ok",
+   "duration_ms": 40,
+   "error_code": null,
+   "data": {
+    "tool": "get_customer_context",
+    "retries": 0
+   }
+  },
+  {
+   "ts": "2026-12-09T12:00:00.090000Z",
+   "trace_id": "t-1",
+   "session_id": "5b7f3c1e-0d52-4a8e-9a47-6c2f8b1d9e10",
+   "context_version": 2,
+   "manager_id": "mgr-001",
+   "customer_id": "cus-001",
+   "component": "python",
+   "event": "rag.search",
+   "step": "rag",
+   "status": "ok",
+   "duration_ms": 20,
+   "error_code": null,
+   "data": {
+    "top_k": 3,
+    "scope": "own+institutional",
+    "doc_ids": [
+     "d1"
+    ],
+    "scores": [
+     0.9
+    ],
+    "empty": false
+   }
+  },
+  {
+   "ts": "2026-12-09T12:00:00.095000Z",
+   "trace_id": "t-1",
+   "session_id": "5b7f3c1e-0d52-4a8e-9a47-6c2f8b1d9e10",
+   "context_version": 2,
+   "manager_id": "mgr-001",
+   "customer_id": "cus-001",
+   "component": "python",
+   "event": "context.validator",
+   "step": "validator",
+   "status": "ok",
+   "duration_ms": null,
+   "error_code": null,
+   "data": {
+    "missing": 0,
+    "conflict": 0,
+    "stale": 0
+   }
+  },
+  {
+   "ts": "2026-12-09T12:00:00.096000Z",
+   "trace_id": "t-1",
+   "session_id": "5b7f3c1e-0d52-4a8e-9a47-6c2f8b1d9e10",
+   "context_version": 2,
+   "manager_id": "mgr-001",
+   "customer_id": "cus-001",
+   "component": "python",
+   "event": "guardrail.input",
+   "step": "guardrail_input",
+   "status": "ok",
+   "duration_ms": null,
+   "error_code": null,
+   "data": {
+    "message_chars": 42,
+    "blocks": 2
+   }
+  },
+  {
+   "ts": "2026-12-09T12:00:00.400000Z",
+   "trace_id": "t-1",
+   "session_id": "5b7f3c1e-0d52-4a8e-9a47-6c2f8b1d9e10",
+   "context_version": 2,
+   "manager_id": "mgr-001",
+   "customer_id": "cus-001",
+   "component": "python",
+   "event": "llm.call",
+   "step": "analyzer",
+   "status": "ok",
+   "duration_ms": 300,
+   "error_code": null,
+   "data": {
+    "provider": "p",
+    "model": "m",
+    "input_tokens": 900,
+    "output_tokens": 120,
+    "retries": 0,
+    "stop_reason": "stop",
+    "mode": "recorded",
+    "prompt_version": "ctx-analyzer-v2",
+    "attempt": 1,
+    "cost_usd": 0.0004
+   }
+  },
+  {
+   "ts": "2026-12-09T12:00:00.401000Z",
+   "trace_id": "t-1",
+   "session_id": "5b7f3c1e-0d52-4a8e-9a47-6c2f8b1d9e10",
+   "context_version": 2,
+   "manager_id": "mgr-001",
+   "customer_id": "cus-001",
+   "component": "python",
+   "event": "guardrail.output",
+   "step": "guardrail_output",
+   "status": "ok",
+   "duration_ms": null,
+   "error_code": null,
+   "data": {
+    "outcome": "accepted",
+    "retry_used": false
+   }
+  },
+  {
+   "ts": "2026-12-09T12:00:00.420000Z",
+   "trace_id": "t-1",
+   "session_id": "5b7f3c1e-0d52-4a8e-9a47-6c2f8b1d9e10",
+   "context_version": 2,
+   "manager_id": "mgr-001",
+   "customer_id": "cus-001",
+   "component": "python",
+   "event": "session.save",
+   "step": "session",
+   "status": "ok",
+   "duration_ms": 15,
+   "error_code": null,
+   "data": {
+    "conflict": false
+   }
+  },
+  {
+   "ts": "2026-12-09T12:00:00.425000Z",
+   "trace_id": "t-1",
+   "session_id": "5b7f3c1e-0d52-4a8e-9a47-6c2f8b1d9e10",
+   "context_version": 2,
+   "manager_id": "mgr-001",
+   "customer_id": "cus-001",
+   "component": "python",
+   "event": "node.context_intelligence",
+   "step": "context_intelligence",
+   "status": "ok",
+   "duration_ms": 425,
+   "error_code": null
+  },
+  {
+   "ts": "2026-12-09T12:00:00.500000Z",
+   "trace_id": "t-1",
+   "session_id": "5b7f3c1e-0d52-4a8e-9a47-6c2f8b1d9e10",
+   "context_version": 2,
+   "manager_id": "mgr-001",
+   "customer_id": "cus-001",
+   "component": "python",
+   "event": "mcp.call",
+   "step": "mcp",
+   "status": "ok",
+   "duration_ms": 60,
+   "error_code": null,
+   "data": {
+    "tool": "validate_decision_readiness",
+    "retries": 0
+   }
+  },
+  {
+   "ts": "2026-12-09T12:00:00.505000Z",
+   "trace_id": "t-1",
+   "session_id": "5b7f3c1e-0d52-4a8e-9a47-6c2f8b1d9e10",
+   "context_version": 2,
+   "manager_id": "mgr-001",
+   "customer_id": "cus-001",
+   "component": "python",
+   "event": "readiness.result",
+   "step": "readiness",
+   "status": "ok",
+   "duration_ms": 70,
+   "error_code": null,
+   "data": {
+    "status": "READY",
+    "blocker_fields": []
+   }
+  },
+  {
+   "ts": "2026-12-09T12:00:00.506000Z",
+   "trace_id": "t-1",
+   "session_id": "5b7f3c1e-0d52-4a8e-9a47-6c2f8b1d9e10",
+   "context_version": 2,
+   "manager_id": "mgr-001",
+   "customer_id": "cus-001",
+   "component": "python",
+   "event": "routing.decision",
+   "step": "routing",
+   "status": "ok",
+   "duration_ms": null,
+   "error_code": null,
+   "data": {
+    "route": "SIMULATE",
+    "readiness_status": "READY"
+   }
+  },
+  {
+   "ts": "2026-12-09T12:00:00.507000Z",
+   "trace_id": "t-1",
+   "session_id": "5b7f3c1e-0d52-4a8e-9a47-6c2f8b1d9e10",
+   "context_version": 2,
+   "manager_id": "mgr-001",
+   "customer_id": "cus-001",
+   "component": "python",
+   "event": "investigation.result",
+   "step": "investigation",
+   "status": "ok",
+   "duration_ms": null,
+   "error_code": null,
+   "data": {
+    "topic_codes": []
+   }
+  },
+  {
+   "ts": "2026-12-09T12:00:00.560000Z",
+   "trace_id": "t-1",
+   "session_id": "5b7f3c1e-0d52-4a8e-9a47-6c2f8b1d9e10",
+   "context_version": 2,
+   "manager_id": "mgr-001",
+   "customer_id": "cus-001",
+   "component": "python",
+   "event": "mcp.call",
+   "step": "mcp",
+   "status": "ok",
+   "duration_ms": 40,
+   "error_code": null,
+   "data": {
+    "tool": "simulate_renegotiation",
+    "retries": 0
+   }
+  },
+  {
+   "ts": "2026-12-09T12:00:00.565000Z",
+   "trace_id": "t-1",
+   "session_id": "5b7f3c1e-0d52-4a8e-9a47-6c2f8b1d9e10",
+   "context_version": 2,
+   "manager_id": "mgr-001",
+   "customer_id": "cus-001",
+   "component": "python",
+   "event": "simulation.result",
+   "step": "simulation",
+   "status": "ok",
+   "duration_ms": 50,
+   "error_code": null,
+   "data": {
+    "scenario_count": 2,
+    "status": "SUCCESS"
+   }
+  },
+  {
+   "ts": "2026-12-09T12:00:00.566000Z",
+   "trace_id": "t-1",
+   "session_id": "5b7f3c1e-0d52-4a8e-9a47-6c2f8b1d9e10",
+   "context_version": 2,
+   "manager_id": "mgr-001",
+   "customer_id": "cus-001",
+   "component": "python",
+   "event": "response.validation",
+   "step": "response",
+   "status": "ok",
+   "duration_ms": null,
+   "error_code": null,
+   "data": {
+    "valid": true,
+    "violated_rules": []
+   }
+  },
+  {
+   "ts": "2026-12-09T12:00:00.580000Z",
+   "trace_id": "t-1",
+   "session_id": "5b7f3c1e-0d52-4a8e-9a47-6c2f8b1d9e10",
+   "context_version": 2,
+   "manager_id": "mgr-001",
+   "customer_id": "cus-001",
+   "component": "python",
+   "event": "persist.decision",
+   "step": "persist",
+   "status": "ok",
+   "duration_ms": 8,
+   "error_code": null
+  },
+  {
+   "ts": "2026-12-09T12:00:00.585000Z",
+   "trace_id": "t-1",
+   "session_id": "5b7f3c1e-0d52-4a8e-9a47-6c2f8b1d9e10",
+   "context_version": 2,
+   "manager_id": "mgr-001",
+   "customer_id": "cus-001",
+   "component": "python",
+   "event": "node.decision",
+   "step": "decision",
+   "status": "ok",
+   "duration_ms": 160,
+   "error_code": null
+  },
+  {
+   "ts": "2026-12-09T12:00:00.590000Z",
+   "trace_id": "t-1",
+   "session_id": "5b7f3c1e-0d52-4a8e-9a47-6c2f8b1d9e10",
+   "context_version": 2,
+   "manager_id": "mgr-001",
+   "customer_id": "cus-001",
+   "component": "python",
+   "event": "run.end",
+   "step": "run",
+   "status": "ok",
+   "duration_ms": 590,
+   "error_code": null,
+   "data": {
+    "readiness_status": "READY",
+    "route": "SIMULATE",
+    "simulation_status": "SUCCESS",
+    "error_count": 0
+   }
+  }
+ ],
+ "generation": {
+  "name": "llm.complete",
+  "provider": "p",
+  "model": "m",
+  "duration_ms": 290,
+  "status": "ok",
+  "trace_id": "t-1",
+  "session_id": "5b7f3c1e-0d52-4a8e-9a47-6c2f8b1d9e10",
+  "input_tokens": 900,
+  "output_tokens": 120,
+  "cost_usd": 0.0004,
+  "stop_reason": "stop",
+  "retries": 0,
+  "error_code": null,
+  "input_text": null,
+  "output_text": null,
+  "arrived_ms": 399
+ },
+ "response": {
+  "schema_version": "1",
+  "session_id": "5b7f3c1e-0d52-4a8e-9a47-6c2f8b1d9e10",
+  "context_version": 2,
+  "readiness": {
+   "schema_version": "1",
+   "status": "READY",
+   "context_version": 2,
+   "resolved_contract_id": "ctr-001",
+   "rules": [
+    {
+     "rule_id": "R1",
+     "result": "PASS"
+    },
+    {
+     "rule_id": "R2",
+     "result": "PASS"
+    }
+   ],
+   "blockers": [],
+   "errors": []
+  },
+  "investigation_topics": [],
+  "pending_blockers": [],
+  "simulation": {
+   "schema_version": "1",
+   "status": "SUCCESS",
+   "context_version": 2,
+   "contract_id": "ctr-001",
+   "objective": "REDUCE_INSTALLMENT",
+   "conditions_version": "v1",
+   "current_conditions_version": "v1",
+   "balance_cents": 1800000,
+   "monthly_capacity_cents": 120000,
+   "scenarios": [
+    {
+     "condition_id": "cond-A",
+     "label": "A",
+     "term_months": 12,
+     "charges_cents": 90000,
+     "total_cents": 1980000,
+     "installment_cents": 165000,
+     "fits_capacity": false
+    },
+    {
+     "condition_id": "cond-B",
+     "label": "B",
+     "term_months": 24,
+     "charges_cents": 540000,
+     "total_cents": 2340000,
+     "installment_cents": 97500,
+     "fits_capacity": true
+    }
+   ],
+   "errors": []
+  },
+  "evidence": {
+   "facts": [
+    {
+     "field": "renegotiation_objective",
+     "value": "REDUCE_INSTALLMENT",
+     "source": "conversation",
+     "as_of": null,
+     "ref": null,
+     "confirmed": true
+    },
+    {
+     "field": "monthly_payment_capacity",
+     "value": 120000,
+     "source": "conversation",
+     "as_of": null,
+     "ref": null,
+     "confirmed": true
+    },
+    {
+     "field": "conditions_version",
+     "value": "v1",
+     "source": "mcp",
+     "as_of": null,
+     "ref": null,
+     "confirmed": false
+    }
+   ],
+   "hypotheses": [],
+   "conflicts": []
+  },
+  "errors": []
+ }
+}

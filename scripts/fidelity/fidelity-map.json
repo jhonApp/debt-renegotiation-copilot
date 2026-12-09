@@ -1,0 +1,3979 @@
+{
+ "version": 1,
+ "note": "Correspondence map of the RF-15 fidelity harness. Selector fields: css, text (regex on the trimmed textContent), nth, within (ancestor css), sub (css relative to the match), pseudo. A row prop is '<tolerance kind>' or '<kind>|<allow-list id>'.",
+ "viewports": {
+  "prototype": {
+   "1024": [
+    1100,
+    900
+   ],
+   "1440": [
+    1600,
+    1000
+   ]
+  },
+  "product": {
+   "1024": [
+    1024,
+    768
+   ],
+   "1440": [
+    1440,
+    900
+   ]
+  }
+ },
+ "frames": [
+  "vazio",
+  "carregando",
+  "ready",
+  "notready",
+  "unsupported",
+  "erro",
+  "timeout",
+  "negado",
+  "debug",
+  "conflito",
+  "digitando",
+  "cabecalho-1024"
+ ],
+ "allow": [
+  {
+   "id": "A-01",
+   "reason": "Orange is never text (ADR-017): the last word of the h1 and of the 403 title is graphite on an orange bar",
+   "props": [
+    "color"
+   ],
+   "expectP": "255,106,19,1",
+   "expectW": "43,42,40,1"
+  },
+  {
+   "id": "A-02",
+   "reason": "Muted text is #5A524B instead of #6B635B: 4.5:1 contrast (ADR-017, RF-13 AC-1)",
+   "props": [
+    "color"
+   ],
+   "expectP": "107,99,91,1",
+   "expectW": "90,82,75,1"
+  },
+  {
+   "id": "A-03",
+   "reason": "Dark top banner with the disclaimer and 'Autenticação simulada (POC)' (RF-11 AC-1, ADR-008); it sits outside the card, so no row",
+   "informational": true
+  },
+  {
+   "id": "A-04",
+   "reason": "Names, labels, amounts, event names, trace ids and every text from the API or the product copy come from the API; the prototype sample data is never copied; text content is not compared",
+   "informational": true
+  },
+  {
+   "id": "A-05",
+   "reason": "Real copy of the 60 s timeout, of the 403 and of each error code (RF-11, RF-13); text content is not compared",
+   "informational": true
+  },
+  {
+   "id": "A-06",
+   "reason": "Enviar and Registrar are disabled while empty or without a run, and Registrar is enabled with Nenhum (RF-11 behaviour)",
+   "props": [
+    "backgroundColor"
+   ]
+  },
+  {
+   "id": "A-07",
+   "reason": "Inline SVG icons instead of Unicode glyphs: only the glyph box is compared, not the glyph",
+   "props": [
+    "fontSize"
+   ]
+  },
+  {
+   "id": "A-08",
+   "reason": "Review options list the real scenarios plus Nenhum; with no scenario only Nenhum, disabled (RF-11, HumanReviewPanel.test.tsx); the number of option rows is not compared",
+   "informational": true
+  },
+  {
+   "id": "A-09",
+   "reason": "Composer label reads 'Mensagem' (prototype 'Mensagem do gerente'): getByLabelText('Mensagem') is exact in the RF-11 tests; text content is not compared",
+   "informational": true
+  },
+  {
+   "id": "A-10",
+   "reason": "Topic rows hold title, description and question, so the row radius is 28 when it has a second line; the action chip reads 'Usar pergunta'",
+   "props": [
+    "borderRadius"
+   ]
+  },
+  {
+   "id": "A-11",
+   "reason": "Conflict source cards show no value and no 'não bloqueante' note; the 'bloqueante' tag shows when blocking is true (the API gives no value per source)",
+   "informational": true
+  },
+  {
+   "id": "A-12",
+   "reason": "Debug rows hold step, status, error and data as a second 12 px line and no Total sum is shown (RF-13 AC-9)",
+   "props": [
+    "borderRadius",
+    "height"
+   ]
+  },
+  {
+   "id": "A-13",
+   "reason": "The skeleton pulse is compared, not excused; prefers-reduced-motion turns it off (accessibility)",
+   "informational": true
+  },
+  {
+   "id": "A-14",
+   "reason": "The sticky banner sits above the card; every box is measured from the card, so the card top is not compared",
+   "informational": true
+  }
+ ],
+ "rawCodeAllow": [
+  "^(READY|NOT_READY|UNSUPPORTED|ERROR)$",
+  "^(NOT_AUTHORIZED|INTERNAL|UNAUTHENTICATED|INVALID_ARGS|DB_UNAVAILABLE|SESSION_CONFLICT|NOT_FOUND|TIMEOUT|NETWORK|BAD_SHAPE|SESSION_CUSTOMER_MISMATCH)$"
+ ],
+ "rows": [
+  {
+   "id": "F-01",
+   "group": "F",
+   "name": "page behind the card",
+   "frames": [
+    "vazio",
+    "ready"
+   ],
+   "p": {
+    "css": "body"
+   },
+   "w": {
+    "css": "body"
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "color": "exact",
+    "fontFamily": "exact",
+    "marginTop": "fixed"
+   }
+  },
+  {
+   "id": "F-02",
+   "group": "F",
+   "name": "card",
+   "frames": [
+    "vazio",
+    "ready"
+   ],
+   "p": {
+    "css": "div[style*=\"48px 48px\"]"
+   },
+   "w": {
+    "css": ".frame"
+   },
+   "props": {
+    "width": "fixed",
+    "backgroundColor": "exact",
+    "backgroundImage": "exact",
+    "backgroundSize": "exact",
+    "borderRadius": "radius",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "display": "exact",
+    "flexDirection": "exact",
+    "rowGap": "grid"
+   }
+  },
+  {
+   "id": "F-03",
+   "group": "F",
+   "name": "main grid",
+   "frames": [
+    "vazio",
+    "ready"
+   ],
+   "p": {
+    "css": "main"
+   },
+   "w": {
+    "css": ".layout"
+   },
+   "props": {
+    "gridTemplateColumns": "grid",
+    "columnGap": "grid",
+    "rowGap": "grid",
+    "alignItems": "exact"
+   }
+  },
+  {
+   "id": "F-04a",
+   "group": "F",
+   "name": "left column stack",
+   "frames": [
+    "vazio",
+    "ready"
+   ],
+   "p": {
+    "css": "main > div:nth-child(1)"
+   },
+   "w": {
+    "css": ".col-left"
+   },
+   "props": {
+    "display": "exact",
+    "flexDirection": "exact",
+    "rowGap": "grid"
+   }
+  },
+  {
+   "id": "F-04b",
+   "group": "F",
+   "name": "centre column stack",
+   "frames": [
+    "vazio",
+    "ready"
+   ],
+   "p": {
+    "css": "main > div:nth-child(2)"
+   },
+   "w": {
+    "css": ".col-centre"
+   },
+   "props": {
+    "display": "exact",
+    "flexDirection": "exact",
+    "rowGap": "grid"
+   }
+  },
+  {
+   "id": "F-05a",
+   "group": "F",
+   "name": "panel Conversa",
+   "frames": [
+    "vazio",
+    "ready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Conversa\"]"
+   },
+   "w": {
+    "css": "[data-testid=conversation]"
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "borderRadius": "radius",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "display": "exact",
+    "flexDirection": "exact",
+    "rowGap": "grid"
+   }
+  },
+  {
+   "id": "F-05b",
+   "group": "F",
+   "name": "panel Revisão humana",
+   "frames": [
+    "vazio",
+    "ready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Revisão humana\"]"
+   },
+   "w": {
+    "css": "[data-testid=review]"
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "borderRadius": "radius",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "display": "exact",
+    "flexDirection": "exact",
+    "rowGap": "grid"
+   }
+  },
+  {
+   "id": "F-05c",
+   "group": "F",
+   "name": "panel Prontidão",
+   "frames": [
+    "vazio",
+    "ready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Prontidão\"]"
+   },
+   "w": {
+    "css": "[data-testid=readiness]"
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "borderRadius": "radius",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "display": "exact",
+    "flexDirection": "exact",
+    "rowGap": "grid"
+   }
+  },
+  {
+   "id": "F-05d",
+   "group": "F",
+   "name": "panel Cenários de simulação",
+   "frames": [
+    "vazio",
+    "ready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Cenários de simulação\"]"
+   },
+   "w": {
+    "css": "[data-testid=scenarios]"
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "borderRadius": "radius",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "display": "exact",
+    "flexDirection": "exact",
+    "rowGap": "grid"
+   }
+  },
+  {
+   "id": "F-05e",
+   "group": "F",
+   "name": "panel Contexto e evidências",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Contexto e evidências\"]"
+   },
+   "w": {
+    "css": ".centre-block"
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "borderRadius": "radius",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "display": "exact",
+    "flexDirection": "exact",
+    "rowGap": "grid"
+   }
+  },
+  {
+   "id": "F-06a",
+   "group": "F",
+   "name": "section label Conversa",
+   "frames": [
+    "vazio",
+    "ready"
+   ],
+   "p": {
+    "css": "div",
+    "text": "^Conversa$",
+    "sub": ":scope > span:first-child"
+   },
+   "w": {
+    "css": "h2.section-label",
+    "text": "^Conversa$"
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "fontStyle": "exact",
+    "letterSpacing": "ls",
+    "textTransform": "exact",
+    "color": "exact|A-02"
+   }
+  },
+  {
+   "id": "F-06ar",
+   "group": "F",
+   "name": "section label row Conversa",
+   "frames": [
+    "vazio",
+    "ready"
+   ],
+   "p": {
+    "css": "div",
+    "text": "^Conversa$"
+   },
+   "w": {
+    "css": "h2.section-label",
+    "text": "^Conversa$"
+   },
+   "props": {
+    "display": "exact",
+    "alignItems": "exact",
+    "columnGap": "grid"
+   }
+  },
+  {
+   "id": "F-06al",
+   "group": "F",
+   "name": "section label line Conversa",
+   "frames": [
+    "vazio",
+    "ready"
+   ],
+   "p": {
+    "css": "div",
+    "text": "^Conversa$",
+    "sub": ":scope > span:nth-child(2)"
+   },
+   "w": {
+    "css": "h2.section-label",
+    "text": "^Conversa$",
+    "pseudo": "::after"
+   },
+   "props": {
+    "height": "fixed",
+    "backgroundColor": "exact",
+    "opacity": "exact"
+   }
+  },
+  {
+   "id": "F-06b",
+   "group": "F",
+   "name": "section label Regras",
+   "frames": [
+    "ready",
+    "notready"
+   ],
+   "p": {
+    "css": "div",
+    "text": "^Regras$",
+    "sub": ":scope > span:first-child"
+   },
+   "w": {
+    "css": "h3.section-label",
+    "text": "^Regras$"
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "fontStyle": "exact",
+    "letterSpacing": "ls",
+    "textTransform": "exact",
+    "color": "exact|A-02"
+   }
+  },
+  {
+   "id": "F-06br",
+   "group": "F",
+   "name": "section label row Regras",
+   "frames": [
+    "ready",
+    "notready"
+   ],
+   "p": {
+    "css": "div",
+    "text": "^Regras$"
+   },
+   "w": {
+    "css": "h3.section-label",
+    "text": "^Regras$"
+   },
+   "props": {
+    "display": "exact",
+    "alignItems": "exact",
+    "columnGap": "grid"
+   }
+  },
+  {
+   "id": "F-06bl",
+   "group": "F",
+   "name": "section label line Regras",
+   "frames": [
+    "ready",
+    "notready"
+   ],
+   "p": {
+    "css": "div",
+    "text": "^Regras$",
+    "sub": ":scope > span:nth-child(2)"
+   },
+   "w": {
+    "css": "h3.section-label",
+    "text": "^Regras$",
+    "pseudo": "::after"
+   },
+   "props": {
+    "height": "fixed",
+    "backgroundColor": "exact",
+    "opacity": "exact"
+   }
+  },
+  {
+   "id": "F-06c",
+   "group": "F",
+   "name": "section label Pendências",
+   "frames": [
+    "ready",
+    "notready"
+   ],
+   "p": {
+    "css": "div",
+    "text": "^Pendências$",
+    "sub": ":scope > span:first-child"
+   },
+   "w": {
+    "css": "h3.section-label",
+    "text": "^Pendências$"
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "fontStyle": "exact",
+    "letterSpacing": "ls",
+    "textTransform": "exact",
+    "color": "exact|A-02"
+   }
+  },
+  {
+   "id": "F-06cr",
+   "group": "F",
+   "name": "section label row Pendências",
+   "frames": [
+    "ready",
+    "notready"
+   ],
+   "p": {
+    "css": "div",
+    "text": "^Pendências$"
+   },
+   "w": {
+    "css": "h3.section-label",
+    "text": "^Pendências$"
+   },
+   "props": {
+    "display": "exact",
+    "alignItems": "exact",
+    "columnGap": "grid"
+   }
+  },
+  {
+   "id": "F-06cl",
+   "group": "F",
+   "name": "section label line Pendências",
+   "frames": [
+    "ready",
+    "notready"
+   ],
+   "p": {
+    "css": "div",
+    "text": "^Pendências$",
+    "sub": ":scope > span:nth-child(2)"
+   },
+   "w": {
+    "css": "h3.section-label",
+    "text": "^Pendências$",
+    "pseudo": "::after"
+   },
+   "props": {
+    "height": "fixed",
+    "backgroundColor": "exact",
+    "opacity": "exact"
+   }
+  },
+  {
+   "id": "F-06d",
+   "group": "F",
+   "name": "section label Fatos",
+   "frames": [
+    "ready",
+    "notready"
+   ],
+   "p": {
+    "css": "div",
+    "text": "^Fatos$",
+    "sub": ":scope > span:first-child"
+   },
+   "w": {
+    "css": "h3.section-label",
+    "text": "^Fatos$"
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "fontStyle": "exact",
+    "letterSpacing": "ls",
+    "textTransform": "exact",
+    "color": "exact|A-02"
+   }
+  },
+  {
+   "id": "F-06dr",
+   "group": "F",
+   "name": "section label row Fatos",
+   "frames": [
+    "ready",
+    "notready"
+   ],
+   "p": {
+    "css": "div",
+    "text": "^Fatos$"
+   },
+   "w": {
+    "css": "h3.section-label",
+    "text": "^Fatos$"
+   },
+   "props": {
+    "display": "exact",
+    "alignItems": "exact",
+    "columnGap": "grid"
+   }
+  },
+  {
+   "id": "F-06dl",
+   "group": "F",
+   "name": "section label line Fatos",
+   "frames": [
+    "ready",
+    "notready"
+   ],
+   "p": {
+    "css": "div",
+    "text": "^Fatos$",
+    "sub": ":scope > span:nth-child(2)"
+   },
+   "w": {
+    "css": "h3.section-label",
+    "text": "^Fatos$",
+    "pseudo": "::after"
+   },
+   "props": {
+    "height": "fixed",
+    "backgroundColor": "exact",
+    "opacity": "exact"
+   }
+  },
+  {
+   "id": "F-06e",
+   "group": "F",
+   "name": "section label Hipóteses",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "div",
+    "text": "^Hipóteses$",
+    "sub": ":scope > span:first-child"
+   },
+   "w": {
+    "css": "h3.section-label",
+    "text": "^Hipóteses$"
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "fontStyle": "exact",
+    "letterSpacing": "ls",
+    "textTransform": "exact",
+    "color": "exact|A-02"
+   }
+  },
+  {
+   "id": "F-06er",
+   "group": "F",
+   "name": "section label row Hipóteses",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "div",
+    "text": "^Hipóteses$"
+   },
+   "w": {
+    "css": "h3.section-label",
+    "text": "^Hipóteses$"
+   },
+   "props": {
+    "display": "exact",
+    "alignItems": "exact",
+    "columnGap": "grid"
+   }
+  },
+  {
+   "id": "F-06el",
+   "group": "F",
+   "name": "section label line Hipóteses",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "div",
+    "text": "^Hipóteses$",
+    "sub": ":scope > span:nth-child(2)"
+   },
+   "w": {
+    "css": "h3.section-label",
+    "text": "^Hipóteses$",
+    "pseudo": "::after"
+   },
+   "props": {
+    "height": "fixed",
+    "backgroundColor": "exact",
+    "opacity": "exact"
+   }
+  },
+  {
+   "id": "F-06f",
+   "group": "F",
+   "name": "section label Conflitos",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "div",
+    "text": "^Conflitos$",
+    "sub": ":scope > span:first-child"
+   },
+   "w": {
+    "css": "h3.section-label",
+    "text": "^Conflitos$"
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "fontStyle": "exact",
+    "letterSpacing": "ls",
+    "textTransform": "exact",
+    "color": "exact|A-02"
+   }
+  },
+  {
+   "id": "F-06fr",
+   "group": "F",
+   "name": "section label row Conflitos",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "div",
+    "text": "^Conflitos$"
+   },
+   "w": {
+    "css": "h3.section-label",
+    "text": "^Conflitos$"
+   },
+   "props": {
+    "display": "exact",
+    "alignItems": "exact",
+    "columnGap": "grid"
+   }
+  },
+  {
+   "id": "F-06fl",
+   "group": "F",
+   "name": "section label line Conflitos",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "div",
+    "text": "^Conflitos$",
+    "sub": ":scope > span:nth-child(2)"
+   },
+   "w": {
+    "css": "h3.section-label",
+    "text": "^Conflitos$",
+    "pseudo": "::after"
+   },
+   "props": {
+    "height": "fixed",
+    "backgroundColor": "exact",
+    "opacity": "exact"
+   }
+  },
+  {
+   "id": "F-06g",
+   "group": "F",
+   "name": "section label Tópicos de investigação",
+   "frames": [
+    "notready"
+   ],
+   "p": {
+    "css": "div",
+    "text": "^Tópicos de investigação$",
+    "sub": ":scope > span:first-child"
+   },
+   "w": {
+    "css": "h3.section-label",
+    "text": "^Tópicos de investigação$"
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "fontStyle": "exact",
+    "letterSpacing": "ls",
+    "textTransform": "exact",
+    "color": "exact|A-02"
+   }
+  },
+  {
+   "id": "F-06gr",
+   "group": "F",
+   "name": "section label row Tópicos de investigação",
+   "frames": [
+    "notready"
+   ],
+   "p": {
+    "css": "div",
+    "text": "^Tópicos de investigação$"
+   },
+   "w": {
+    "css": "h3.section-label",
+    "text": "^Tópicos de investigação$"
+   },
+   "props": {
+    "display": "exact",
+    "alignItems": "exact",
+    "columnGap": "grid"
+   }
+  },
+  {
+   "id": "F-06gl",
+   "group": "F",
+   "name": "section label line Tópicos de investigação",
+   "frames": [
+    "notready"
+   ],
+   "p": {
+    "css": "div",
+    "text": "^Tópicos de investigação$",
+    "sub": ":scope > span:nth-child(2)"
+   },
+   "w": {
+    "css": "h3.section-label",
+    "text": "^Tópicos de investigação$",
+    "pseudo": "::after"
+   },
+   "props": {
+    "height": "fixed",
+    "backgroundColor": "exact",
+    "opacity": "exact"
+   }
+  },
+  {
+   "id": "F-06h",
+   "group": "F",
+   "name": "section label Decisões registradas",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "div",
+    "text": "^Decisões registradas$",
+    "sub": ":scope > span:first-child"
+   },
+   "w": {
+    "css": "h3.section-label",
+    "text": "^Decisões registradas$"
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "fontStyle": "exact",
+    "letterSpacing": "ls",
+    "textTransform": "exact",
+    "color": "exact|A-02"
+   }
+  },
+  {
+   "id": "F-06hr",
+   "group": "F",
+   "name": "section label row Decisões registradas",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "div",
+    "text": "^Decisões registradas$"
+   },
+   "w": {
+    "css": "h3.section-label",
+    "text": "^Decisões registradas$"
+   },
+   "props": {
+    "display": "exact",
+    "alignItems": "exact",
+    "columnGap": "grid"
+   }
+  },
+  {
+   "id": "F-06hl",
+   "group": "F",
+   "name": "section label line Decisões registradas",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "div",
+    "text": "^Decisões registradas$",
+    "sub": ":scope > span:nth-child(2)"
+   },
+   "w": {
+    "css": "h3.section-label",
+    "text": "^Decisões registradas$",
+    "pseudo": "::after"
+   },
+   "props": {
+    "height": "fixed",
+    "backgroundColor": "exact",
+    "opacity": "exact"
+   }
+  },
+  {
+   "id": "F-07",
+   "group": "F",
+   "name": "idle text",
+   "frames": [
+    "vazio"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Prontidão\"] > p"
+   },
+   "w": {
+    "css": "[data-testid=readiness] .idle"
+   },
+   "props": {
+    "fontSize": "exact",
+    "lineHeight": "exact",
+    "color": "exact"
+   }
+  },
+  {
+   "id": "H-01",
+   "group": "H",
+   "name": "header",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "header"
+   },
+   "w": {
+    "css": ".header"
+   },
+   "props": {
+    "display": "exact",
+    "flexWrap": "exact",
+    "columnGap": "grid",
+    "rowGap": "grid",
+    "justifyContent": "exact",
+    "alignItems": "exact"
+   }
+  },
+  {
+   "id": "H-01w",
+   "group": "H",
+   "name": "header wrap at 1024",
+   "frames": [
+    "cabecalho-1024"
+   ],
+   "widths": [
+    1024
+   ],
+   "p": {
+    "css": "header"
+   },
+   "w": {
+    "css": ".header"
+   },
+   "props": {
+    "display": "exact",
+    "flexWrap": "exact",
+    "height": "text",
+    "justifyContent": "exact"
+   }
+  },
+  {
+   "id": "H-02",
+   "group": "H",
+   "name": "title block",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "header > div:first-child"
+   },
+   "w": {
+    "css": ".title-block"
+   },
+   "props": {
+    "display": "exact",
+    "flexDirection": "exact",
+    "rowGap": "grid"
+   }
+  },
+  {
+   "id": "H-03a",
+   "group": "H",
+   "name": "kicker row",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "header > div:first-child > div:first-child"
+   },
+   "w": {
+    "css": ".kicker"
+   },
+   "props": {
+    "display": "exact",
+    "alignItems": "exact",
+    "columnGap": "grid"
+   }
+  },
+  {
+   "id": "H-03b",
+   "group": "H",
+   "name": "kicker label",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "header span",
+    "text": "^Copiloto de renegociação$"
+   },
+   "w": {
+    "css": ".kicker-label"
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "fontStyle": "exact",
+    "letterSpacing": "ls",
+    "textTransform": "exact",
+    "color": "exact|A-02"
+   }
+  },
+  {
+   "id": "H-03c",
+   "group": "H",
+   "name": "kicker sparkle",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "header > div:first-child > div:first-child > span:first-child"
+   },
+   "w": {
+    "css": ".kicker > svg"
+   },
+   "props": {
+    "color": "exact"
+   }
+  },
+  {
+   "id": "H-04a",
+   "group": "H",
+   "name": "h1",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "h1"
+   },
+   "w": {
+    "css": "h1"
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "letterSpacing": "ls",
+    "lineHeight": "exact",
+    "marginTop": "fixed",
+    "marginBottom": "fixed",
+    "color": "exact"
+   }
+  },
+  {
+   "id": "H-04b",
+   "group": "H",
+   "name": "h1 last word",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "h1 span"
+   },
+   "w": {
+    "css": "h1 .hl"
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "color": "exact|A-01"
+   }
+  },
+  {
+   "id": "H-05a",
+   "group": "H",
+   "name": "status line",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "[role=status]",
+    "within": "header"
+   },
+   "w": {
+    "css": ".health"
+   },
+   "props": {
+    "display": "exact",
+    "alignItems": "exact",
+    "columnGap": "grid",
+    "fontSize": "exact",
+    "color": "exact"
+   }
+  },
+  {
+   "id": "H-05b",
+   "group": "H",
+   "name": "status dot",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "[role=status] > span:nth-child(1)",
+    "within": "header"
+   },
+   "w": {
+    "css": ".health-dot"
+   },
+   "props": {
+    "width": "fixed",
+    "height": "fixed",
+    "borderRadius": "radius",
+    "backgroundColor": "exact"
+   }
+  },
+  {
+   "id": "H-05c",
+   "group": "H",
+   "name": "status icon",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "[role=status] > span:nth-child(2)",
+    "within": "header"
+   },
+   "w": {
+    "css": ".health-icon"
+   },
+   "props": {
+    "fontWeight": "exact",
+    "fontSize": "exact|A-07"
+   }
+  },
+  {
+   "id": "H-05d",
+   "group": "H",
+   "name": "status text",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "[role=status] > span:nth-child(3)",
+    "within": "header"
+   },
+   "w": {
+    "css": ".health-text"
+   },
+   "props": {
+    "fontSize": "exact",
+    "color": "exact"
+   }
+  },
+  {
+   "id": "H-06",
+   "group": "H",
+   "name": "control group",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "header > div:nth-child(2)"
+   },
+   "w": {
+    "css": ".controls"
+   },
+   "props": {
+    "display": "exact",
+    "flexWrap": "exact",
+    "columnGap": "grid",
+    "rowGap": "grid",
+    "alignItems": "exact"
+   }
+  },
+  {
+   "id": "H-07",
+   "group": "H",
+   "name": "field label",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "header label",
+    "nth": 0
+   },
+   "w": {
+    "css": ".controls .field-label",
+    "nth": 0
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "fontStyle": "exact",
+    "letterSpacing": "ls",
+    "textTransform": "exact",
+    "color": "exact|A-02"
+   }
+  },
+  {
+   "id": "H-08a",
+   "group": "H",
+   "name": "manager pill",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "header label > span",
+    "nth": 0
+   },
+   "w": {
+    "css": ".controls .pill-select",
+    "nth": 0
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "borderRadius": "radius",
+    "paddingLeft": "grid",
+    "paddingRight": "grid",
+    "height": "fixed",
+    "columnGap": "grid",
+    "borderTopWidth": "exact"
+   }
+  },
+  {
+   "id": "H-08b",
+   "group": "H",
+   "name": "manager select",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "header select",
+    "nth": 0
+   },
+   "w": {
+    "css": ".controls select",
+    "nth": 0
+   },
+   "props": {
+    "height": "fixed",
+    "fontSize": "exact",
+    "appearance": "exact",
+    "borderTopWidth": "exact",
+    "backgroundColor": "exact",
+    "minWidth": "fixed"
+   }
+  },
+  {
+   "id": "H-09a",
+   "group": "H",
+   "name": "customer pill",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "header label > span",
+    "nth": 1
+   },
+   "w": {
+    "css": ".controls .pill-select",
+    "nth": 1
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "borderRadius": "radius",
+    "paddingLeft": "grid",
+    "paddingRight": "grid",
+    "height": "fixed",
+    "columnGap": "grid"
+   }
+  },
+  {
+   "id": "H-09b",
+   "group": "H",
+   "name": "customer select",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "header label > span > span:nth-child(2)"
+   },
+   "w": {
+    "css": ".controls .pill-select select",
+    "nth": 1
+   },
+   "props": {
+    "minWidth": "fixed",
+    "fontSize": "exact"
+   }
+  },
+  {
+   "id": "H-10",
+   "group": "H",
+   "name": "avatar",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "header label > span > span:first-child",
+    "text": "^[A-Z?]{1,2}$"
+   },
+   "w": {
+    "css": ".avatar"
+   },
+   "props": {
+    "width": "fixed",
+    "height": "fixed",
+    "borderRadius": "radius",
+    "borderTopWidth": "exact",
+    "borderTopColor": "exact",
+    "backgroundColor": "exact",
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "boxSizing": "exact"
+   }
+  },
+  {
+   "id": "H-11",
+   "group": "H",
+   "name": "Nova conversa",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "header button",
+    "text": "Nova conversa"
+   },
+   "w": {
+    "css": ".new-conversation"
+   },
+   "props": {
+    "height": "fixed",
+    "borderTopWidth": "exact",
+    "borderTopColor": "exact",
+    "borderRadius": "radius",
+    "paddingLeft": "grid",
+    "paddingRight": "grid",
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "backgroundColor": "exact",
+    "alignSelf": "exact"
+   }
+  },
+  {
+   "id": "H-12",
+   "group": "H",
+   "name": "free manager row",
+   "frames": [
+    "cabecalho-1024"
+   ],
+   "productOnly": true,
+   "widths": [
+    1024
+   ],
+   "p": null,
+   "w": {
+    "css": ".free-manager"
+   },
+   "props": {
+    "present": "present"
+   }
+  },
+  {
+   "id": "C-01",
+   "group": "C",
+   "name": "caption",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Conversa\"] span",
+    "text": "^Gerente · msg-1$"
+   },
+   "w": {
+    "css": ".message-caption"
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "fontStyle": "exact",
+    "letterSpacing": "ls",
+    "textTransform": "exact",
+    "color": "exact|A-02"
+   }
+  },
+  {
+   "id": "C-02",
+   "group": "C",
+   "name": "bubble",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Conversa\"] div[style*=\"border-bottom\"]"
+   },
+   "w": {
+    "css": ".bubble"
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "borderRadius": "radius",
+    "borderBottomWidth": "exact",
+    "borderBottomColor": "exact",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "fontSize": "exact",
+    "lineHeight": "exact"
+   }
+  },
+  {
+   "id": "C-03",
+   "group": "C",
+   "name": "Não enviada",
+   "frames": [
+    "erro"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Conversa\"] span",
+    "text": "Não enviada"
+   },
+   "w": {
+    "css": ".unsent"
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "color": "exact"
+   }
+  },
+  {
+   "id": "C-04",
+   "group": "C",
+   "name": "outcome line",
+   "frames": [
+    "ready"
+   ],
+   "productOnly": true,
+   "p": null,
+   "w": {
+    "css": ".outcome"
+   },
+   "props": {
+    "present": "present"
+   }
+  },
+  {
+   "id": "C-05",
+   "group": "C",
+   "name": "textarea",
+   "frames": [
+    "vazio",
+    "ready"
+   ],
+   "p": {
+    "css": "#mw-msg"
+   },
+   "w": {
+    "css": "#message-input"
+   },
+   "props": {
+    "borderTopWidth": "exact",
+    "borderTopColor": "exact",
+    "backgroundColor": "exact",
+    "borderRadius": "radius",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "fontSize": "exact",
+    "lineHeight": "exact",
+    "resize": "exact"
+   }
+  },
+  {
+   "id": "C-06a",
+   "group": "C",
+   "name": "counter",
+   "frames": [
+    "vazio"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Conversa\"] span",
+    "text": "^\\d+/4000$"
+   },
+   "w": {
+    "css": ".composer .counter"
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "fontStyle": "exact",
+    "letterSpacing": "ls",
+    "textTransform": "exact",
+    "color": "exact|A-02"
+   }
+  },
+  {
+   "id": "C-06b",
+   "group": "C",
+   "name": "Enviar disabled",
+   "frames": [
+    "vazio"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Conversa\"] button"
+   },
+   "w": {
+    "css": ".composer .primary"
+   },
+   "props": {
+    "height": "fixed",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "borderRadius": "radius",
+    "borderTopWidth": "exact",
+    "backgroundColor": "exact|A-06"
+   }
+  },
+  {
+   "id": "C-06c",
+   "group": "C",
+   "name": "Enviar enabled",
+   "frames": [
+    "digitando"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Conversa\"] button"
+   },
+   "w": {
+    "css": ".composer .primary"
+   },
+   "props": {
+    "height": "fixed",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "borderRadius": "radius",
+    "borderTopWidth": "exact",
+    "backgroundColor": "exact",
+    "color": "exact"
+   }
+  },
+  {
+   "id": "C-07",
+   "group": "C",
+   "name": "spinner",
+   "frames": [
+    "carregando"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Conversa\"] button > span"
+   },
+   "w": {
+    "css": ".spinner"
+   },
+   "props": {
+    "width": "fixed",
+    "height": "fixed",
+    "borderTopWidth": "exact",
+    "borderTopColor": "exact",
+    "borderRightColor": "exact",
+    "animationDuration": "exact"
+   }
+  },
+  {
+   "id": "R-01",
+   "group": "R",
+   "name": "decision sentence",
+   "frames": [
+    "vazio",
+    "ready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Revisão humana\"] > div:nth-child(2) > span:nth-child(2)"
+   },
+   "w": {
+    "css": ".review-sentence"
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "lineHeight": "exact",
+    "color": "exact"
+   }
+  },
+  {
+   "id": "R-02a",
+   "group": "R",
+   "name": "options fieldset",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Revisão humana\"] fieldset"
+   },
+   "w": {
+    "css": ".review-options"
+   },
+   "props": {
+    "display": "exact",
+    "flexDirection": "exact",
+    "rowGap": "grid",
+    "borderTopWidth": "exact",
+    "opacity": "exact"
+   }
+  },
+  {
+   "id": "R-02b",
+   "group": "R",
+   "name": "option pill",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Revisão humana\"] fieldset label",
+    "nth": 0
+   },
+   "w": {
+    "css": ".review-option",
+    "nth": 0
+   },
+   "props": {
+    "height": "fixed",
+    "borderRadius": "radius",
+    "paddingLeft": "grid",
+    "paddingRight": "grid",
+    "columnGap": "grid",
+    "fontSize": "exact",
+    "backgroundColor": "exact"
+   }
+  },
+  {
+   "id": "R-02c",
+   "group": "R",
+   "name": "option radio",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Revisão humana\"] fieldset input",
+    "nth": 0
+   },
+   "w": {
+    "css": ".review-option input",
+    "nth": 0
+   },
+   "props": {
+    "width": "fixed",
+    "height": "fixed",
+    "accentColor": "exact"
+   }
+  },
+  {
+   "id": "R-02d",
+   "group": "R",
+   "name": "no scenario: options",
+   "frames": [
+    "vazio"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Revisão humana\"] fieldset"
+   },
+   "w": {
+    "css": ".review-options"
+   },
+   "props": {
+    "opacity": "exact",
+    "rowGap": "grid"
+   }
+  },
+  {
+   "id": "R-02e",
+   "group": "R",
+   "name": "no scenario: explanatory line",
+   "frames": [
+    "vazio"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Revisão humana\"] span",
+    "text": "^Disponível quando houver cenários"
+   },
+   "w": {
+    "css": ".review-hint"
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "fontStyle": "exact",
+    "letterSpacing": "ls",
+    "textTransform": "exact",
+    "color": "exact|A-02"
+   }
+  },
+  {
+   "id": "R-03a",
+   "group": "R",
+   "name": "note label",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Revisão humana\"] > label"
+   },
+   "w": {
+    "css": ".note-field .note-label"
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "fontStyle": "exact",
+    "letterSpacing": "ls",
+    "textTransform": "exact",
+    "color": "exact|A-02"
+   }
+  },
+  {
+   "id": "R-03b",
+   "group": "R",
+   "name": "note textarea",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Revisão humana\"] textarea"
+   },
+   "w": {
+    "css": "#review-note"
+   },
+   "props": {
+    "borderTopWidth": "exact",
+    "borderTopColor": "exact",
+    "borderRadius": "radius",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "fontSize": "exact",
+    "resize": "exact"
+   }
+  },
+  {
+   "id": "R-04",
+   "group": "R",
+   "name": "register button",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Revisão humana\"] > button"
+   },
+   "w": {
+    "css": ".register"
+   },
+   "props": {
+    "height": "fixed",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "borderRadius": "radius",
+    "borderTopWidth": "exact",
+    "backgroundColor": "exact|A-06"
+   }
+  },
+  {
+   "id": "R-05",
+   "group": "R",
+   "name": "empty decisions",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Revisão humana\"] span",
+    "text": "^Nenhuma decisão registrada\\.$"
+   },
+   "w": {
+    "css": ".review-empty"
+   },
+   "props": {
+    "fontSize": "exact",
+    "color": "exact",
+    "fontStyle": "exact"
+   }
+  },
+  {
+   "id": "D-01",
+   "group": "D",
+   "name": "top row",
+   "frames": [
+    "ready",
+    "notready",
+    "unsupported"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Prontidão\"] > div[style*=\"flex-wrap\"]"
+   },
+   "w": {
+    "css": ".readiness-top"
+   },
+   "props": {
+    "display": "exact",
+    "flexWrap": "exact",
+    "columnGap": "grid",
+    "alignItems": "exact"
+   }
+  },
+  {
+   "id": "D-02a",
+   "group": "D",
+   "name": "donut",
+   "frames": [
+    "ready",
+    "notready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Prontidão\"] div[style*=\"104px\"]"
+   },
+   "w": {
+    "css": ".donut"
+   },
+   "props": {
+    "width": "fixed",
+    "height": "fixed"
+   }
+  },
+  {
+   "id": "D-02b",
+   "group": "D",
+   "name": "donut centre n",
+   "frames": [
+    "ready",
+    "notready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Prontidão\"] div[style*=\"104px\"] span",
+    "nth": 0
+   },
+   "w": {
+    "css": ".donut-n"
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "fontStyle": "exact"
+   }
+  },
+  {
+   "id": "D-02c",
+   "group": "D",
+   "name": "donut centre total",
+   "frames": [
+    "ready",
+    "notready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Prontidão\"] div[style*=\"104px\"] span span",
+    "nth": 1
+   },
+   "w": {
+    "css": ".donut-total"
+   },
+   "props": {
+    "fontSize": "exact"
+   }
+  },
+  {
+   "id": "D-02d",
+   "group": "D",
+   "name": "donut hole",
+   "frames": [
+    "ready",
+    "notready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Prontidão\"] div[style*=\"104px\"] > div"
+   },
+   "w": {
+    "css": ".donut-hole"
+   },
+   "props": {
+    "width": "fixed",
+    "height": "fixed",
+    "backgroundColor": "exact"
+   }
+  },
+  {
+   "id": "D-03a",
+   "group": "D",
+   "name": "chip",
+   "frames": [
+    "ready",
+    "notready",
+    "unsupported"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Prontidão\"] span[style*=\"height: 56px\"]"
+   },
+   "w": {
+    "css": ".chip"
+   },
+   "props": {
+    "height": "fixed",
+    "borderRadius": "radius",
+    "paddingLeft": "grid",
+    "paddingRight": "grid",
+    "columnGap": "grid",
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "letterSpacing": "ls",
+    "backgroundColor": "exact",
+    "color": "exact",
+    "borderTopWidth": "exact"
+   }
+  },
+  {
+   "id": "D-03b",
+   "group": "D",
+   "name": "chip disc",
+   "frames": [
+    "ready",
+    "notready",
+    "unsupported"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Prontidão\"] span[style*=\"height: 56px\"] > span"
+   },
+   "w": {
+    "css": ".chip-disc"
+   },
+   "props": {
+    "width": "fixed",
+    "height": "fixed",
+    "borderRadius": "radius",
+    "backgroundColor": "exact"
+   }
+  },
+  {
+   "id": "D-04",
+   "group": "D",
+   "name": "callout",
+   "frames": [
+    "ready",
+    "notready",
+    "unsupported"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Prontidão\"] span[style*=\"font-size: 26px\"]"
+   },
+   "w": {
+    "css": ".callout"
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontStyle": "exact",
+    "fontWeight": "exact",
+    "color": "exact"
+   }
+  },
+  {
+   "id": "D-05",
+   "group": "D",
+   "name": "referral notice",
+   "frames": [
+    "unsupported"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Prontidão\"] div[style*=\"padding: 18px 20px\"]"
+   },
+   "w": {
+    "css": ".notice"
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "borderRadius": "radius",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "fontSize": "exact",
+    "lineHeight": "exact"
+   }
+  },
+  {
+   "id": "D-06a",
+   "group": "D",
+   "name": "rules list",
+   "frames": [
+    "ready",
+    "notready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Prontidão\"] ul"
+   },
+   "w": {
+    "css": ".rules"
+   },
+   "props": {
+    "display": "exact",
+    "flexDirection": "exact",
+    "rowGap": "grid"
+   }
+  },
+  {
+   "id": "D-06b",
+   "group": "D",
+   "name": "rule row",
+   "frames": [
+    "ready",
+    "notready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Prontidão\"] li",
+    "nth": 0
+   },
+   "w": {
+    "css": ".rule-pill",
+    "nth": 0
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "borderRadius": "radius",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "columnGap": "grid",
+    "fontSize": "exact",
+    "height": "fixed"
+   }
+  },
+  {
+   "id": "D-06c",
+   "group": "D",
+   "name": "rule disc pass",
+   "frames": [
+    "ready",
+    "notready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Prontidão\"] li > span:nth-child(1)",
+    "nth": 0
+   },
+   "w": {
+    "css": ".rule-disc",
+    "nth": 0
+   },
+   "props": {
+    "width": "fixed",
+    "height": "fixed",
+    "borderRadius": "radius",
+    "backgroundColor": "exact",
+    "fontWeight": "exact"
+   }
+  },
+  {
+   "id": "D-06d",
+   "group": "D",
+   "name": "rule disc block",
+   "frames": [
+    "notready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Prontidão\"] li > span:nth-child(1)",
+    "nth": 1
+   },
+   "w": {
+    "css": ".rule-BLOCK .rule-disc",
+    "nth": 0
+   },
+   "props": {
+    "width": "fixed",
+    "height": "fixed",
+    "backgroundColor": "exact",
+    "color": "exact"
+   }
+  },
+  {
+   "id": "D-06e",
+   "group": "D",
+   "name": "rule id",
+   "frames": [
+    "ready",
+    "notready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Prontidão\"] li > b",
+    "nth": 0
+   },
+   "w": {
+    "css": ".rule-id",
+    "nth": 0
+   },
+   "props": {
+    "fontWeight": "exact",
+    "width": "fixed",
+    "fontSize": "exact"
+   }
+  },
+  {
+   "id": "D-06f",
+   "group": "D",
+   "name": "rule name",
+   "frames": [
+    "ready",
+    "notready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Prontidão\"] li > span:nth-child(3)",
+    "nth": 0
+   },
+   "w": {
+    "css": ".rule-name",
+    "nth": 0
+   },
+   "props": {
+    "fontSize": "exact",
+    "flexGrow": "exact"
+   }
+  },
+  {
+   "id": "D-06g",
+   "group": "D",
+   "name": "rule result",
+   "frames": [
+    "ready",
+    "notready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Prontidão\"] li > span:nth-child(4)",
+    "nth": 0
+   },
+   "w": {
+    "css": ".rule-result",
+    "nth": 0
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "fontStyle": "exact",
+    "letterSpacing": "ls",
+    "textTransform": "exact",
+    "color": "exact|A-02"
+   }
+  },
+  {
+   "id": "D-07a",
+   "group": "D",
+   "name": "pending card",
+   "frames": [
+    "notready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Prontidão\"] div[style*=\"padding: 14px 18px\"]",
+    "nth": 0
+   },
+   "w": {
+    "css": ".pending-card",
+    "nth": 0
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "borderRadius": "radius",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "columnGap": "grid",
+    "fontSize": "exact",
+    "lineHeight": "exact"
+   }
+  },
+  {
+   "id": "D-07b",
+   "group": "D",
+   "name": "pending disc",
+   "frames": [
+    "notready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Prontidão\"] div[style*=\"padding: 14px 18px\"] > span:first-child",
+    "nth": 0
+   },
+   "w": {
+    "css": ".pending-disc",
+    "nth": 0
+   },
+   "props": {
+    "width": "fixed",
+    "height": "fixed",
+    "borderRadius": "radius",
+    "backgroundColor": "exact",
+    "fontWeight": "exact"
+   }
+  },
+  {
+   "id": "D-07c",
+   "group": "D",
+   "name": "pending title",
+   "frames": [
+    "notready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Prontidão\"] div[style*=\"padding: 14px 18px\"] b",
+    "nth": 0
+   },
+   "w": {
+    "css": ".pending-title",
+    "nth": 0
+   },
+   "props": {
+    "fontWeight": "exact",
+    "fontSize": "exact"
+   }
+  },
+  {
+   "id": "D-08",
+   "group": "D",
+   "name": "empty pending",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Prontidão\"] > span",
+    "text": "^Nenhuma pendência"
+   },
+   "w": {
+    "css": ".pending-empty"
+   },
+   "props": {
+    "fontSize": "exact",
+    "color": "exact",
+    "fontStyle": "exact"
+   }
+  },
+  {
+   "id": "E-01",
+   "group": "E",
+   "name": "fact grid",
+   "frames": [
+    "ready",
+    "notready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Contexto e evidências\"] div[style*=\"auto-fit\"]"
+   },
+   "w": {
+    "css": ".fact-grid"
+   },
+   "props": {
+    "display": "exact",
+    "gridTemplateColumns": "grid",
+    "columnGap": "grid",
+    "rowGap": "grid"
+   }
+  },
+  {
+   "id": "E-02",
+   "group": "E",
+   "name": "fact card",
+   "frames": [
+    "ready",
+    "notready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Contexto e evidências\"] div[style*=\"padding: 16px 18px\"]",
+    "nth": 0
+   },
+   "w": {
+    "css": ".fact-card",
+    "nth": 0
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "borderRadius": "radius",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "rowGap": "grid",
+    "borderTopWidth": "exact",
+    "width": "grid"
+   }
+  },
+  {
+   "id": "E-02h",
+   "group": "E",
+   "name": "fact card hidden text",
+   "frames": [
+    "ready"
+   ],
+   "productOnly": true,
+   "p": null,
+   "w": {
+    "css": ".fact-card .sr-only",
+    "nth": 0,
+    "hidden": true
+   },
+   "props": {
+    "present": "present"
+   }
+  },
+  {
+   "id": "E-03a",
+   "group": "E",
+   "name": "fact label",
+   "frames": [
+    "ready",
+    "notready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Contexto e evidências\"] div[style*=\"padding: 16px 18px\"] > span:nth-child(1)",
+    "nth": 0
+   },
+   "w": {
+    "css": ".fact-label",
+    "nth": 0
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "fontStyle": "exact",
+    "letterSpacing": "ls",
+    "textTransform": "exact",
+    "color": "exact|A-02",
+    "lineHeight": "exact"
+   }
+  },
+  {
+   "id": "E-03b",
+   "group": "E",
+   "name": "fact value money",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Contexto e evidências\"] div[style*=\"padding: 16px 18px\"] > span:nth-child(2)",
+    "nth": 0
+   },
+   "w": {
+    "css": ".fact-value",
+    "nth": 0
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "fontStyle": "exact",
+    "letterSpacing": "ls",
+    "lineHeight": "exact"
+   }
+  },
+  {
+   "id": "E-03c",
+   "group": "E",
+   "name": "fact value text",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Contexto e evidências\"] div[style*=\"padding: 16px 18px\"] > span:nth-child(2)",
+    "nth": 1
+   },
+   "w": {
+    "css": ".fact-value",
+    "nth": 1
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "fontStyle": "exact"
+   }
+  },
+  {
+   "id": "E-04a",
+   "group": "E",
+   "name": "origin pill",
+   "frames": [
+    "ready",
+    "notready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Contexto e evidências\"] div[style*=\"padding: 16px 18px\"] > div > span:nth-child(1)",
+    "nth": 0
+   },
+   "w": {
+    "css": ".fact-origin",
+    "nth": 0
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "borderRadius": "radius",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "fontSize": "exact",
+    "fontWeight": "exact"
+   }
+  },
+  {
+   "id": "E-04b",
+   "group": "E",
+   "name": "confirmed pill",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Contexto e evidências\"] div[style*=\"padding: 16px 18px\"] > div > span:nth-child(2)",
+    "nth": 0
+   },
+   "w": {
+    "css": ".fact-confirmed",
+    "nth": 0
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "borderRadius": "radius",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "fontSize": "exact",
+    "fontWeight": "exact"
+   }
+  },
+  {
+   "id": "E-04c",
+   "group": "E",
+   "name": "confirmed pill shape (state colour differs by data, see NOTES)",
+   "frames": [
+    "notready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Contexto e evidências\"] div[style*=\"padding: 16px 18px\"] > div > span:nth-child(2)",
+    "nth": 0
+   },
+   "w": {
+    "css": ".fact-confirmed",
+    "nth": 0
+   },
+   "props": {
+    "borderRadius": "radius"
+   }
+  },
+  {
+   "id": "E-04d",
+   "group": "E",
+   "name": "Corrigir",
+   "frames": [
+    "ready",
+    "notready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Contexto e evidências\"] div[style*=\"padding: 16px 18px\"] button",
+    "nth": 0
+   },
+   "w": {
+    "css": ".fact-card .correct",
+    "nth": 0
+   },
+   "props": {
+    "height": "fixed",
+    "borderRadius": "radius",
+    "borderTopWidth": "exact",
+    "borderTopColor": "exact",
+    "paddingLeft": "grid",
+    "paddingRight": "grid",
+    "fontSize": "exact",
+    "fontWeight": "exact"
+   }
+  },
+  {
+   "id": "E-05a",
+   "group": "E",
+   "name": "hypothesis",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Contexto e evidências\"] div[style*=\"28px 28px 28px 8px\"]",
+    "nth": 0
+   },
+   "w": {
+    "css": ".hypothesis",
+    "nth": 0
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "borderRadius": "radius",
+    "borderBottomWidth": "exact",
+    "borderBottomColor": "exact",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "rowGap": "grid"
+   }
+  },
+  {
+   "id": "E-05b",
+   "group": "E",
+   "name": "hypothesis badge",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Contexto e evidências\"] div[style*=\"28px 28px 28px 8px\"] > span:nth-child(1)",
+    "nth": 0
+   },
+   "w": {
+    "css": ".hyp-badge",
+    "nth": 0
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "borderRadius": "radius",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "fontSize": "exact",
+    "fontWeight": "exact"
+   }
+  },
+  {
+   "id": "E-05c",
+   "group": "E",
+   "name": "hypothesis text",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Contexto e evidências\"] div[style*=\"28px 28px 28px 8px\"] > span:nth-child(2)",
+    "nth": 0
+   },
+   "w": {
+    "css": ".hyp-text",
+    "nth": 0
+   },
+   "props": {
+    "fontSize": "exact",
+    "lineHeight": "exact"
+   }
+  },
+  {
+   "id": "E-05d",
+   "group": "E",
+   "name": "evidence label",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Contexto e evidências\"] div[style*=\"28px 28px 28px 8px\"] > div > span:nth-child(1)",
+    "nth": 0
+   },
+   "w": {
+    "css": ".hyp-evidence-label",
+    "nth": 0
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "fontStyle": "exact",
+    "letterSpacing": "ls",
+    "textTransform": "exact",
+    "color": "exact|A-02"
+   }
+  },
+  {
+   "id": "E-05e",
+   "group": "E",
+   "name": "evidence chip",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Contexto e evidências\"] div[style*=\"28px 28px 28px 8px\"] span[style*=\"monospace\"]",
+    "nth": 0
+   },
+   "w": {
+    "css": ".evidence-chip",
+    "nth": 0
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "borderRadius": "radius",
+    "borderTopWidth": "exact",
+    "borderTopColor": "exact",
+    "borderBottomWidth": "exact",
+    "borderBottomColor": "exact",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "fontSize": "exact",
+    "fontFamily": "exact"
+   }
+  },
+  {
+   "id": "E-06a",
+   "group": "E",
+   "name": "conflict card",
+   "frames": [
+    "conflito"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Contexto e evidências\"] div[style*=\"border: 2px solid\"]"
+   },
+   "w": {
+    "css": ".conflict"
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "borderRadius": "radius",
+    "borderTopWidth": "exact",
+    "borderTopColor": "exact",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "rowGap": "grid"
+   }
+  },
+  {
+   "id": "E-06b",
+   "group": "E",
+   "name": "conflict title",
+   "frames": [
+    "conflito"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Contexto e evidências\"] div[style*=\"border: 2px solid\"] > div:nth-child(1)"
+   },
+   "w": {
+    "css": ".conflict-title"
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "columnGap": "grid",
+    "alignItems": "exact"
+   }
+  },
+  {
+   "id": "E-06c",
+   "group": "E",
+   "name": "conflict disc",
+   "frames": [
+    "conflito"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Contexto e evidências\"] div[style*=\"border: 2px solid\"] > div:nth-child(1) > span"
+   },
+   "w": {
+    "css": ".conflict-disc"
+   },
+   "props": {
+    "width": "fixed",
+    "height": "fixed",
+    "borderRadius": "radius",
+    "backgroundColor": "exact"
+   }
+  },
+  {
+   "id": "E-06d",
+   "group": "E",
+   "name": "source grid",
+   "frames": [
+    "conflito"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Contexto e evidências\"] div[style*=\"border: 2px solid\"] > div:nth-child(2)"
+   },
+   "w": {
+    "css": ".conflict-sources"
+   },
+   "props": {
+    "display": "exact",
+    "gridTemplateColumns": "grid",
+    "columnGap": "grid"
+   }
+  },
+  {
+   "id": "E-06e",
+   "group": "E",
+   "name": "source card",
+   "frames": [
+    "conflito"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Contexto e evidências\"] div[style*=\"border: 2px solid\"] > div:nth-child(2) > div",
+    "nth": 0
+   },
+   "w": {
+    "css": ".conflict-source",
+    "nth": 0
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "borderRadius": "radius",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid"
+   }
+  },
+  {
+   "id": "E-06f",
+   "group": "E",
+   "name": "source label",
+   "frames": [
+    "conflito"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Contexto e evidências\"] div[style*=\"border: 2px solid\"] > div:nth-child(2) > div span",
+    "nth": 0
+   },
+   "w": {
+    "css": ".conflict-source .source-label",
+    "nth": 0
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "fontStyle": "exact",
+    "letterSpacing": "ls",
+    "textTransform": "exact",
+    "color": "exact|A-02"
+   }
+  },
+  {
+   "id": "E-06g",
+   "group": "E",
+   "name": "blocking tag",
+   "frames": [
+    "conflito"
+   ],
+   "productOnly": true,
+   "p": null,
+   "w": {
+    "css": ".tag-blocking"
+   },
+   "props": {
+    "present": "present"
+   }
+  },
+  {
+   "id": "E-07",
+   "group": "E",
+   "name": "empty conflicts",
+   "frames": [
+    "notready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Contexto e evidências\"] span",
+    "text": "^Nenhum conflito\\.$"
+   },
+   "w": {
+    "css": ".evidence-empty",
+    "text": "^Nenhum conflito"
+   },
+   "props": {
+    "fontSize": "exact",
+    "color": "exact",
+    "fontStyle": "exact"
+   }
+  },
+  {
+   "id": "E-08a",
+   "group": "E",
+   "name": "topic row",
+   "frames": [
+    "notready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Contexto e evidências\"] div[style*=\"padding: 8px 8px 8px 18px\"]",
+    "nth": 0
+   },
+   "w": {
+    "css": ".topic-row",
+    "nth": 0
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "borderRadius": "radius|A-10",
+    "paddingLeft": "grid",
+    "paddingRight": "grid",
+    "columnGap": "grid",
+    "fontSize": "exact"
+   }
+  },
+  {
+   "id": "E-08b",
+   "group": "E",
+   "name": "topic chip",
+   "frames": [
+    "notready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Contexto e evidências\"] div[style*=\"padding: 8px 8px 8px 18px\"] > span:last-child",
+    "nth": 0
+   },
+   "w": {
+    "css": ".topic-chip",
+    "nth": 0
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "borderRadius": "radius",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "fontSize": "exact",
+    "fontWeight": "exact"
+   }
+  },
+  {
+   "id": "E-08c",
+   "group": "E",
+   "name": "topic title",
+   "frames": [
+    "notready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Contexto e evidências\"] div[style*=\"padding: 8px 8px 8px 18px\"] > span:nth-child(2)",
+    "nth": 0
+   },
+   "w": {
+    "css": ".topic-title",
+    "nth": 0
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact"
+   }
+  },
+  {
+   "id": "S-01",
+   "group": "S",
+   "name": "list",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Cenários de simulação\"] div[style*=\"auto-fit\"]"
+   },
+   "w": {
+    "css": ".scenario-list"
+   },
+   "props": {
+    "display": "exact",
+    "gridTemplateColumns": "grid",
+    "columnGap": "grid",
+    "rowGap": "grid"
+   }
+  },
+  {
+   "id": "S-02",
+   "group": "S",
+   "name": "card",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "article",
+    "nth": 0
+   },
+   "w": {
+    "css": ".scenario",
+    "nth": 0
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "borderRadius": "radius",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "rowGap": "grid",
+    "display": "exact",
+    "flexDirection": "exact",
+    "width": "grid"
+   }
+  },
+  {
+   "id": "S-03a",
+   "group": "S",
+   "name": "name",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "article b",
+    "nth": 0
+   },
+   "w": {
+    "css": ".scenario-name",
+    "nth": 0
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "letterSpacing": "ls",
+    "textTransform": "exact"
+   }
+  },
+  {
+   "id": "S-03b",
+   "group": "S",
+   "name": "months pill",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "article > div:first-child > span",
+    "nth": 0
+   },
+   "w": {
+    "css": ".scenario-months",
+    "nth": 0
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "borderRadius": "radius",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "fontSize": "exact",
+    "fontWeight": "exact"
+   }
+  },
+  {
+   "id": "S-04a",
+   "group": "S",
+   "name": "price label",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "article > div:nth-child(2) > span",
+    "text": "^Parcela mensal$",
+    "nth": 0
+   },
+   "w": {
+    "css": ".price-label",
+    "nth": 0
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "fontStyle": "exact",
+    "letterSpacing": "ls",
+    "textTransform": "exact",
+    "color": "exact|A-02"
+   }
+  },
+  {
+   "id": "S-04b",
+   "group": "S",
+   "name": "price symbol",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "article div[style*=\"baseline\"] > span:nth-child(1)",
+    "nth": 0
+   },
+   "w": {
+    "css": ".price-symbol",
+    "nth": 0
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact"
+   }
+  },
+  {
+   "id": "S-04c",
+   "group": "S",
+   "name": "price value",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "article div[style*=\"baseline\"] > span:nth-child(2)",
+    "nth": 0
+   },
+   "w": {
+    "css": ".price-value",
+    "nth": 0
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "fontStyle": "exact",
+    "letterSpacing": "ls",
+    "lineHeight": "exact"
+   }
+  },
+  {
+   "id": "S-05a",
+   "group": "S",
+   "name": "capacity bar",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "article div[role=img]",
+    "nth": 0
+   },
+   "w": {
+    "css": ".capbar",
+    "nth": 0
+   },
+   "props": {
+    "height": "fixed",
+    "borderRadius": "radius",
+    "backgroundColor": "exact"
+   }
+  },
+  {
+   "id": "S-05b",
+   "group": "S",
+   "name": "capacity fill",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "article div[role=img] > div:nth-child(1)",
+    "nth": 0
+   },
+   "w": {
+    "css": ".capbar-fill",
+    "nth": 0
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "borderRadius": "radius",
+    "height": "fixed"
+   }
+  },
+  {
+   "id": "S-05c",
+   "group": "S",
+   "name": "capacity mark",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "article div[role=img] > div:nth-child(2)",
+    "nth": 0
+   },
+   "w": {
+    "css": ".capbar-mark",
+    "nth": 0
+   },
+   "props": {
+    "width": "fixed",
+    "height": "fixed",
+    "backgroundColor": "exact",
+    "borderRadius": "radius"
+   }
+  },
+  {
+   "id": "S-05d",
+   "group": "S",
+   "name": "capacity label",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "article div[style*=\"height: 16px\"] > span",
+    "nth": 0
+   },
+   "w": {
+    "css": ".capacity-label",
+    "nth": 0
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "fontStyle": "exact",
+    "letterSpacing": "ls",
+    "textTransform": "exact",
+    "color": "exact|A-02"
+   }
+  },
+  {
+   "id": "S-06a",
+   "group": "S",
+   "name": "fit chip (does not fit)",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "article > span[style*='align-self']",
+    "nth": 0
+   },
+   "w": {
+    "css": ".scenario .badge",
+    "nth": 0
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "borderRadius": "radius",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "borderTopWidth": "exact",
+    "alignSelf": "exact"
+   }
+  },
+  {
+   "id": "S-06b",
+   "group": "S",
+   "name": "fit chip (fits)",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "article > span[style*='align-self']",
+    "nth": 1
+   },
+   "w": {
+    "css": ".scenario .badge",
+    "nth": 1
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "borderRadius": "radius",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid"
+   }
+  },
+  {
+   "id": "S-07a",
+   "group": "S",
+   "name": "totals",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "article dl",
+    "nth": 0
+   },
+   "w": {
+    "css": ".totals",
+    "nth": 0
+   },
+   "props": {
+    "display": "exact",
+    "gridTemplateColumns": "grid",
+    "columnGap": "grid",
+    "rowGap": "grid",
+    "borderTopWidth": "exact",
+    "borderTopColor": "exact",
+    "paddingTop": "grid",
+    "fontSize": "exact"
+   }
+  },
+  {
+   "id": "S-07b",
+   "group": "S",
+   "name": "totals dt",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "article dt",
+    "nth": 0
+   },
+   "w": {
+    "css": ".totals dt",
+    "nth": 0
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "fontStyle": "exact",
+    "letterSpacing": "ls",
+    "textTransform": "exact",
+    "color": "exact|A-02"
+   }
+  },
+  {
+   "id": "S-07c",
+   "group": "S",
+   "name": "totals total",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "article dd",
+    "nth": 1
+   },
+   "w": {
+    "css": ".totals dd",
+    "nth": 1
+   },
+   "props": {
+    "fontWeight": "exact",
+    "fontSize": "exact",
+    "marginLeft": "grid"
+   }
+  },
+  {
+   "id": "S-08",
+   "group": "S",
+   "name": "indicator note",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Cenários de simulação\"] div[style*=\"font-size: 14px; line-height: 1.45\"]"
+   },
+   "w": {
+    "css": ".indicator-note"
+   },
+   "props": {
+    "display": "exact",
+    "columnGap": "grid",
+    "fontSize": "exact",
+    "lineHeight": "exact"
+   }
+  },
+  {
+   "id": "S-09",
+   "group": "S",
+   "name": "disclaimer pill",
+   "frames": [
+    "ready"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Cenários de simulação\"] > div:last-child"
+   },
+   "w": {
+    "css": ".scenario-disclaimer"
+   },
+   "props": {
+    "borderTopWidth": "exact",
+    "borderTopColor": "exact",
+    "borderRadius": "radius",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "alignSelf": "exact",
+    "columnGap": "grid",
+    "backgroundColor": "exact"
+   }
+  },
+  {
+   "id": "G-01",
+   "group": "G",
+   "name": "footer",
+   "frames": [
+    "ready",
+    "debug"
+   ],
+   "p": {
+    "css": "footer"
+   },
+   "w": {
+    "css": ".debug-footer"
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "borderRadius": "radius",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "rowGap": "grid",
+    "display": "exact",
+    "flexDirection": "exact"
+   }
+  },
+  {
+   "id": "G-02a",
+   "group": "G",
+   "name": "toggle row",
+   "frames": [
+    "ready",
+    "debug"
+   ],
+   "p": {
+    "css": "footer > div:first-child"
+   },
+   "w": {
+    "css": ".debug-top"
+   },
+   "props": {
+    "display": "exact",
+    "flexWrap": "exact",
+    "justifyContent": "exact",
+    "columnGap": "grid",
+    "alignItems": "exact"
+   }
+  },
+  {
+   "id": "G-02b",
+   "group": "G",
+   "name": "toggle",
+   "frames": [
+    "ready",
+    "debug"
+   ],
+   "p": {
+    "css": "footer button"
+   },
+   "w": {
+    "css": ".debug-toggle"
+   },
+   "props": {
+    "fontSize": "exact",
+    "letterSpacing": "ls",
+    "textTransform": "exact",
+    "color": "exact",
+    "columnGap": "grid",
+    "paddingTop": "grid",
+    "paddingLeft": "grid",
+    "borderTopWidth": "exact",
+    "backgroundColor": "exact"
+   }
+  },
+  {
+   "id": "G-02c",
+   "group": "G",
+   "name": "toggle state text",
+   "frames": [
+    "ready",
+    "debug"
+   ],
+   "p": {
+    "css": "footer button > span:last-child"
+   },
+   "w": {
+    "css": ".debug-state"
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "fontStyle": "exact",
+    "letterSpacing": "ls",
+    "textTransform": "exact",
+    "color": "exact|A-02"
+   }
+  },
+  {
+   "id": "G-02d",
+   "group": "G",
+   "name": "footer disclaimer",
+   "frames": [
+    "ready",
+    "debug"
+   ],
+   "p": {
+    "css": "footer > div:first-child > span"
+   },
+   "w": {
+    "css": ".debug-disclaimer"
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact"
+   }
+  },
+  {
+   "id": "G-03",
+   "group": "G",
+   "name": "header row",
+   "frames": [
+    "debug"
+   ],
+   "p": {
+    "css": "footer div[style*=\"200px 1fr\"]",
+    "nth": 0
+   },
+   "w": {
+    "css": ".debug-head"
+   },
+   "props": {
+    "display": "exact",
+    "gridTemplateColumns": "grid",
+    "columnGap": "grid",
+    "fontSize": "exact",
+    "letterSpacing": "ls",
+    "textTransform": "exact",
+    "color": "exact|A-02",
+    "paddingLeft": "grid"
+   }
+  },
+  {
+   "id": "G-04a",
+   "group": "G",
+   "name": "event row",
+   "frames": [
+    "debug"
+   ],
+   "p": {
+    "css": "footer div[style*=\"border-radius: 999px\"][style*=\"200px 1fr\"]",
+    "nth": 0
+   },
+   "w": {
+    "css": ".debug-row",
+    "nth": 0
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "borderRadius": "radius|A-12",
+    "gridTemplateColumns": "grid",
+    "columnGap": "grid",
+    "paddingLeft": "grid",
+    "paddingRight": "grid",
+    "fontSize": "exact",
+    "height": "text|A-12"
+   }
+  },
+  {
+   "id": "G-04b",
+   "group": "G",
+   "name": "event name",
+   "frames": [
+    "debug"
+   ],
+   "p": {
+    "css": "footer div[style*=\"border-radius: 999px\"][style*=\"200px 1fr\"] > span:nth-child(1)",
+    "nth": 0
+   },
+   "w": {
+    "css": ".debug-name",
+    "nth": 0
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontFamily": "exact"
+   }
+  },
+  {
+   "id": "G-04c",
+   "group": "G",
+   "name": "event track",
+   "frames": [
+    "debug"
+   ],
+   "p": {
+    "css": "footer div[style*=\"height: 14px\"]",
+    "nth": 0
+   },
+   "w": {
+    "css": ".tl-track",
+    "nth": 0
+   },
+   "props": {
+    "height": "fixed",
+    "borderRadius": "radius",
+    "backgroundColor": "exact"
+   }
+  },
+  {
+   "id": "G-05",
+   "group": "G",
+   "name": "summary line",
+   "frames": [
+    "debug"
+   ],
+   "p": {
+    "css": "footer div[style*=\"padding: 4px 16px\"]"
+   },
+   "w": {
+    "css": ".debug-summary"
+   },
+   "props": {
+    "fontSize": "exact",
+    "color": "exact",
+    "paddingLeft": "grid"
+   }
+  },
+  {
+   "id": "X-01a",
+   "group": "X",
+   "name": "403 view",
+   "frames": [
+    "negado"
+   ],
+   "p": {
+    "css": "section[role=alert]"
+   },
+   "w": {
+    "css": ".access-view"
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "borderRadius": "radius",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "display": "exact",
+    "flexDirection": "exact",
+    "alignItems": "exact",
+    "rowGap": "grid",
+    "textAlign": "exact"
+   }
+  },
+  {
+   "id": "X-01b",
+   "group": "X",
+   "name": "403 code",
+   "frames": [
+    "negado"
+   ],
+   "p": {
+    "css": "section[role=alert] > div"
+   },
+   "w": {
+    "css": ".giant-403"
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "fontStyle": "exact",
+    "letterSpacing": "ls",
+    "lineHeight": "exact",
+    "color": "exact"
+   }
+  },
+  {
+   "id": "X-01c",
+   "group": "X",
+   "name": "403 title",
+   "frames": [
+    "negado"
+   ],
+   "p": {
+    "css": "section[role=alert] h2"
+   },
+   "w": {
+    "css": ".access-title"
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "color": "exact"
+   }
+  },
+  {
+   "id": "X-01d",
+   "group": "X",
+   "name": "403 title last word",
+   "frames": [
+    "negado"
+   ],
+   "p": {
+    "css": "section[role=alert] h2 span"
+   },
+   "w": {
+    "css": ".access-title .hl"
+   },
+   "props": {
+    "fontSize": "exact",
+    "color": "exact|A-01"
+   }
+  },
+  {
+   "id": "X-01e",
+   "group": "X",
+   "name": "403 paragraph",
+   "frames": [
+    "negado"
+   ],
+   "p": {
+    "css": "section[role=alert] p"
+   },
+   "w": {
+    "css": ".access-text"
+   },
+   "props": {
+    "fontSize": "exact",
+    "lineHeight": "exact",
+    "maxWidth": "fixed"
+   }
+  },
+  {
+   "id": "X-01f",
+   "group": "X",
+   "name": "403 pill",
+   "frames": [
+    "negado"
+   ],
+   "p": {
+    "css": "section[role=alert] > span"
+   },
+   "w": {
+    "css": ".access-pill"
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "borderRadius": "radius",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "fontSize": "exact",
+    "columnGap": "grid"
+   }
+  },
+  {
+   "id": "X-01g",
+   "group": "X",
+   "name": "403 panel grid not rendered",
+   "frames": [
+    "negado"
+   ],
+   "countOnly": true,
+   "p": {
+    "css": "main"
+   },
+   "w": {
+    "css": ".layout"
+   },
+   "props": {
+    "count": "exact"
+   }
+  },
+  {
+   "id": "X-02a",
+   "group": "X",
+   "name": "error banner",
+   "frames": [
+    "erro",
+    "timeout"
+   ],
+   "p": {
+    "css": "div[role=alert]"
+   },
+   "w": {
+    "css": ".error-banner"
+   },
+   "props": {
+    "backgroundColor": "exact",
+    "color": "exact",
+    "borderRadius": "radius",
+    "paddingTop": "grid",
+    "paddingRight": "grid",
+    "paddingBottom": "grid",
+    "paddingLeft": "grid",
+    "display": "exact",
+    "flexWrap": "exact",
+    "justifyContent": "exact",
+    "columnGap": "grid",
+    "alignItems": "exact"
+   }
+  },
+  {
+   "id": "X-02b",
+   "group": "X",
+   "name": "error disc",
+   "frames": [
+    "erro",
+    "timeout"
+   ],
+   "p": {
+    "css": "div[role=alert] span",
+    "nth": 0
+   },
+   "w": {
+    "css": ".error-disc"
+   },
+   "props": {
+    "width": "fixed",
+    "height": "fixed",
+    "borderRadius": "radius",
+    "backgroundColor": "exact",
+    "fontSize": "exact",
+    "fontWeight": "exact"
+   }
+  },
+  {
+   "id": "X-02c",
+   "group": "X",
+   "name": "error title",
+   "frames": [
+    "erro",
+    "timeout"
+   ],
+   "p": {
+    "css": "div[role=alert] span[style*=\"font-size: 17px\"]"
+   },
+   "w": {
+    "css": ".error-title-text"
+   },
+   "props": {
+    "fontSize": "exact",
+    "fontWeight": "exact"
+   }
+  },
+  {
+   "id": "X-02d",
+   "group": "X",
+   "name": "error message",
+   "frames": [
+    "erro",
+    "timeout"
+   ],
+   "p": {
+    "css": "div[role=alert] span[style*=\"font-size: 14px\"]",
+    "nth": 0
+   },
+   "w": {
+    "css": ".error-message"
+   },
+   "props": {
+    "fontSize": "exact",
+    "color": "exact"
+   }
+  },
+  {
+   "id": "X-02e",
+   "group": "X",
+   "name": "copy trace pill",
+   "frames": [
+    "erro"
+   ],
+   "p": {
+    "css": "div[role=alert] button",
+    "nth": 0
+   },
+   "w": {
+    "css": ".error-banner .copy-trace"
+   },
+   "props": {
+    "height": "fixed",
+    "borderRadius": "radius",
+    "borderTopWidth": "exact",
+    "borderTopColor": "exact",
+    "paddingLeft": "grid",
+    "paddingRight": "grid",
+    "fontSize": "exact",
+    "backgroundColor": "exact"
+   }
+  },
+  {
+   "id": "X-02f",
+   "group": "X",
+   "name": "retry",
+   "frames": [
+    "erro"
+   ],
+   "p": {
+    "css": "div[role=alert] button",
+    "nth": 1
+   },
+   "w": {
+    "css": ".error-banner .retry"
+   },
+   "props": {
+    "height": "fixed",
+    "borderRadius": "radius",
+    "paddingLeft": "grid",
+    "paddingRight": "grid",
+    "fontSize": "exact",
+    "fontWeight": "exact",
+    "backgroundColor": "exact",
+    "color": "exact"
+   }
+  },
+  {
+   "id": "X-03a",
+   "group": "X",
+   "name": "readiness skeleton bar",
+   "frames": [
+    "carregando"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Prontidão\"] [aria-busy] > div",
+    "nth": 0
+   },
+   "w": {
+    "css": "[data-testid=readiness] .sk",
+    "nth": 0
+   },
+   "props": {
+    "height": "fixed",
+    "borderRadius": "radius",
+    "backgroundColor": "exact",
+    "animationName": "exact",
+    "animationDuration": "exact",
+    "animationTimingFunction": "exact"
+   }
+  },
+  {
+   "id": "X-03b",
+   "group": "X",
+   "name": "readiness skeleton line",
+   "frames": [
+    "carregando"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Prontidão\"] [aria-busy] > div",
+    "nth": 1
+   },
+   "w": {
+    "css": "[data-testid=readiness] .sk",
+    "nth": 1
+   },
+   "props": {
+    "height": "fixed",
+    "borderRadius": "radius"
+   }
+  },
+  {
+   "id": "X-03c",
+   "group": "X",
+   "name": "readiness skeleton stack",
+   "frames": [
+    "carregando"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Prontidão\"] [aria-busy]"
+   },
+   "w": {
+    "css": "[data-testid=readiness] .sk-stack"
+   },
+   "props": {
+    "rowGap": "grid",
+    "display": "exact",
+    "flexDirection": "exact"
+   }
+  },
+  {
+   "id": "X-03d",
+   "group": "X",
+   "name": "evidence skeleton card",
+   "frames": [
+    "carregando"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Contexto e evidências\"] [aria-busy] > div",
+    "nth": 0
+   },
+   "w": {
+    "css": "[data-testid=evidence] .sk",
+    "nth": 0
+   },
+   "props": {
+    "height": "fixed",
+    "borderRadius": "radius",
+    "backgroundColor": "exact"
+   }
+  },
+  {
+   "id": "X-03e",
+   "group": "X",
+   "name": "evidence skeleton wide",
+   "frames": [
+    "carregando"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Contexto e evidências\"] > div[style*=\"height: 72px\"]"
+   },
+   "w": {
+    "css": "[data-testid=evidence] .sk-wide"
+   },
+   "props": {
+    "height": "fixed",
+    "borderRadius": "radius"
+   }
+  },
+  {
+   "id": "X-03f",
+   "group": "X",
+   "name": "scenarios skeleton",
+   "frames": [
+    "carregando"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Cenários de simulação\"] > div[style*=\"height: 300px\"]",
+    "nth": 0
+   },
+   "w": {
+    "css": "[data-testid=scenarios] .sk",
+    "nth": 0
+   },
+   "props": {
+    "height": "fixed",
+    "borderRadius": "radius",
+    "backgroundColor": "exact"
+   }
+  },
+  {
+   "id": "X-04",
+   "group": "X",
+   "name": "idle text",
+   "frames": [
+    "vazio"
+   ],
+   "p": {
+    "css": "section[aria-label=\"Contexto e evidências\"] > p"
+   },
+   "w": {
+    "css": "[data-testid=evidence] .idle"
+   },
+   "props": {
+    "fontSize": "exact",
+    "lineHeight": "exact",
+    "color": "exact"
+   }
+  }
+ ]
+}
