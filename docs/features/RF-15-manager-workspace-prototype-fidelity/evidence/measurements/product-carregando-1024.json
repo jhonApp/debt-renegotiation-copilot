@@ -1,0 +1,103 @@
+{
+ "side": "product",
+ "frame": "carregando",
+ "width": 1024,
+ "rows": {
+  "C-07": {
+   "found": true,
+   "count": 1,
+   "x": 192.98,
+   "y": 578.8,
+   "width": 12.02,
+   "height": 12.02,
+   "gapNext": null,
+   "cs": {
+    "fontSize": 15,
+    "fontWeight": 500,
+    "fontStyle": "normal",
+    "letterSpacing": 0,
+    "lineHeight": 21.75,
+    "textTransform": "none",
+    "textAlign": "center",
+    "color": "43,42,40,1",
+    "backgroundColor": "0,0,0,0",
+    "backgroundImage": "none",
+    "backgroundSize": "auto",
+    "fontFamily": "Hanken Grotesk",
+    "marginTop": 0,
+    "marginBottom": 0,
+    "marginLeft": 0,
+    "paddingTop": 0,
+    "paddingRight": 0,
+    "paddingBottom": 0,
+    "paddingLeft": 0,
+    "borderTopWidth": 2,
+    "borderBottomWidth": 2,
+    "borderTopColor": "0,0,0,0",
+    "borderBottomColor": "43,42,40,1",
+    "borderRightColor": "43,42,40,1",
+    "borderRadius": [
+     6.01,
+     6.01,
+     6.01,
+     6.01
+    ],
+    "display": "block",
+    "flexDirection": "row",
+    "flexWrap": "nowrap",
+    "flexGrow": 0,
+    "alignItems": "normal",
+    "alignSelf": "auto",
+    "justifyContent": "normal",
+    "columnGap": 0,
+    "rowGap": 0,
+    "gridTemplateColumns": null,
+    "minWidth": null,
+    "maxWidth": null,
+    "opacity": 1,
+    "resize": "none",
+    "appearance": "none",
+    "accentColor": "auto",
+    "boxSizing": "border-box",
+    "animationName": "spin",
+    "animationDuration": "0.8s",
+    "animationTimingFunction": "linear",
+    "_w": 12,
+    "_h": 12
+   }
+  },
+  "X-03a": {
+   "found": false,
+   "count": 0
+  },
+  "X-03b": {
+   "found": false,
+   "count": 0
+  },
+  "X-03c": {
+   "found": false,
+   "count": 0
+  },
+  "X-03d": {
+   "found": false,
+   "count": 0
+  },
+  "X-03e": {
+   "found": false,
+   "count": 0
+  },
+  "X-03f": {
+   "found": false,
+   "count": 0
+  }
+ },
+ "text": "Valores fictícios, não são ofertas\nAutenticação simulada (POC): não é login real\nCopiloto de renegociação\nManager\nWorkspace\nGerente\nCliente\nAS\nNova conversa\nAPI disponível · Base de conhecimento pronta\nConversa\nVocê:\nQuero diminuir a parcela, consigo pagar 1200 por mes.\nMensagem\n0/4000\nEnviando\nRevisão humana\nDecisão do gerente: a IA não decide. Nada é contratado.\nEscolha um cenário\nA escolha de cenário aparece quando a simulação for bem-sucedida.\nNenhum\nObservação\n0/500\nRegistrar decisão do gerente\nDecisões registradas\nNenhuma decisão registrada.\nProntidão\nContexto e evidências\nTópicos de investigação\nCenários de simulação\nDepuração\nDepuração\nA depuração está desligada.",
+ "orangeText": [],
+ "docW": 1024,
+ "winW": 1024,
+ "external": [],
+ "consoleErrors": [
+  "Failed to load resource: net::ERR_UNSAFE_PORT",
+  "api error: NETWORK"
+ ]
+}

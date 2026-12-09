@@ -1,0 +1,105 @@
+{
+ "side": "product",
+ "frame": "negado",
+ "width": 1024,
+ "rows": {
+  "X-01a": {
+   "found": false,
+   "count": 0
+  },
+  "X-01b": {
+   "found": true,
+   "count": 1,
+   "x": 64,
+   "y": 324.38,
+   "width": 201.61,
+   "height": 120,
+   "gapNext": -95,
+   "cs": {
+    "fontSize": 120,
+    "fontWeight": 300,
+    "fontStyle": "italic",
+    "letterSpacing": 0,
+    "lineHeight": 120,
+    "textTransform": "none",
+    "textAlign": "start",
+    "color": "217,214,210,1",
+    "backgroundColor": "0,0,0,0",
+    "backgroundImage": "none",
+    "backgroundSize": "auto",
+    "fontFamily": "Hanken Grotesk",
+    "marginTop": 0,
+    "marginBottom": 0,
+    "marginLeft": 0,
+    "paddingTop": 0,
+    "paddingRight": 0,
+    "paddingBottom": 0,
+    "paddingLeft": 0,
+    "borderTopWidth": 0,
+    "borderBottomWidth": 0,
+    "borderTopColor": "217,214,210,1",
+    "borderBottomColor": "217,214,210,1",
+    "borderRightColor": "217,214,210,1",
+    "borderRadius": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "display": "block",
+    "flexDirection": "row",
+    "flexWrap": "nowrap",
+    "flexGrow": 0,
+    "alignItems": "normal",
+    "alignSelf": "auto",
+    "justifyContent": "normal",
+    "columnGap": 0,
+    "rowGap": 0,
+    "gridTemplateColumns": null,
+    "minWidth": null,
+    "maxWidth": null,
+    "opacity": 1,
+    "resize": "none",
+    "appearance": "none",
+    "accentColor": "auto",
+    "boxSizing": "border-box",
+    "animationName": "none",
+    "animationDuration": "0s",
+    "animationTimingFunction": "ease",
+    "_w": 201.61,
+    "_h": 120
+   }
+  },
+  "X-01c": {
+   "found": false,
+   "count": 0
+  },
+  "X-01d": {
+   "found": false,
+   "count": 0
+  },
+  "X-01e": {
+   "found": false,
+   "count": 0
+  },
+  "X-01f": {
+   "found": false,
+   "count": 0
+  },
+  "X-01g": {
+   "found": true,
+   "count": 1
+  }
+ },
+ "text": "Valores fictícios, não são ofertas\nAutenticação simulada (POC): não é login real\nCopiloto de renegociação\nManager\nWorkspace\nGerente\nCliente\nAS\nNova conversa\nAPI disponível · Base de conhecimento pronta\n403\nEste gerente não tem acesso a este cliente.\nCódigo de rastreio:\n18227307cc3646efad0e591fecc35f61\ncopiar\nConversa\nVocê:\nQuero diminuir a parcela, consigo pagar 1200 por mes.\nMensagem\n0/4000\nEnviar\nRevisão humana\nDecisão do gerente: a IA não decide. Nada é contratado.\nEscolha um cenário\nA escolha de cenário aparece quando a simulação for bem-sucedida.\nNenhum\nObservação\n0/500\nRegistrar decisão do gerente\nDecisões registradas\nNenhuma decisão registrada.\nProntidão\nA prontidão aparece depois da primeira mensagem.\nContexto e evidências\nSem evidências ainda.\nTópicos de investigação\nNenhum tópico no momento.\nCenários de simulação\nValores fictícios, não são ofertas\nOs cenários aparecem quando o caso estiver pronto.\nDepuração\nDepuração\nA depuração está desligada.",
+ "orangeText": [],
+ "docW": 1024,
+ "winW": 1024,
+ "external": [],
+ "consoleErrors": [
+  "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+  "api error: NOT_AUTHORIZED",
+  "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+  "api error: NOT_AUTHORIZED"
+ ]
+}

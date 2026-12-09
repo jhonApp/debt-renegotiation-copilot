@@ -1,0 +1,91 @@
+{
+ "side": "product",
+ "frame": "timeout",
+ "width": 1024,
+ "rows": {
+  "X-02a": {
+   "found": true,
+   "count": 1,
+   "x": 24,
+   "y": 292.38,
+   "width": 976,
+   "height": 106,
+   "gapNext": 24,
+   "cs": {
+    "fontSize": 15,
+    "fontWeight": 400,
+    "fontStyle": "normal",
+    "letterSpacing": 0,
+    "lineHeight": 21.75,
+    "textTransform": "none",
+    "textAlign": "start",
+    "color": "255,255,255,1",
+    "backgroundColor": "43,42,40,1",
+    "backgroundImage": "none",
+    "backgroundSize": "auto",
+    "fontFamily": "Hanken Grotesk",
+    "marginTop": 0,
+    "marginBottom": 24,
+    "marginLeft": 0,
+    "paddingTop": 16,
+    "paddingRight": 24,
+    "paddingBottom": 16,
+    "paddingLeft": 24,
+    "borderTopWidth": 0,
+    "borderBottomWidth": 0,
+    "borderTopColor": "255,255,255,1",
+    "borderBottomColor": "255,255,255,1",
+    "borderRightColor": "255,255,255,1",
+    "borderRadius": [
+     24,
+     24,
+     24,
+     24
+    ],
+    "display": "flex",
+    "flexDirection": "row",
+    "flexWrap": "nowrap",
+    "flexGrow": 0,
+    "alignItems": "center",
+    "alignSelf": "auto",
+    "justifyContent": "normal",
+    "columnGap": 24,
+    "rowGap": 24,
+    "gridTemplateColumns": null,
+    "minWidth": 0,
+    "maxWidth": null,
+    "opacity": 1,
+    "resize": "none",
+    "appearance": "none",
+    "accentColor": "auto",
+    "boxSizing": "border-box",
+    "animationName": "none",
+    "animationDuration": "0s",
+    "animationTimingFunction": "ease",
+    "_w": 976,
+    "_h": 106
+   }
+  },
+  "X-02b": {
+   "found": false,
+   "count": 0
+  },
+  "X-02c": {
+   "found": false,
+   "count": 0
+  },
+  "X-02d": {
+   "found": false,
+   "count": 0
+  }
+ },
+ "text": "Valores fictícios, não são ofertas\nAutenticação simulada (POC): não é login real\nCopiloto de renegociação\nManager\nWorkspace\nGerente\nCliente\nAS\nNova conversa\nAPI disponível · Base de conhecimento pronta\nA API demorou demais para responder.\nTentar novamente\nConversa\nVocê:\nQuero diminuir a parcela, consigo pagar 1200 por mes.\nMensagem\n0/4000\nEnviar\nRevisão humana\nDecisão do gerente: a IA não decide. Nada é contratado.\nEscolha um cenário\nA escolha de cenário aparece quando a simulação for bem-sucedida.\nNenhum\nObservação\n0/500\nRegistrar decisão do gerente\nDecisões registradas\nNenhuma decisão registrada.\nProntidão\nA prontidão aparece depois da primeira mensagem.\nContexto e evidências\nSem evidências ainda.\nTópicos de investigação\nNenhum tópico no momento.\nCenários de simulação\nValores fictícios, não são ofertas\nOs cenários aparecem quando o caso estiver pronto.\nDepuração\nDepuração\nA depuração está desligada.",
+ "orangeText": [],
+ "docW": 1024,
+ "winW": 1024,
+ "external": [],
+ "consoleErrors": [
+  "api error: TIMEOUT",
+  "api error: TIMEOUT"
+ ]
+}

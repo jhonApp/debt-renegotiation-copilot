@@ -1,0 +1,16 @@
+# RF-15 harness run notes
+
+Run: 2026-12-09, `playwright-cli` headless Chromium, session `rf15-impl`. Prototype served with `python -m http.server 8123 --bind 127.0.0.1` from `docs/design/manager-workspace` (React 18.3.1 and Babel from unpkg, fonts from Google Fonts). Product: `VITE_API_BASE_URL=http://127.0.0.1:9 npm run build`, then `vite preview` on 127.0.0.1:5175 (5174 belongs to the owner's compose project and was never touched). The API is answered by `page.route` from `web/src/test/fixtures/*.json`; no database, API, model, key or compose project is used.
+
+How to rerun (from the repository root, servers up, session open): `node scripts/fidelity/run.mjs all` (or `measure-prototype`, `measure-product`, `side-by-side`, `compare`, with `--frames a,b`, `--baseline`, `--session`, `--proto-port`, `--product-port`). The measuring scripts return JSON as the `playwright-cli run-code` result (run-code scripts cannot write files), and `run.mjs` stores it under `measurements/`.
+
+Frames: the nine tabs at 1440 and 1024 plus `conflito` (prototype toggle on READY; product: stub with one blocking conflict), `digitando` (message typed, enabled "Enviar") and `cabecalho-1024` (longest seeded names; the free-manager row is measured after choosing "Outro"). The prototype runs at viewports 1600 and 1100 and the product at 1440 and 1024; every box is measured relative to the card.
+
+Stubs derived at run time from `scenario1_ready` (not recorded fixtures, no new fixture file): two hypotheses (`["msg-1"]`, `["msg-1","doc-002"]`) in `ready`, and in `conflito` one blocking conflict on `declared_monthly_income` with sources `conversation:msg-1` and `mcp`.
+
+The `timeout` frame uses `page.clock.install()` and `page.clock.runFor(60000)`, so the real 60 s abort path of the client runs without a real wait.
+
+Notes on the method:
+- The prototype runtime rewrites inline styles with a space after `:` and `;`, so the prototype selectors in the map use that form.
+- Raw-code scan: text of every visible element of the product, grouped per element (React splits `(PASS)` into several text nodes); the debug footer is excluded because debug rows show real event data as text (A-12).
+- Shots in `shots/` are the raw full-page captures; they are not committed. The side-by-side images are (prototype left, product right).
