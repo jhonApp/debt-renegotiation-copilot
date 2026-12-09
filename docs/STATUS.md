@@ -18,7 +18,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-11 | Manager Workspace | 4 | RF-09 | yes | 4/4 | 19/19 | passed | success | 2026-12-09 cf7335e |
 | RF-12 | Evals | 4 | RF-06, RF-07 | yes | 4/4 | 13/13 | passed | success | 2026-12-08 aa04f0b |
 | RF-13 | Manager Workspace visual redesign | 5 | RF-11 | yes | 0/3 | 0/14 | n/a | spec ready | none |
-| RF-14 | Evals sync to Langfuse (optional) | 5 | RF-10, RF-12 | yes | 3/3 | 7/9 | pending | implemented | 2026-12-09 188f1a2 |
+| RF-14 | Evals sync to Langfuse (optional) | 5 | RF-10, RF-12 | yes | 3/3 | 7/9 | pending | needs human | 2026-12-09 6153952 |
 
 ## Criteria
 
@@ -218,7 +218,7 @@ Last run: 2026-12-09, commit 2898064 (verify-feature cycle 4 of 4)
 Verified: ruff and mypy --strict clean, api/tests 541 passed and 4 skipped (live tier; needs MCP_SERVER_URL for the running stack), ../tests 11 passed with the stack smoke test not run (soft-fail: the owner acceptance reached this session only as a relayed message, which does not count; the owner must state it directly or run the smoke). Live evidence on 204e8e1 accepted (only docs changed since); langfuse>=5 pin and docs recommendations resolved; gate hashes match the approval record. Details: docs/features/RF-10-observability-adapters/evaluation.md Closed 2026-12-09 by the owner (typed in chat: "marque o RF-10 como success com base no CI"): the stack smoke ran green in the PR #30 `stack` CI check (3m12s), so the soft-fail is resolved.
 
 ### RF-14. Evals sync to Langfuse (optional)
-Last run: 2026-12-09, commit 188f1a2
+Last run: 2026-12-09, commit 6153952 (verify-feature cycle 1: needs human; details in docs/features/RF-14-evals-langfuse-sync/evaluation.md)
 - ✓ AC-1 flag off: byte-identical to RF-12, no langfuse import, committed baseline untouched (test_eval_langfuse_cli.py::test_flag_off_identical_to_rf12, ::test_flag_off_never_imports_langfuse, ::test_committed_baseline_untouched)
 - ✓ AC-2 package missing: exit 2 before any suite, install hint (::test_flag_on_package_missing_exits_2)
 - ✓ AC-3 missing key, bad host or bad flag value: exit 2, names the variable only (::test_flag_on_missing_keys_or_bad_host_exits_2)
