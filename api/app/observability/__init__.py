@@ -15,10 +15,12 @@ from app.observability.trace_context import (
     reset_trace_context,
     set_trace_context,
 )
+from app.observability.turn_bag import TurnBag, current_turn_bag, note_step
 
 __all__ = [
     "FORBIDDEN_KEYS", "MAX_RUNS", "CompositeObserver", "Event", "EventContext", "InMemoryRunStore",
-    "JsonLinesObserver", "NullObserver", "Observer", "build_observer", "compute_metrics",
+    "JsonLinesObserver", "NullObserver", "Observer", "TurnBag", "build_observer",
+    "compute_metrics", "current_turn_bag", "note_step",
     "make_event", "otel_trace_id", "pseudonym", "reset_trace_context", "set_trace_context",
     "shutdown_adapters", "timed_step", "wrap_llm",
 ]

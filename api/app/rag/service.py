@@ -13,7 +13,7 @@ import time
 from typing import Any
 
 from app.errors import AppError, ErrorCode
-from app.observability import EventContext, NullObserver, Observer, make_event
+from app.observability import EventContext, NullObserver, Observer, make_event, note_step
 from app.rag.embedding import EmbeddingProvider, checked_vectors
 from app.rag.models import SearchResult
 from app.rag.repository import KnowledgeRepository
@@ -40,6 +40,7 @@ class RagService:
         """Top-K chunks visible to `customer_id` (own and institutional). Empty is not an error."""
         event_ctx = dataclasses.replace(ctx, customer_id=customer_id)
         start = time.perf_counter()
+        note_step("rag.search", query, None)  # step-level tracing: query text, payloads only
 
         def emit(status: str, error_code: str | None = None, **data: Any) -> None:
             self._observer.emit(

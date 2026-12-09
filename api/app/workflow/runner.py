@@ -10,17 +10,25 @@ from app.decision import route_for
 from app.observability import (
     EventContext,
     Observer,
+    TurnBag,
+    current_turn_bag,
     make_event,
     reset_trace_context,
     set_trace_context,
 )
+from app.observability.turn_bag import reset_turn_bag, set_turn_bag
 from app.workflow.state import GraphState
 
 
 class WorkflowRunner:
-    def __init__(self, graph: Any, observer: Observer) -> None:
+    def __init__(
+        self, graph: Any, observer: Observer, *, trace_turns: bool = False,
+        trace_payloads: bool = False,
+    ) -> None:
         self._graph = graph
         self._observer = observer
+        self._trace_turns = trace_turns  # Langfuse step-level tracing (ADR-019)
+        self._trace_payloads = trace_payloads
 
     async def run(
         self, manager_id: str, trace_id: str, request: MessageRequest
@@ -31,10 +39,20 @@ class WorkflowRunner:
             customer_id=request.customer_id,
         )
         token = set_trace_context(ctx)  # the optional adapters correlate the model call with it
+        bag_token = set_turn_bag(self._new_bag(trace_id, request)) if self._trace_turns else None
         try:
             return await self._run(ctx, manager_id, trace_id, request)
         finally:
+            if bag_token is not None:
+                reset_turn_bag(bag_token)
             reset_trace_context(token)
+
+    def _new_bag(self, trace_id: str, request: MessageRequest) -> TurnBag:
+        return TurnBag(
+            trace_id=trace_id, include_payloads=self._trace_payloads,
+            message_chars=len(request.message),
+            manager_message=request.message if self._trace_payloads else None,
+        )
 
     async def _run(
         self, ctx: EventContext, manager_id: str, trace_id: str, request: MessageRequest
@@ -53,6 +71,9 @@ class WorkflowRunner:
                 )
             )
             raise
+        bag = current_turn_bag()
+        if bag is not None:
+            bag.response = response  # read by the trace builder at `run.end`
         simulation = response.simulation
         self._observer.emit(
             make_event(
