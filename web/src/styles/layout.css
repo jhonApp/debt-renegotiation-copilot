@@ -1,0 +1,10 @@
+/* Tablet 1024 (default): two columns, scenarios on the full row below. Desktop 1440 from 1200px: three columns. */
+.layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--gap); align-items: start; }
+.col-left, .col-centre, .col-right { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
+.col-right { grid-column: 1 / -1; }
+.footer { margin-top: var(--gap); }
+
+@media (min-width: 1200px) {
+  .layout { grid-template-columns: 360px minmax(0, 1fr) 400px; }
+  .col-right { grid-column: auto; }
+}

@@ -2,7 +2,9 @@ import { useState } from "react";
 import { CUSTOMERS, MANAGERS } from "../config/demo";
 import { copy } from "../copy/pt-BR";
 import { useHealth } from "../hooks/useHealth";
+import { initials } from "../lib/visuals";
 import { useSession } from "../state/SessionContext";
+import { Icon } from "./ui/Icon";
 
 const OTHER = "__other__";
 
@@ -28,9 +30,20 @@ export function Header() {
     setInvalid(!ok);
   };
 
+  const customerName = CUSTOMERS.find((c) => c.id === state.customerId)?.name ?? "";
+  const words = copy.appTitle.split(" ");
+  const lastWord = words.pop();
+
   return (
     <header className="header">
-      <h1>{copy.appTitle}</h1>
+      <div className="title-block">
+        <p className="kicker">
+          <Icon name="sparkle" size={18} /> {copy.kicker}
+        </p>
+        <h1>
+          {words.join(" ")} <span className="hl">{lastWord}</span>
+        </h1>
+      </div>
       <div className="controls">
         <label>
           {copy.manager}
@@ -74,7 +87,11 @@ export function Header() {
             ))}
           </select>
         </label>
-        <button type="button" onClick={actions.newConversation}>
+        <span className="avatar" aria-hidden="true" title={customerName} data-testid="avatar">
+          {initials(customerName)}
+        </span>
+        <button type="button" className="new-conversation" onClick={actions.newConversation}>
+          <Icon name="plus" size={16} />
           {copy.newConversation}
         </button>
       </div>

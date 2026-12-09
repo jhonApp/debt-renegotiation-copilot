@@ -1,8 +1,11 @@
 import { DISCLAIMER, copy } from "../copy/pt-BR";
-import { formatCents } from "../lib/money";
+import { formatCents, formatCentsParts } from "../lib/money";
+import { capacityScale } from "../lib/visuals";
 import { latestRun } from "../state/reducer";
 import { useSession } from "../state/SessionContext";
 import { Panel } from "./Panel";
+import { Icon } from "./ui/Icon";
+import { CapacityBar } from "./ui/CapacityBar";
 
 /** Simulation scenarios. Numbers are shown only when the simulation succeeded; none is hidden. */
 export function ScenariosPanel() {
@@ -16,6 +19,8 @@ export function ScenariosPanel() {
   } else if (simulation === null) {
     body = <p className="empty">{copy.scenarios.notSimulated}</p>;
   } else if (simulation.status === "SUCCESS") {
+    // One scale for every card of this response (ADR-017); geometry only, never shown or used to decide.
+    const scale = capacityScale(simulation.scenarios, simulation.monthly_capacity_cents);
     body = (
       <>
         <ul className="scenario-list">
@@ -25,8 +30,15 @@ export function ScenariosPanel() {
               <span>
                 {copy.scenarios.term}: {copy.scenarios.months(s.term_months)}
               </span>
-              <span>
-                {copy.scenarios.installment}: {formatCents(s.installment_cents)}
+              <span className="installment">
+                <span className="sr-only">
+                  {copy.scenarios.installment}: {formatCents(s.installment_cents)}
+                </span>
+                <span className="installment-value" aria-hidden="true">
+                  <span className="installment-symbol">{formatCentsParts(s.installment_cents).symbol}</span>
+                  {formatCentsParts(s.installment_cents).number}
+                </span>
+                <span className="meta" aria-hidden="true">{copy.scenarios.installment}</span>
               </span>
               <span>
                 {copy.scenarios.charges}: {formatCents(s.charges_cents)}
@@ -34,7 +46,13 @@ export function ScenariosPanel() {
               <span>
                 {copy.scenarios.total}: {formatCents(s.total_cents)}
               </span>
+              <CapacityBar
+                installmentCents={s.installment_cents}
+                capacityCents={simulation.monthly_capacity_cents}
+                scale={scale}
+              />
               <span className={s.fits_capacity ? "badge badge-fits" : "badge badge-nofit"}>
+                <Icon name={s.fits_capacity ? "check" : "x"} size={12} />
                 {s.fits_capacity ? copy.scenarios.fits : copy.scenarios.notFits}
               </span>
             </li>

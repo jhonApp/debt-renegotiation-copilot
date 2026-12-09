@@ -1,0 +1,1268 @@
+[
+ {
+  "k": "V1",
+  "v": {
+   "disclaimer": true,
+   "auth": true,
+   "manager": "Gerente Exemplo Um",
+   "customer": "Ana Exemplo Souza",
+   "h1": "Manager Workspace"
+  }
+ },
+ {
+  "k": "V2",
+  "v": {
+   "loaded": [
+    "Hanken Grotesk normal",
+    "Hanken Grotesk italic"
+   ],
+   "ffBody": "\"Hanken Grotesk\", system-ui, \"Segoe UI\", Roboto, sans-serif",
+   "check": true,
+   "checkItalic": true
+  }
+ },
+ {
+  "k": "V2-fontResponses",
+  "v": [
+   "HankenGrotesk-Variable.woff2 304",
+   "HankenGroteskItalic-Variable.woff2 304"
+  ]
+ },
+ {
+  "k": "V3",
+  "v": {
+   "tok": {
+    "orange": "#ff6a13",
+    "offwhite": "#eee9e1",
+    "graphite": "#2b2a28",
+    "lightGrey": "#d9d6d2",
+    "blue": "#2b3fff",
+    "rPanel": "32px",
+    "rPill": "999px",
+    "muted": "#5a524b"
+   },
+   "panelRadius": "32px",
+   "panelBg": "rgb(238, 233, 225)",
+   "h2": "uppercase 2.2px 11px",
+   "sendBg": "rgb(217, 214, 210)",
+   "sendColor": "rgb(43, 42, 40)",
+   "h1Size": "44px 300",
+   "bodyBgImg": "48px 48px, 48px 48px"
+  }
+ },
+ {
+  "k": "frame:01-vazio",
+  "v": {
+   "1024": {
+    "cols": "300px 652px",
+    "docW": 1024,
+    "winW": 1024,
+    "minContrast": 6.33,
+    "fails": [],
+    "orangeText": [],
+    "boxes": {
+     "left": [
+      24,
+      292,
+      300,
+      854
+     ],
+     "centre": [
+      348,
+      292,
+      652,
+      317
+     ],
+     "right": [
+      24,
+      1170,
+      976,
+      159
+     ],
+     "footer": [
+      24,
+      1354,
+      976,
+      138
+     ],
+     "conversation": [
+      24,
+      292,
+      300,
+      334
+     ],
+     "review": [
+      24,
+      651,
+      300,
+      496
+     ],
+     "readiness": [
+      348,
+      292,
+      652,
+      110
+     ],
+     "evidence": [
+      376,
+      454,
+      596,
+      58
+     ],
+     "topics": [
+      376,
+      528,
+      596,
+      58
+     ],
+     "scenarios": [
+      24,
+      1170,
+      976,
+      159
+     ],
+     "debug": [
+      24,
+      1354,
+      976,
+      138
+     ]
+    },
+    "n": 37
+   },
+   "1440": {
+    "cols": "360px 584px 400px",
+    "docW": 1440,
+    "winW": 1440,
+    "minContrast": 6.33,
+    "fails": [],
+    "orangeText": [],
+    "boxes": {
+     "left": [
+      24,
+      207,
+      360,
+      775
+     ],
+     "centre": [
+      408,
+      207,
+      584,
+      317
+     ],
+     "right": [
+      1016,
+      207,
+      400,
+      181
+     ],
+     "footer": [
+      24,
+      1006,
+      1392,
+      138
+     ],
+     "conversation": [
+      24,
+      207,
+      360,
+      312
+     ],
+     "review": [
+      24,
+      543,
+      360,
+      439
+     ],
+     "readiness": [
+      408,
+      207,
+      584,
+      110
+     ],
+     "evidence": [
+      436,
+      369,
+      528,
+      58
+     ],
+     "topics": [
+      436,
+      442,
+      528,
+      58
+     ],
+     "scenarios": [
+      1016,
+      207,
+      400,
+      181
+     ],
+     "debug": [
+      24,
+      1006,
+      1392,
+      138
+     ]
+    },
+    "n": 37
+   }
+  }
+ },
+ {
+  "k": "frame:03-ready",
+  "v": {
+   "1024": {
+    "cols": "300px 652px",
+    "docW": 1024,
+    "winW": 1024,
+    "minContrast": 5,
+    "fails": [],
+    "orangeText": [],
+    "boxes": {
+     "left": [
+      24,
+      292,
+      300,
+      874
+     ],
+     "centre": [
+      348,
+      292,
+      652,
+      1340
+     ],
+     "right": [
+      24,
+      1657,
+      976,
+      657
+     ],
+     "footer": [
+      24,
+      2338,
+      976,
+      138
+     ],
+     "conversation": [
+      24,
+      292,
+      300,
+      382
+     ],
+     "review": [
+      24,
+      699,
+      300,
+      468
+     ],
+     "readiness": [
+      348,
+      292,
+      652,
+      520
+     ],
+     "evidence": [
+      376,
+      864,
+      596,
+      671
+     ],
+     "topics": [
+      376,
+      1551,
+      596,
+      58
+     ],
+     "scenarios": [
+      24,
+      1657,
+      976,
+      657
+     ],
+     "debug": [
+      24,
+      2338,
+      976,
+      138
+     ]
+    },
+    "n": 111
+   },
+   "1440": {
+    "cols": "360px 584px 400px",
+    "docW": 1440,
+    "winW": 1440,
+    "minContrast": 5,
+    "fails": [],
+    "orangeText": [],
+    "boxes": {
+     "left": [
+      24,
+      207,
+      360,
+      820
+     ],
+     "centre": [
+      408,
+      207,
+      584,
+      1352
+     ],
+     "right": [
+      1016,
+      207,
+      400,
+      718
+     ],
+     "footer": [
+      24,
+      1583,
+      1392,
+      138
+     ],
+     "conversation": [
+      24,
+      207,
+      360,
+      363
+     ],
+     "review": [
+      24,
+      594,
+      360,
+      433
+     ],
+     "readiness": [
+      408,
+      207,
+      584,
+      531
+     ],
+     "evidence": [
+      436,
+      790,
+      528,
+      671
+     ],
+     "topics": [
+      436,
+      1477,
+      528,
+      58
+     ],
+     "scenarios": [
+      1016,
+      207,
+      400,
+      718
+     ],
+     "debug": [
+      24,
+      1583,
+      1392,
+      138
+     ]
+    },
+    "n": 111
+   }
+  }
+ },
+ {
+  "k": "ready-dom",
+  "v": {
+   "chip": "Pronto para simular (READY)",
+   "callout": "pronto para simular",
+   "donut": "5 de 5 regras aprovadas, 0 bloqueadas, 0 não avaliadas",
+   "donutText": "5/5",
+   "rules": [
+    "R1 contrato identificado aprovada (PASS)",
+    "R2 saldo atualizado aprovada (PASS)",
+    "R3 condições consultadas aprovada (PASS)",
+    "R4 objetivo confirmado aprovada (PASS)",
+    "R5 capacidade mensal declarada e confirmada aprovada (PASS)"
+   ],
+   "scen": [
+    {
+     "bar": true,
+     "fill": "83.3333%",
+     "mark": "60.6061%",
+     "badge": "não cabe na capacidade",
+     "text": "Cenario A - 12 meses | Prazo: 12 meses | Parcela: R$ 1.650,00 | R$1.650,00 | Parcela | Encargos: R$ 1.800,00 | Total: R$ 19.800,00 | não cabe na capacidade"
+    },
+    {
+     "bar": true,
+     "fill": "49.2424%",
+     "mark": "60.6061%",
+     "badge": "cabe na capacidade",
+     "text": "Cenario B - 24 meses | Prazo: 24 meses | Parcela: R$ 975,00 | R$975,00 | Parcela | Encargos: R$ 5.400,00 | Total: R$ 23.400,00 | cabe na capacidade"
+    }
+   ],
+   "topicsInsideCentre": true,
+   "disclaimerInScen": true
+  }
+ },
+ {
+  "k": "frame:09-depuracao",
+  "v": {
+   "1024": {
+    "cols": "300px 652px",
+    "docW": 1024,
+    "winW": 1024,
+    "minContrast": 5,
+    "fails": [],
+    "orangeText": [],
+    "boxes": {
+     "left": [
+      24,
+      -691,
+      300,
+      874
+     ],
+     "centre": [
+      348,
+      -691,
+      652,
+      1340
+     ],
+     "right": [
+      24,
+      674,
+      976,
+      657
+     ],
+     "footer": [
+      24,
+      1355,
+      976,
+      1342
+     ],
+     "conversation": [
+      24,
+      -691,
+      300,
+      382
+     ],
+     "review": [
+      24,
+      -284,
+      300,
+      468
+     ],
+     "readiness": [
+      348,
+      -691,
+      652,
+      520
+     ],
+     "evidence": [
+      376,
+      -119,
+      596,
+      671
+     ],
+     "topics": [
+      376,
+      568,
+      596,
+      58
+     ],
+     "scenarios": [
+      24,
+      674,
+      976,
+      657
+     ],
+     "debug": [
+      24,
+      1355,
+      976,
+      1342
+     ]
+    },
+    "n": 259
+   },
+   "1440": {
+    "cols": "360px 584px 400px",
+    "docW": 1440,
+    "winW": 1440,
+    "minContrast": 5,
+    "fails": [],
+    "orangeText": [],
+    "boxes": {
+     "left": [
+      24,
+      -654,
+      360,
+      820
+     ],
+     "centre": [
+      408,
+      -654,
+      584,
+      1352
+     ],
+     "right": [
+      1016,
+      -654,
+      400,
+      718
+     ],
+     "footer": [
+      24,
+      722,
+      1392,
+      965
+     ],
+     "conversation": [
+      24,
+      -654,
+      360,
+      363
+     ],
+     "review": [
+      24,
+      -267,
+      360,
+      433
+     ],
+     "readiness": [
+      408,
+      -654,
+      584,
+      531
+     ],
+     "evidence": [
+      436,
+      -71,
+      528,
+      671
+     ],
+     "topics": [
+      436,
+      616,
+      528,
+      58
+     ],
+     "scenarios": [
+      1016,
+      -654,
+      400,
+      718
+     ],
+     "debug": [
+      24,
+      722,
+      1392,
+      965
+     ]
+    },
+    "n": 259
+   }
+  }
+ },
+ {
+  "k": "debug-dom",
+  "v": {
+   "bars": [
+    "authz.check tl-other 0%/2% | - | tok - | cost ",
+    "run.start tl-other 0%/2% | - | tok - | cost ",
+    "session.load tl-other 1.33818%/2% | - | tok - | cost ",
+    "mcp.call tl-other 1.38432%/82.4826% | - | tok - | cost ",
+    "rag.search tl-other 83.8726%/2% | - | tok - | cost ",
+    "context.validator tl-other 84.386%/2% | - | tok - | cost ",
+    "guardrail.input tl-other 84.4033%/2% | - | tok - | cost ",
+    "llm.call tl-llm 84.4321%/2% | 376 | tok - | cost ",
+    "guardrail.output tl-other 84.4552%/2% | - | tok - | cost ",
+    "session.save tl-other 84.461%/2% | - | tok - | cost ",
+    "node.context_intelligence tl-other 1.33818%/83.2901% | - | tok - | cost ",
+    "mcp.call tl-other 84.6686%/8.21942% | - | tok - | cost ",
+    "readiness.result tl-other 84.6686%/8.21942% | - | tok - | cost ",
+    "routing.decision tl-other 92.888%/2% | - | tok - | cost ",
+    "mcp.call tl-other 92.8938%/6.69089% | - | tok - | cost ",
+    "simulation.result tl-other 92.8938%/6.69666% | - | tok - | cost ",
+    "response.validation tl-other 98%/2% | - | tok - | cost ",
+    "persist.decision tl-other 98%/2% | - | tok - | cost ",
+    "node.decision tl-other 84.6686%/15.3256% | - | tok - | cost ",
+    "run.end tl-other 0.005768%/99.9942% | - | tok - | cost "
+   ]
+  }
+ },
+ {
+  "k": "frame:04-not-ready",
+  "v": {
+   "1024": {
+    "cols": "300px 652px",
+    "docW": 1024,
+    "winW": 1024,
+    "minContrast": 5,
+    "fails": [],
+    "orangeText": [],
+    "boxes": {
+     "left": [
+      24,
+      -77,
+      300,
+      902
+     ],
+     "centre": [
+      348,
+      -77,
+      652,
+      1447
+     ],
+     "right": [
+      24,
+      1394,
+      976,
+      159
+     ],
+     "footer": [
+      24,
+      1578,
+      976,
+      138
+     ],
+     "conversation": [
+      24,
+      -77,
+      300,
+      382
+     ],
+     "review": [
+      24,
+      330,
+      300,
+      496
+     ],
+     "readiness": [
+      348,
+      -77,
+      652,
+      547
+     ],
+     "evidence": [
+      376,
+      522,
+      596,
+      574
+     ],
+     "topics": [
+      376,
+      1112,
+      596,
+      234
+     ],
+     "scenarios": [
+      24,
+      1394,
+      976,
+      159
+     ],
+     "debug": [
+      24,
+      1578,
+      976,
+      138
+     ]
+    },
+    "n": 94
+   },
+   "1440": {
+    "cols": "360px 584px 400px",
+    "docW": 1440,
+    "winW": 1440,
+    "minContrast": 5,
+    "fails": [],
+    "orangeText": [],
+    "boxes": {
+     "left": [
+      24,
+      -77,
+      360,
+      805
+     ],
+     "centre": [
+      408,
+      -77,
+      584,
+      1480
+     ],
+     "right": [
+      1016,
+      -77,
+      400,
+      159
+     ],
+     "footer": [
+      24,
+      1427,
+      1392,
+      138
+     ],
+     "conversation": [
+      24,
+      -77,
+      360,
+      342
+     ],
+     "review": [
+      24,
+      289,
+      360,
+      439
+     ],
+     "readiness": [
+      408,
+      -77,
+      584,
+      558
+     ],
+     "evidence": [
+      436,
+      533,
+      528,
+      574
+     ],
+     "topics": [
+      436,
+      1123,
+      528,
+      256
+     ],
+     "scenarios": [
+      1016,
+      -77,
+      400,
+      159
+     ],
+     "debug": [
+      24,
+      1427,
+      1392,
+      138
+     ]
+    },
+    "n": 94
+   }
+  }
+ },
+ {
+  "k": "notready-dom",
+  "v": {
+   "chip": "Não pronto: falta investigar (NOT_READY)",
+   "donut": "4 de 5 regras aprovadas, 1 bloqueadas, 0 não avaliadas",
+   "topicsInCentre": true,
+   "scenarios": "CENÁRIOS DE SIMULAÇÃO |  | Valores fictícios, não são ofertas |  | Sem simulação para esta resposta."
+  }
+ },
+ {
+  "k": "frame:05-unsupported",
+  "v": {
+   "1024": {
+    "cols": "300px 652px",
+    "docW": 1024,
+    "winW": 1024,
+    "minContrast": 5,
+    "fails": [],
+    "orangeText": [],
+    "boxes": {
+     "left": [
+      24,
+      -77,
+      300,
+      902
+     ],
+     "centre": [
+      348,
+      -77,
+      652,
+      1089
+     ],
+     "right": [
+      24,
+      1037,
+      976,
+      159
+     ],
+     "footer": [
+      24,
+      1220,
+      976,
+      138
+     ],
+     "conversation": [
+      24,
+      -77,
+      300,
+      382
+     ],
+     "review": [
+      24,
+      330,
+      300,
+      496
+     ],
+     "readiness": [
+      348,
+      -77,
+      652,
+      269
+     ],
+     "evidence": [
+      376,
+      245,
+      596,
+      671
+     ],
+     "topics": [
+      376,
+      931,
+      596,
+      58
+     ],
+     "scenarios": [
+      24,
+      1037,
+      976,
+      159
+     ],
+     "debug": [
+      24,
+      1220,
+      976,
+      138
+     ]
+    },
+    "n": 71
+   },
+   "1440": {
+    "cols": "360px 584px 400px",
+    "docW": 1440,
+    "winW": 1440,
+    "minContrast": 5,
+    "fails": [],
+    "orangeText": [],
+    "boxes": {
+     "left": [
+      24,
+      -77,
+      360,
+      845
+     ],
+     "centre": [
+      408,
+      -77,
+      584,
+      1089
+     ],
+     "right": [
+      1016,
+      -77,
+      400,
+      159
+     ],
+     "footer": [
+      24,
+      1036,
+      1392,
+      138
+     ],
+     "conversation": [
+      24,
+      -77,
+      360,
+      382
+     ],
+     "review": [
+      24,
+      329,
+      360,
+      439
+     ],
+     "readiness": [
+      408,
+      -77,
+      584,
+      269
+     ],
+     "evidence": [
+      436,
+      244,
+      528,
+      671
+     ],
+     "topics": [
+      436,
+      931,
+      528,
+      58
+     ],
+     "scenarios": [
+      1016,
+      -77,
+      400,
+      159
+     ],
+     "debug": [
+      24,
+      1036,
+      1392,
+      138
+     ]
+    },
+    "n": 71
+   }
+  }
+ },
+ {
+  "k": "unsupported-dom",
+  "v": {
+   "chip": "Jornada não suportada (UNSUPPORTED)",
+   "donut": false,
+   "bars": 0,
+   "scenarios": "CENÁRIOS DE SIMULAÇÃO |  | Valores fictícios, não são ofertas |  | Sem simulação para esta resposta."
+  }
+ },
+ {
+  "k": "frame:10-extra-conflito-renda",
+  "v": {
+   "1024": {
+    "cols": "300px 652px",
+    "docW": 1024,
+    "winW": 1024,
+    "minContrast": 5,
+    "fails": [],
+    "orangeText": [],
+    "boxes": {
+     "left": [
+      24,
+      -77,
+      300,
+      924
+     ],
+     "centre": [
+      348,
+      -77,
+      652,
+      1683
+     ],
+     "right": [
+      24,
+      1631,
+      976,
+      159
+     ],
+     "footer": [
+      24,
+      1814,
+      976,
+      138
+     ],
+     "conversation": [
+      24,
+      -77,
+      300,
+      404
+     ],
+     "review": [
+      24,
+      351,
+      300,
+      496
+     ],
+     "readiness": [
+      348,
+      -77,
+      652,
+      547
+     ],
+     "evidence": [
+      376,
+      522,
+      596,
+      810
+     ],
+     "topics": [
+      376,
+      1348,
+      596,
+      234
+     ],
+     "scenarios": [
+      24,
+      1631,
+      976,
+      159
+     ],
+     "debug": [
+      24,
+      1814,
+      976,
+      138
+     ]
+    },
+    "n": 107
+   },
+   "1440": {
+    "cols": "360px 584px 400px",
+    "docW": 1440,
+    "winW": 1440,
+    "minContrast": 5,
+    "fails": [],
+    "orangeText": [],
+    "boxes": {
+     "left": [
+      24,
+      -77,
+      360,
+      826
+     ],
+     "centre": [
+      408,
+      -77,
+      584,
+      1695
+     ],
+     "right": [
+      1016,
+      -77,
+      400,
+      159
+     ],
+     "footer": [
+      24,
+      1642,
+      1392,
+      138
+     ],
+     "conversation": [
+      24,
+      -77,
+      360,
+      363
+     ],
+     "review": [
+      24,
+      310,
+      360,
+      439
+     ],
+     "readiness": [
+      408,
+      -77,
+      584,
+      558
+     ],
+     "evidence": [
+      436,
+      533,
+      528,
+      810
+     ],
+     "topics": [
+      436,
+      1359,
+      528,
+      234
+     ],
+     "scenarios": [
+      1016,
+      -77,
+      400,
+      159
+     ],
+     "debug": [
+      24,
+      1642,
+      1392,
+      138
+     ]
+    },
+    "n": 107
+   }
+  }
+ },
+ {
+  "k": "conflict-dom",
+  "v": [
+   "fact: FATO Renda mensal declarada: R$ 8.000,00 | Fonte: conversation · confirmado | Corrigir | Renda mensal declarada",
+   "fact: FATO Capacidade mensal de pagamento: R$ 1.200,00 | Fonte: conversation · confirmado | Corrigir | Capacidade mensal de pa",
+   "fact: FATO Objetivo da renegociação: REDUCE_INSTALLMENT | Fonte: conversation · confirmado | Corrigir | Objetivo da renegociaç",
+   "fact: FATO Renda mensal declarada: R$ 4.000,00 | Fonte: mcp · confirmado | Corrigir | Renda mensal declarada",
+   "fact: FATO conditions_version: v1 | Fonte: mcp · confirmado | Corrigir | conditions_version",
+   "fact: FATO balance:ctr-003: R$ 18.000,00 | Fonte: mcp · confirmado | Corrigir | balance:ctr-003",
+   "conflict: CONFLITO Renda mensal declarada | BLOQUEANTE | conversation:msg-1 × mcp"
+  ]
+ },
+ {
+  "k": "frame:11-extra-saldo-desatualizado",
+  "v": {
+   "1024": {
+    "cols": "300px 652px",
+    "docW": 1024,
+    "winW": 1024,
+    "minContrast": 5,
+    "fails": [],
+    "orangeText": [],
+    "boxes": {
+     "left": [
+      24,
+      -77,
+      300,
+      902
+     ],
+     "centre": [
+      348,
+      -77,
+      652,
+      1367
+     ],
+     "right": [
+      24,
+      1315,
+      976,
+      159
+     ],
+     "footer": [
+      24,
+      1498,
+      976,
+      138
+     ],
+     "conversation": [
+      24,
+      -77,
+      300,
+      382
+     ],
+     "review": [
+      24,
+      330,
+      300,
+      496
+     ],
+     "readiness": [
+      348,
+      -77,
+      652,
+      547
+     ],
+     "evidence": [
+      376,
+      522,
+      596,
+      671
+     ],
+     "topics": [
+      376,
+      1209,
+      596,
+      58
+     ],
+     "scenarios": [
+      24,
+      1315,
+      976,
+      159
+     ],
+     "debug": [
+      24,
+      1498,
+      976,
+      138
+     ]
+    },
+    "n": 95
+   },
+   "1440": {
+    "cols": "360px 584px 400px",
+    "docW": 1440,
+    "winW": 1440,
+    "minContrast": 5,
+    "fails": [],
+    "orangeText": [],
+    "boxes": {
+     "left": [
+      24,
+      -77,
+      360,
+      826
+     ],
+     "centre": [
+      408,
+      -77,
+      584,
+      1379
+     ],
+     "right": [
+      1016,
+      -77,
+      400,
+      159
+     ],
+     "footer": [
+      24,
+      1326,
+      1392,
+      138
+     ],
+     "conversation": [
+      24,
+      -77,
+      360,
+      363
+     ],
+     "review": [
+      24,
+      310,
+      360,
+      439
+     ],
+     "readiness": [
+      408,
+      -77,
+      584,
+      558
+     ],
+     "evidence": [
+      436,
+      533,
+      528,
+      671
+     ],
+     "topics": [
+      436,
+      1220,
+      528,
+      58
+     ],
+     "scenarios": [
+      1016,
+      -77,
+      400,
+      159
+     ],
+     "debug": [
+      24,
+      1326,
+      1392,
+      138
+     ]
+    },
+    "n": 95
+   }
+  }
+ },
+ {
+  "k": "console",
+  "v": []
+ },
+ {
+  "k": "origins",
+  "v": [
+   "http://localhost:5188",
+   "http://localhost:8015"
+  ]
+ }
+]

@@ -15,3 +15,10 @@ export function formatCents(cents: number): string {
   const text = brl.format(BigInt(whole));
   return `${cents < 0 ? "-" : ""}${text},${fraction}`;
 }
+
+/** Presentation only: the currency symbol and the number of `formatCents`, split (same digits). */
+export function formatCentsParts(cents: number): { symbol: string; number: string } {
+  const text = formatCents(cents);
+  const match = /^(-?R\$)\s+(.*)$/.exec(text);
+  return match ? { symbol: match[1], number: match[2] } : { symbol: "", number: text };
+}

@@ -22,3 +22,14 @@ describe("money", () => {
     expect(formatCents(Number.NaN)).toBe("valor inválido");
   });
 });
+
+describe("formatCentsParts", () => {
+  it("formatCentsParts matches formatCents", async () => {
+    const { formatCentsParts } = await import("./money");
+    for (const cents of [0, 5, 66250, 1590000, 123456789]) {
+      const { symbol, number } = formatCentsParts(cents);
+      expect(symbol).toBe("R$");
+      expect(`${symbol} ${number}`).toBe(nb(formatCents(cents)));
+    }
+  });
+});

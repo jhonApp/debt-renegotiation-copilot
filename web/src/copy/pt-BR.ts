@@ -21,6 +21,12 @@ export const DEBUG_DISABLED = "Depuração desativada no servidor";
 
 export const copy = {
   appTitle: "Manager Workspace",
+  /** Chrome copy added by RF-13 (carries no data). */
+  kicker: "Copiloto de renegociação",
+  copyTrace: "copiar",
+  copiedTrace: "copiado",
+  accessDeniedCode: "403",
+  avatarLabel: (name: string) => `Cliente selecionado: ${name}`,
   retry: "Tentar novamente",
   newConversation: "Nova conversa",
   manager: "Gerente",
@@ -91,6 +97,23 @@ export const copy = {
       ERROR: "Erro na avaliação",
     } as Record<string, string>,
     rules: "Regras",
+    /** Short descriptors of R1..R5, from the readiness rule meanings in the Go code (flagged for owner review). */
+    ruleDescriptors: {
+      R1: "contrato identificado",
+      R2: "saldo atualizado",
+      R3: "condições consultadas",
+      R4: "objetivo confirmado",
+      R5: "capacidade mensal declarada e confirmada",
+    } as Record<string, string>,
+    ruleResults: { PASS: "aprovada", BLOCK: "bloqueada", SKIPPED: "não avaliada" } as Record<string, string>,
+    callout: {
+      READY: "pronto para simular",
+      NOT_READY: "atenção",
+      UNSUPPORTED: "fora do escopo",
+      ERROR: "atenção",
+    } as Record<string, string>,
+    donutLabel: (passed: number, total: number, blocked: number, skipped: number) =>
+      `${passed} de ${total} regras aprovadas, ${blocked} bloqueadas, ${skipped} não avaliadas`,
     blockers: "Pendências",
     noBlockers: "Nenhuma pendência.",
     refreshSystem: "o sistema consulta de novo na próxima mensagem",
@@ -144,7 +167,16 @@ export const copy = {
     off: "A depuração está desligada.",
     slowest: "mais lento",
     loading: "Carregando...",
-    columns: { step: "Etapa", event: "Evento", status: "Status", duration: "Duração", error: "Erro" },
+    columns: {
+      step: "Etapa",
+      event: "Evento",
+      status: "Status",
+      duration: "Duração",
+      error: "Erro",
+      bar: "Barra",
+      tokens: "Tokens",
+      cost: "Custo",
+    },
   },
   error: {
     traceId: "Código de rastreio",

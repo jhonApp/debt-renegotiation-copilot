@@ -17,7 +17,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-10 | Observability adapters (optional) | 5 | RF-05, RF-07 | yes | 3/3 | 10/10 | passed | success | 2026-12-09 2898064 |
 | RF-11 | Manager Workspace | 4 | RF-09 | yes | 4/4 | 19/19 | passed | success | 2026-12-09 cf7335e |
 | RF-12 | Evals | 4 | RF-06, RF-07 | yes | 4/4 | 13/13 | passed | success | 2026-12-08 aa04f0b |
-| RF-13 | Manager Workspace visual redesign | 5 | RF-11 | yes | 0/3 | 0/14 | n/a | spec ready | none |
+| RF-13 | Manager Workspace visual redesign | 5 | RF-11 | yes | 3/3 | 14/14 | n/a | success | 2026-12-09 95a8cd3 |
 | RF-14 | Evals sync to Langfuse (optional) | 5 | RF-10, RF-12 | yes | 3/3 | 7/9 | pending | success | 2026-12-09 ba0c05d |
 
 ## Criteria
@@ -185,6 +185,24 @@ Last run: 2026-12-09, commit cf7335e (verify-feature, cycle 4 of 4; code under t
 - ✓ AC-18 accessibility basics (App.test, ConversationPanel.test, browser V13)
 - ✓ AC-19 live check LV-1 (run 2 on 1658495, same code as HEAD: L1 to L5 pass, 0 console errors, cost about US$0.005; an 18 s run completed under the 60 s timeout; a first send above 15 s was not observed)
 Open for the owner: stack smoke not run by the verifier (shared compose project): accept the green PR `stack` CI check in your own words to set `success`, or have it run on a clean environment. Cycle limit reached (4 of 4). Details: docs/features/RF-11-manager-workspace/evaluation.md Closed 2026-12-09 by the owner (typed in chat: "marque o RF-11 como success com base no CI"): the stack smoke, updated to the SPA shell in 8576fa0, ran green in the PR #31 `stack` CI check (3m18s) together with CodeQL and the other checks, so the soft-fail is resolved.
+
+### RF-13. Manager Workspace visual redesign
+Last run: 2026-12-09, commit 95a8cd3 (verify-feature, cycle 1 of 4; web 116 tests, api contracts 25, browser V1-V9 re-run on a private stack with the fake model)
+- ✓ AC-1 tokens, orange never text, 4.5:1 (tokens.test; browser: min 5.00:1 over every text node of 11 frames x 2 widths, zero orange text)
+- ✓ AC-2 self-hosted font, no third-party request (fonts.test; browser: origins only web and API, both woff2 200, Hanken Grotesk loaded)
+- ✓ AC-3 desktop 1440, 360/584/400 and full-width debug footer (browser V4, V6)
+- ✓ AC-4 tablet 1024, 300/652 and scenarios on the full row, no horizontal scroll (browser V4, V6)
+- ✓ AC-5 status chip and rule donut (visuals.test, StatusChip.test, RuleDonut.test; browser: READY 5/5, NOT_READY 4/5, none for UNSUPPORTED)
+- ✓ AC-6 capacity bar on a common scale, no number (visuals.test, CapacityBar.test; browser: fill 83.3333% and 49.2424%, mark 60.6061%, label from fits_capacity)
+- ✓ AC-7 scenarios in BRL with big installment and disclaimer inside (money.test, ScenariosPanel.test; browser V4)
+- ✓ AC-8 evidence and topics (EvidencePanel.test, TopicsPanel.test; browser: topics inside the centre block, BLOQUEANTE conflict)
+- ✓ AC-9 debug footer timeline bars (visuals.test, TimelineBars.test, DebugPanel.test; browser: orange only for llm.call)
+- ✓ AC-10 header and identity (visuals.test initials, Header.test; browser V1, V9)
+- ✓ AC-11 error states and 403 view (ErrorBanner.test incl. 2 new; browser: network, 60 s timeout via fake clock, 403 view with copiar and no retry)
+- ✓ AC-12 accessibility (App.test, StatusChip.test; browser: 3 px blue focus ring on every tab stop, polite live region, reduced motion, fonts blocked gives fallback)
+- ✓ AC-13 behaviour unchanged (RF-11 tests only appended; nothing under api/ mcp-server/ db/ compose .github; bundle.test, no-raw-html.test; browser V9)
+- ✓ AC-14 nine frames plus extras at 1440 and 1024 (re-captured by the verifier)
+Closed 2026-12-09 by the owner (typed in chat: "marque o RF-13 como success com base no CI"): every check of the PR #38 CI is green (`stack` 4m08 with tests/foundation/test_db_schema.py and the stack smoke, `web`, `secrets`, CodeQL and the three analyses; no open code-scanning alert), so the test_db_schema failure the implementer saw was environmental. Plan step 14 is done in f29a4ae: the 3 prototype files are in docs/design/manager-workspace/ with a README of origin and sha256; support.js is byte exact, the two .dc.html files were transcribed by the agent and checked structurally only (caveat in the README). Still open for the owner, not blocking: review of the new interface copy (kicker, callouts, R1 to R5 descriptors, "copiar") and an optional byte comparison of the two .dc.html files. Gates: security approved by the owner's typed line (hash 64f5125e), adr approved by rule. Details: docs/features/RF-13-manager-workspace-redesign/evaluation.md
 
 ### RF-12. Evals
 Last run: 2026-12-08, commit aa04f0b (verify-feature, cycle 2)

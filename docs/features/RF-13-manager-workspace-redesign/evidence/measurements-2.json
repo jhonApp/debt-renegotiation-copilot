@@ -1,0 +1,677 @@
+[
+ {
+  "k": "frame:02-carregando",
+  "v": {
+   "1024": {
+    "cols": "300px 652px",
+    "docW": 1024,
+    "winW": 1024,
+    "minContrast": 6.33,
+    "fails": [],
+    "orangeText": [],
+    "boxes": {
+     "left": [
+      24,
+      292,
+      300,
+      856
+     ],
+     "centre": [
+      348,
+      292,
+      652,
+      432
+     ],
+     "right": [
+      24,
+      1172,
+      976,
+      148
+     ],
+     "footer": [
+      24,
+      1344,
+      976,
+      138
+     ],
+     "conversation": [
+      24,
+      292,
+      300,
+      336
+     ],
+     "review": [
+      24,
+      653,
+      300,
+      496
+     ],
+     "readiness": [
+      348,
+      292,
+      652,
+      148
+     ],
+     "evidence": [
+      376,
+      492,
+      596,
+      96
+     ],
+     "topics": [
+      376,
+      604,
+      596,
+      96
+     ],
+     "scenarios": [
+      24,
+      1172,
+      976,
+      148
+     ],
+     "debug": [
+      24,
+      1344,
+      976,
+      138
+     ]
+    },
+    "n": 33
+   },
+   "1440": {
+    "cols": "360px 584px 400px",
+    "docW": 1440,
+    "winW": 1440,
+    "minContrast": 6.33,
+    "fails": [],
+    "orangeText": [],
+    "boxes": {
+     "left": [
+      24,
+      207,
+      360,
+      799
+     ],
+     "centre": [
+      408,
+      207,
+      584,
+      432
+     ],
+     "right": [
+      1016,
+      207,
+      400,
+      148
+     ],
+     "footer": [
+      24,
+      1030,
+      1392,
+      138
+     ],
+     "conversation": [
+      24,
+      207,
+      360,
+      336
+     ],
+     "review": [
+      24,
+      567,
+      360,
+      439
+     ],
+     "readiness": [
+      408,
+      207,
+      584,
+      148
+     ],
+     "evidence": [
+      436,
+      407,
+      528,
+      96
+     ],
+     "topics": [
+      436,
+      519,
+      528,
+      96
+     ],
+     "scenarios": [
+      1016,
+      207,
+      400,
+      148
+     ],
+     "debug": [
+      24,
+      1030,
+      1392,
+      138
+     ]
+    },
+    "n": 33
+   }
+  }
+ },
+ {
+  "k": "loading-dom",
+  "v": {
+   "busy": 5,
+   "skeletons": 4,
+   "disclaimer": true
+  }
+ },
+ {
+  "k": "frame:06-erro-de-api",
+  "v": {
+   "1024": {
+    "cols": "300px 652px",
+    "docW": 1024,
+    "winW": 1024,
+    "minContrast": 5,
+    "fails": [],
+    "orangeText": [],
+    "boxes": {
+     "left": [
+      24,
+      448,
+      300,
+      944
+     ],
+     "centre": [
+      348,
+      448,
+      652,
+      1340
+     ],
+     "right": [
+      24,
+      1812,
+      976,
+      657
+     ],
+     "footer": [
+      24,
+      2494,
+      976,
+      138
+     ],
+     "conversation": [
+      24,
+      448,
+      300,
+      452
+     ],
+     "review": [
+      24,
+      923,
+      300,
+      468
+     ],
+     "readiness": [
+      348,
+      448,
+      652,
+      520
+     ],
+     "evidence": [
+      376,
+      1020,
+      596,
+      671
+     ],
+     "topics": [
+      376,
+      1706,
+      596,
+      58
+     ],
+     "scenarios": [
+      24,
+      1812,
+      976,
+      657
+     ],
+     "debug": [
+      24,
+      2494,
+      976,
+      138
+     ]
+    },
+    "n": 116
+   },
+   "1440": {
+    "cols": "360px 584px 400px",
+    "docW": 1440,
+    "winW": 1440,
+    "minContrast": 5,
+    "fails": [],
+    "orangeText": [],
+    "boxes": {
+     "left": [
+      24,
+      362,
+      360,
+      890
+     ],
+     "centre": [
+      408,
+      362,
+      584,
+      1352
+     ],
+     "right": [
+      1016,
+      362,
+      400,
+      718
+     ],
+     "footer": [
+      24,
+      1738,
+      1392,
+      138
+     ],
+     "conversation": [
+      24,
+      362,
+      360,
+      433
+     ],
+     "review": [
+      24,
+      819,
+      360,
+      433
+     ],
+     "readiness": [
+      408,
+      362,
+      584,
+      531
+     ],
+     "evidence": [
+      436,
+      946,
+      528,
+      671
+     ],
+     "topics": [
+      436,
+      1632,
+      528,
+      58
+     ],
+     "scenarios": [
+      1016,
+      362,
+      400,
+      718
+     ],
+     "debug": [
+      24,
+      1738,
+      1392,
+      138
+     ]
+    },
+    "n": 116
+   }
+  }
+ },
+ {
+  "k": "apierr-dom",
+  "v": {
+   "banner": "Não foi possível falar com a API. |  | API configurada: http://localhost:8015 | Tentar novamente",
+   "retry": true,
+   "role": "alert"
+  }
+ },
+ {
+  "k": "frame:08-acesso-negado",
+  "v": {
+   "1024": {
+    "cols": "300px 652px",
+    "docW": 1024,
+    "winW": 1024,
+    "minContrast": 6.33,
+    "fails": [],
+    "orangeText": [],
+    "boxes": {
+     "left": [
+      24,
+      500,
+      300,
+      856
+     ],
+     "centre": [
+      348,
+      500,
+      652,
+      317
+     ],
+     "right": [
+      24,
+      1380,
+      976,
+      159
+     ],
+     "footer": [
+      24,
+      1564,
+      976,
+      138
+     ],
+     "conversation": [
+      24,
+      500,
+      300,
+      336
+     ],
+     "review": [
+      24,
+      861,
+      300,
+      496
+     ],
+     "readiness": [
+      348,
+      500,
+      652,
+      110
+     ],
+     "evidence": [
+      376,
+      662,
+      596,
+      58
+     ],
+     "topics": [
+      376,
+      736,
+      596,
+      58
+     ],
+     "scenarios": [
+      24,
+      1380,
+      976,
+      159
+     ],
+     "debug": [
+      24,
+      1564,
+      976,
+      138
+     ]
+    },
+    "n": 43
+   },
+   "1440": {
+    "cols": "360px 584px 400px",
+    "docW": 1440,
+    "winW": 1440,
+    "minContrast": 6.33,
+    "fails": [],
+    "orangeText": [],
+    "boxes": {
+     "left": [
+      24,
+      415,
+      360,
+      799
+     ],
+     "centre": [
+      408,
+      415,
+      584,
+      317
+     ],
+     "right": [
+      1016,
+      415,
+      400,
+      181
+     ],
+     "footer": [
+      24,
+      1238,
+      1392,
+      138
+     ],
+     "conversation": [
+      24,
+      415,
+      360,
+      336
+     ],
+     "review": [
+      24,
+      775,
+      360,
+      439
+     ],
+     "readiness": [
+      408,
+      415,
+      584,
+      110
+     ],
+     "evidence": [
+      436,
+      577,
+      528,
+      58
+     ],
+     "topics": [
+      436,
+      650,
+      528,
+      58
+     ],
+     "scenarios": [
+      1016,
+      415,
+      400,
+      181
+     ],
+     "debug": [
+      24,
+      1238,
+      1392,
+      138
+     ]
+    },
+    "n": 43
+   }
+  }
+ },
+ {
+  "k": "denied-dom",
+  "v": {
+   "banner": "403 |  | Este gerente não tem acesso a este cliente. |  | Código de rastreio: 24e3bd33a23544eeb2a681b1cde785ae copiar | Código de rastreio",
+   "retry": false,
+   "readiness": false,
+   "scen": 0
+  }
+ },
+ {
+  "k": "frame:07-tempo-esgotado",
+  "v": {
+   "1024": {
+    "cols": "300px 652px",
+    "docW": 1024,
+    "winW": 1024,
+    "minContrast": 5,
+    "fails": [],
+    "orangeText": [],
+    "boxes": {
+     "left": [
+      24,
+      422,
+      300,
+      856
+     ],
+     "centre": [
+      348,
+      422,
+      652,
+      317
+     ],
+     "right": [
+      24,
+      1302,
+      976,
+      159
+     ],
+     "footer": [
+      24,
+      1486,
+      976,
+      138
+     ],
+     "conversation": [
+      24,
+      422,
+      300,
+      336
+     ],
+     "review": [
+      24,
+      783,
+      300,
+      496
+     ],
+     "readiness": [
+      348,
+      422,
+      652,
+      110
+     ],
+     "evidence": [
+      376,
+      584,
+      596,
+      58
+     ],
+     "topics": [
+      376,
+      658,
+      596,
+      58
+     ],
+     "scenarios": [
+      24,
+      1302,
+      976,
+      159
+     ],
+     "debug": [
+      24,
+      1486,
+      976,
+      138
+     ]
+    },
+    "n": 40
+   },
+   "1440": {
+    "cols": "360px 584px 400px",
+    "docW": 1440,
+    "winW": 1440,
+    "minContrast": 5,
+    "fails": [],
+    "orangeText": [],
+    "boxes": {
+     "left": [
+      24,
+      337,
+      360,
+      799
+     ],
+     "centre": [
+      408,
+      337,
+      584,
+      317
+     ],
+     "right": [
+      1016,
+      337,
+      400,
+      181
+     ],
+     "footer": [
+      24,
+      1160,
+      1392,
+      138
+     ],
+     "conversation": [
+      24,
+      337,
+      360,
+      336
+     ],
+     "review": [
+      24,
+      697,
+      360,
+      439
+     ],
+     "readiness": [
+      408,
+      337,
+      584,
+      110
+     ],
+     "evidence": [
+      436,
+      499,
+      528,
+      58
+     ],
+     "topics": [
+      436,
+      572,
+      528,
+      58
+     ],
+     "scenarios": [
+      1016,
+      337,
+      400,
+      181
+     ],
+     "debug": [
+      24,
+      1160,
+      1392,
+      138
+     ]
+    },
+    "n": 40
+   }
+  }
+ },
+ {
+  "k": "timeout-dom",
+  "v": "A API demorou demais para responder. |  | Tentar novamente"
+ },
+ {
+  "k": "console",
+  "v": [
+   "Failed to load resource: net::ERR_FAILED",
+   "api error: NETWORK",
+   "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+   "api error: NOT_AUTHORIZED",
+   "api error: TIMEOUT"
+  ]
+ }
+]

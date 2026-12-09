@@ -1,0 +1,52 @@
+/* Design tokens (RF-13, ADR-017). Orange only fills, graphite writes; blue only the sparkle and the focus ring. */
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("/fonts/HankenGrotesk-Variable.woff2") format("woff2");
+  font-weight: 300 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("/fonts/HankenGroteskItalic-Variable.woff2") format("woff2");
+  font-weight: 300 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* colour */
+  --c-orange: #ff6a13;
+  --c-offwhite: #eee9e1;
+  --c-white: #ffffff;
+  --c-graphite: #2b2a28;
+  --c-warm-grey: #8c8279; /* dividers only, never text */
+  --c-muted: #5a524b; /* small text; darker than the prototype #6b635b, which fails 4.5:1 on off-white */
+  --c-light-grey: #d9d6d2; /* tracks, disabled, skeletons */
+  --c-blue: #2b3fff; /* sparkle mark and focus ring only */
+  --c-taupe: #8a7b70; /* page frame */
+  --c-grid-line: rgba(43, 42, 40, 0.045);
+
+  /* semantic */
+  --bg: var(--c-white);
+  --surface: var(--c-offwhite);
+  --text: var(--c-graphite);
+  --text-muted: var(--c-muted);
+  --divider: var(--c-warm-grey);
+  --focus: var(--c-blue);
+
+  /* type */
+  --font-sans: "Hanken Grotesk", system-ui, "Segoe UI", Roboto, sans-serif;
+  --fs-h1: 44px;
+  --fs-label: 11px;
+  --fs-body: 15px;
+  --fs-callout: 26px;
+  --fs-value: 60px;
+
+  /* radius and spacing */
+  --r-panel: 32px;
+  --r-card: 24px;
+  --r-pill: 999px;
+  --gap: 24px;
+  --focus-ring: 3px;
+}
