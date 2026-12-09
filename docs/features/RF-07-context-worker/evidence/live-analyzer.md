@@ -1,5 +1,7 @@
 # Live check: Analyzer with a real model (RF-07)
 
+> Note (2026-12-09): this check was recorded with prompt `ctx-analyzer-v1` and the old limits (`max_output_tokens` 800 first call, 500 in the live check). The 800 limit truncated JSON (`stop_reason=length`). The current prompt (`ctx-analyzer-v2`) and limits (1600, retry 3200) are in `spec.md`. The numbers below are unchanged.
+
 Test: `api/tests/context/test_analyzer_live.py::test_analyzer_real_model_returns_valid_output`
 Criteria proven (live part): AC-4, AC-5, AC-6, AC-15.
 
