@@ -85,3 +85,24 @@ def test_web_build_arg_in_compose_and_dockerfile():
     assert "ENV VITE_API_BASE_URL" in dockerfile
     ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
     assert "npm test" in ci, "the CI web job must run the web tests"
+
+
+def test_compose_forwards_observability_variables_without_secrets():
+    """The RF-10 adapters can only be enabled in compose if the api receives the variables."""
+    compose = _compose_text()
+    for name in ("OTEL_ENABLED", "OTEL_EXPORTER_OTLP_ENDPOINT", "OTEL_SERVICE_NAME",
+                 "LANGFUSE_ENABLED", "LANGFUSE_HOST", "LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY"):
+        assert re.search(rf"^      {name}: \$\{{{name}:-[^}}]*\}}\s*$", compose, re.M), name
+    assert re.search(r"^      OTEL_ENABLED: \$\{OTEL_ENABLED:-false\}", compose, re.M)
+    assert re.search(r"^      LANGFUSE_ENABLED: \$\{LANGFUSE_ENABLED:-false\}", compose, re.M)
+    for key in ("LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY"):
+        assert f"{key}: ${{{key}:-}}" in compose, f"{key} must default to empty"
+
+
+def test_api_uv_extras_build_arg_in_compose_and_dockerfile():
+    compose = _compose_text()
+    assert re.search(r"^        UV_EXTRAS: \$\{API_UV_EXTRAS:-\}", compose, re.M), "compose build arg"
+    dockerfile = (ROOT / "api" / "Dockerfile").read_text(encoding="utf-8")
+    assert 'ARG UV_EXTRAS=""' in dockerfile, "default must be no extras"
+    assert dockerfile.index("ARG UV_EXTRAS") < dockerfile.index("uv sync --frozen --no-dev ${UV_EXTRAS}")
+    assert "API_UV_EXTRAS" in (ROOT / ".env.example").read_text(encoding="utf-8")

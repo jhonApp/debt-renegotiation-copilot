@@ -93,3 +93,13 @@ A flag on with a missing variable or package stops the startup with a `ConfigErr
 **Failure isolation.** A dead collector or Langfuse never fails or changes a run; the failure is printed once to stderr as `observer.export_error <ExceptionClass>`. Flush and shutdown wait at most 5 s.
 
 **Wiring.** `build_deps` builds the observer with `build_observer(settings, CompositeObserver(log, store))` and the model client with `wrap_llm(settings, ...)`; `WorkflowRunner.run` calls `set_trace_context` before the run and `reset_trace_context` after it; the app lifespan flushes and shuts the adapters down (5 s bound) through `Deps.shutdown`.
+
+## Enabling the adapters in docker compose
+
+The api image is built without the optional extra, so a flag set to `true` makes the api exit with code 3 (fail fast) until the package is installed. To enable the adapters in the compose stack:
+
+1. In `.env.local`, set `LANGFUSE_ENABLED=true` (and/or `OTEL_ENABLED=true` with `OTEL_EXPORTER_OTLP_ENDPOINT`), `LANGFUSE_HOST` for the project region, and `LANGFUSE_PUBLIC_KEY` / `LANGFUSE_SECRET_KEY`.
+2. Set `API_UV_EXTRAS=--extra observability` (build argument `UV_EXTRAS` of `api/Dockerfile`).
+3. Rebuild and restart the api: `docker compose --env-file .env.local up -d --build api`.
+
+`docker-compose.yml` forwards `OTEL_*` and `LANGFUSE_*` to the api with empty or `false` defaults, so leaving them unset keeps the adapters off. A wrong host or wrong keys fail silently: check delivery in the Langfuse UI. A missing package makes the api exit with code 3.
