@@ -44,6 +44,7 @@ Two logical workers, each a single LangGraph node: Context Intelligence (underst
 | RF-11 | Manager Workspace | React panels: conversation, context/evidence, topics, scenarios (disclaimer), human review, optional debug timeline |
 | RF-12 | Evals | Dataset, code graders, metrics, `make evals`, reports |
 | RF-13 | Manager Workspace visual redesign | The RF-11 screen restyled to the Claude Design prototype, with no change to API, contracts, rules or behaviour (ADR-016 stays): design tokens (orange `#FF6A13` as action colour only, warm off-white panels, graphite text, blue only for the ✦ mark and the focus ring), self-hosted Hanken Grotesk `.woff2` in `web/public/fonts` (OFL, no npm package, no third-party request), desktop 1440 (3 columns) and tablet 1024 (2 columns) layouts, status chip, rule donut, capacity pill bar and timeline bars derived only from data the API already returns, WCAG AA contrast (at least 4.5:1) and icon plus text on every state; seeded names, real rule names and the 60 s timeout stay, none of the prototype's sample data is copied; a `playwright-cli` script (headless) captures the 8 states plus debug at 1440 and 1024 and asserts tokens, font and contrast; the 87 RF-11 web tests stay green |
+| RF-14 | Evals sync to Langfuse (optional) | Optional step of `make evals`, on only with `LANGFUSE_ENABLED=true`: upserts the RF-12 dataset cases to a Langfuse dataset (by case id) and sends each run's per-case scores as an experiment run, so prompt versions can be compared in the Langfuse UI. The repo JSONL stays the source of truth (held-out hash, offline replay in CI unchanged); nothing is ever written back from Langfuse; with the flag off, behaviour and `baseline.json` are identical to RF-12 |
 
 Each RF is deliverable on its own and has its own spec/plan (Phase 3).
 
@@ -58,12 +59,13 @@ Each RF is deliverable on its own and has its own spec/plan (Phase 3).
 | 4 (parallel) | RF-11, RF-12 | RF-11: 09 · RF-12: 06, 07 |
 | 5 (optional) | RF-10 | 05 (events), 07 (LLM call) |
 | 5 | RF-13 | 11 (the screen it restyles; parallel with RF-10, they share no files) |
+| 5 (optional) | RF-14 | 10 (Langfuse adapter), 12 (evals); parallel with RF-13, they share no files |
 
 Demo scenarios (§7) are verified end to end in RF-09; each earlier RF covers its part with deterministic tests.
 
 ## 6. Out of scope (YAGNI)
 
-Hybrid search, reranking, `search_knowledge` in Go, Redis, LLM Question Phraser, independent agents, microservices, async processing, cloud services, fine-tuning, real authentication, contracting/approval/money movement, real data, dashboards and alert rules, and (for RF-13) a dark theme, logos or brand assets, new screens, animations beyond the loading skeleton and spinner, and any API change.
+Hybrid search, reranking, `search_knowledge` in Go, Redis, LLM Question Phraser, independent agents, microservices, async processing, cloud services, fine-tuning, real authentication, contracting/approval/money movement, real data, dashboards and alert rules, and (for RF-13) a dark theme, logos or brand assets, new screens, animations beyond the loading skeleton and spinner, and any API change; and (for RF-14) writing anything back from Langfuse into the repo, a hosted dataset as source of truth, and making CI depend on the network or on Langfuse credentials.
 
 ## 7. Demo success criteria
 

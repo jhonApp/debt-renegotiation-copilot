@@ -18,6 +18,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-11 | Manager Workspace | 4 | RF-09 | yes | 4/4 | 19/19 | passed | success | 2026-12-09 cf7335e |
 | RF-12 | Evals | 4 | RF-06, RF-07 | yes | 4/4 | 13/13 | passed | success | 2026-12-08 aa04f0b |
 | RF-13 | Manager Workspace visual redesign | 5 | RF-11 | yes | 3/3 | 14/14 | n/a | needs human | 2026-12-09 95a8cd3 |
+| RF-14 | Evals sync to Langfuse (optional) | 5 | RF-10, RF-12 | yes | 0/3 | 0/9 | pending | spec ready | none |
 
 ## Criteria
 
