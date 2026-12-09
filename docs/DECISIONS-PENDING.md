@@ -13,3 +13,4 @@ These are not resolved by the implementation. Current behaviour is the default u
 | DP-05 | Question Phraser with LLM | Static template questions ([ADR-005](adr/ADR-005-template-questions.md)) | Templates proven insufficient |
 | DP-06 | Redis for session state | PostgreSQL JSONB ([ADR-003](adr/ADR-003-session-postgres-jsonb.md)) | Load or TTL need |
 | DP-07 | Definitive embedding model | A multilingual sentence-transformers model, dimension configurable | Recall@K comparison on the eval dataset |
+| DP-08 | Embeddings and free-text facts in the conversational memory (RF-17) | Typed table `customer_memories`, three typed keys, no embeddings ([ADR-020](adr/ADR-020-conversational-memory-typed-table.md)) | A request to remember free-text facts, or measured misses of the typed recall |
