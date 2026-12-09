@@ -18,7 +18,7 @@ observability = [
     "opentelemetry-api>=1.27",
     "opentelemetry-sdk>=1.27",
     "opentelemetry-exporter-otlp-proto-http>=1.27",
-    "langfuse>=3,<6",
+    "langfuse>=5,<6",
 ]
 
 [dependency-groups]
@@ -27,7 +27,7 @@ dev = [
     "opentelemetry-api>=1.27",
     "opentelemetry-sdk>=1.27",
     "opentelemetry-exporter-otlp-proto-http>=1.27",
-    "langfuse>=3,<6",
+    "langfuse>=5,<6",
 ]
 
 [tool.uv]

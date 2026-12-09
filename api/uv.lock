@@ -477,7 +477,7 @@ requires-dist = [
     { name = "fastapi", specifier = ">=0.115" },
     { name = "fastembed", specifier = ">=0.7" },
     { name = "httpx", specifier = ">=0.27" },
-    { name = "langfuse", marker = "extra == 'observability'", specifier = ">=3,<6" },
+    { name = "langfuse", marker = "extra == 'observability'", specifier = ">=5,<6" },
     { name = "langgraph", specifier = ">=1.0" },
     { name = "mcp", specifier = ">=2.3,<3" },
     { name = "opentelemetry-api", marker = "extra == 'observability'", specifier = ">=1.27" },
@@ -491,7 +491,7 @@ provides-extras = ["observability"]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "langfuse", specifier = ">=3,<6" },
+    { name = "langfuse", specifier = ">=5,<6" },
     { name = "mypy", specifier = ">=1.11" },
     { name = "opentelemetry-api", specifier = ">=1.27" },
     { name = "opentelemetry-exporter-otlp-proto-http", specifier = ">=1.27" },

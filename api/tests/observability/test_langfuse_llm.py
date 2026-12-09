@@ -92,12 +92,20 @@ async def test_failing_sink_never_changes_the_result(capsys: pytest.CaptureFixtu
 
 def test_langfuse_sink_matches_the_installed_sdk() -> None:
     """The sink's SDK calls are valid for the installed version (tracing off: no network)."""
+    import inspect
+
     from langfuse import Langfuse
 
     from app.observability.langfuse_llm import LangfuseSink
 
+    params = inspect.signature(Langfuse.__init__).parameters
+    assert "base_url" in params, "installed langfuse lacks `base_url`: the extra needs langfuse>=5"
+    assert hasattr(Langfuse, "start_observation"), "installed langfuse lacks `start_observation`"
+    start = inspect.signature(Langfuse.start_observation).parameters
+    for name in ("trace_context", "as_type", "usage_details", "cost_details", "level", "status_message"):
+        assert name in start, f"langfuse start_observation lost `{name}`: check LangfuseSink"
     sink = LangfuseSink(
-        Langfuse(public_key="pk-t", secret_key="sk-t", host="http://localhost:9", tracing_enabled=False)
+        Langfuse(public_key="pk-t", secret_key="sk-t", base_url="http://localhost:9", tracing_enabled=False)
     )
     base = GenerationRecord(name="llm.complete", provider="p", model="m", duration_ms=5, status="ok")
     sink.record(base)
