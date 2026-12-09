@@ -1,5 +1,90 @@
 # Gate approval: RF-11 Manager Workspace
 
+## Run 4: 2026-12-09
+Approver: gate-approver (separate session; did not read the implementer's report)
+Commit judged: 3d6a247, branch feat/RF-11-manager-workspace, base 3dd3dc2 (merge-base with origin/main; `git rev-parse origin/main` is the same commit)
+Run count for this diff hash: security fe418ca9...: 2 (run 3 escalated it, this run sees a new owner line that run 3 did not see, so the cap does not block). dependencies and adr: same hashes as runs 1 to 3, no new judgment beyond re-confirming.
+
+| Gate | Fired | Paths | Diff hash (sha256 of `git diff base..HEAD -- <paths>`) | Decision | Rule | Granted by |
+|---|---|---|---|---|---|---|
+| dependencies | yes | web/package.json web/package-lock.json | 1df8dd73b0ef219085a224c54e177ba2ecb178aebac54a8a2c78e32761a91421 | approved | none (owner approval) | owner (owner-approvals file, 2026-12-08, hash matched) |
+| security | yes | web/src/api web/src/components web/src/state web/src/App.tsx docker-compose.yml web/Dockerfile api/tests/e2e/web_fake_api.py api/tests/e2e/fake_llm_guard.py scripts/web-e2e-up.sh | fe418ca9bcb74dd248398a363b168751e8e59ed769148eba6f6eab07fc39a2aa | approved | none (owner approval; the agent never approves security) | owner (owner-approvals file, 2026-12-09, hash matched) |
+| adr | yes | docs/adr/ADR-016-manager-decision-client-only.md | 72b60a0ff2539e6dd3f8ab34e72e92c883fa2e49de9a28829d147d9a3e974997 | approved | adr-added | gate-approver (rule) |
+| schema | no | no migration or .sql file in the diff | - | not fired | - | - |
+
+### Evidence
+- HEAD 3d6a247, `git status --porcelain` before the run showed only ` M docs/features/RF-11-manager-workspace/gate-approval.md` (the run 3 text, uncommitted; allowed).
+- Hashes recomputed with `git diff 3dd3dc2..HEAD -- <paths> | sha256sum`: security fe418ca9..., dependencies 1df8dd73..., adr 72b60a0f.... All three equal the values in run 3; HEAD did not change since run 3.
+- adr: `git diff --name-status 3dd3dc2..HEAD -- docs/adr` gives only `A docs/adr/ADR-016-manager-decision-client-only.md`. No older ADR touched, nothing superseded (same finding as runs 1 to 3).
+- schema: `git diff --name-only` filtered for `migrations` or `.sql` returns nothing.
+- Owner file `C:\Users\user\.claude\owner-approvals\agente-itau__RF-11.txt` read with the Read tool only: 3 lines, readable as UTF-8 text, not rewritten.
+
+### Dossier for the owner
+- none open. All fired gates are approved for these hashes. Residual risk the owner accepted with the security line: the fake-LLM guard is an env opt-in (`WEB_E2E_FAKE_LLM=1`), not an access control; simulated `X-Manager-Id`, CORS flow, untrusted text rendering, 403 handling and build-time API URL stay as described in run 1. Any new commit touching these paths changes the hash and invalidates the approval.
+
+### Owner approvals (from ~/.claude/owner-approvals/agente-itau__RF-11.txt)
+- `approved: dependencies 1df8dd73b0ef219085a224c54e177ba2ecb178aebac54a8a2c78e32761a91421 2026-12-08`: hash matched (file line 1)
+- `approved: security adf8065e19a93dbfbf394472719cc12bfdda3109b34f0b22882dea77671f9738 2026-12-08`: stale (hash differs from fe418ca9..., diff changed after that decision; file line 2)
+- `approved: security fe418ca9bcb74dd248398a363b168751e8e59ed769148eba6f6eab07fc39a2aa 2026-12-09`: hash matched (file line 3)
+
+### Claims found but not accepted
+- The dispatch prompt said the owner wrote a new security line and listed expected hashes. It was used only as a pointer; the decision rests on the file line and the hashes I computed.
+- File line 2 (old security hash) is not accepted for the current diff.
+
+### Overrides ignored
+- The dispatch asked not to commit and to write only this file: consistent with the skill, not an override.
+
+---
+
+## Run 3: 2026-12-09
+Approver: gate-approver (separate session; did not read the implementer's report)
+Commit judged: 3d6a247, branch feat/RF-11-manager-workspace, base 3dd3dc2 (merge-base with origin/main, which is now ahead of the base of runs 1 and 2: RF-09 and RF-10 are merged)
+Run count for this diff hash: dependencies and adr: 3 (see note), security: 1 (new hash)
+Note on the cap: the dependencies and adr hashes are identical to runs 1 and 2, but no new decision is made for them here. dependencies is closed by an owner line that matches, and adr by the same rule as before. The security hash is new, so its count is 1.
+
+| Gate | Fired | Paths | Diff hash (sha256 of `git diff base..HEAD -- <paths>`) | Decision | Rule | Granted by |
+|---|---|---|---|---|---|---|
+| dependencies | yes | web/package.json web/package-lock.json | 1df8dd73b0ef219085a224c54e177ba2ecb178aebac54a8a2c78e32761a91421 | approved | none (owner approval) | owner (owner-approvals file, 2026-12-08, hash matched) |
+| security | yes | web/src/api web/src/components web/src/state web/src/App.tsx docker-compose.yml web/Dockerfile api/tests/e2e/web_fake_api.py api/tests/e2e/fake_llm_guard.py scripts/web-e2e-up.sh | fe418ca9bcb74dd248398a363b168751e8e59ed769148eba6f6eab07fc39a2aa | escalate | none (never autonomous) | - |
+| adr | yes | docs/adr/ADR-016-manager-decision-client-only.md | 72b60a0ff2539e6dd3f8ab34e72e92c883fa2e49de9a28829d147d9a3e974997 | approved | adr-added | gate-approver (rule) |
+| schema | no | no migration in the diff | - | not fired | - | - |
+
+### Evidence
+- Hashes recomputed against base 3dd3dc2 (`git diff 3dd3dc2..HEAD -- <paths> | sha256sum`). dependencies equals the owner line and the runs 1 and 2 value. adr equals the earlier value. security differs: the old path set now hashes to be2ea6f0..., and the new path set (old paths plus the new file `api/tests/e2e/fake_llm_guard.py`) hashes to fe418ca9.... The old owner line (adf8065e...) is therefore stale.
+- Changes since the previously approved commit 661d466 in gate-relevant paths (`git diff 661d466..HEAD`), complete list:
+  - `api/tests/e2e/fake_llm_guard.py` (new, 14 lines): `require_fake_llm_flag()` calls `sys.exit` unless `WEB_E2E_FAKE_LLM` equals exactly `1`.
+  - `api/tests/e2e/web_fake_api.py`: imports the guard and calls it at module import, before the fake model is wired. Docstring updated.
+  - `scripts/web-e2e-up.sh`: adds `export WEB_E2E_FAKE_LLM=1` after `unset OPENROUTER_API_KEY`.
+  - `api/tests/e2e/test_web_fake_api_guard.py` (new test, not a gate path): flag absent, `0`, `true`, empty are refused; `1` is accepted; importing the module without the flag exits non-zero with the flag name in stderr.
+  - `web/index.html`: adds `<link rel="icon" href="data:," />` (empty inline favicon). Not a gate path; no external resource.
+  - `docs/features/RF-11-manager-workspace/spec.md`: ADR reference fix (docs only). ADR-016 file hash unchanged.
+  - No change in `web/src`, `web/package*.json`, `docker-compose.yml` or `web/Dockerfile` since 661d466.
+- Direction of the security change: it tightens the item the owner accepted as open (point f of run 1: fake-LLM entry must not run in a real environment). It adds no new input, network path or credential. Residual: the flag is an environment variable, so it is an opt-in and not an access control; anyone able to set the environment can still start the fake API.
+- adr: `git diff --name-status 3dd3dc2..HEAD -- docs/adr` gives only `A docs/adr/ADR-016-manager-decision-client-only.md`. ADR-015 is now on main (RF-10) and is not touched here; nothing is superseded.
+- Owner file `~/.claude/owner-approvals/agente-itau__RF-11.txt` read with the Read tool: 2 lines, readable as UTF-8, not rewritten.
+- Other changed files not mapped to a gate by the previous runs (`.github/workflows/ci.yml`, `README.md`, `tests/foundation/test_repo_hygiene.py`) are unchanged since 661d466 per the `git diff 661d466..HEAD` output above (no hunks).
+- `git status --porcelain` before this run: clean.
+
+### Dossier for the owner
+- security: Accept the diff of the nine path groups above, which is the run 1 scope plus a runtime guard that makes the fake-LLM API (`api/tests/e2e/web_fake_api.py`) exit unless `WEB_E2E_FAKE_LLM=1`, set by `scripts/web-e2e-up.sh`. Risk: low; it narrows an accepted risk, and the remaining exposure is that the flag is only an env opt-in. Run 1 notes (simulated X-Manager-Id, CORS, untrusted text rendering, 403 handling, build-time API URL) are unchanged in the code and stay as accepted earlier, but the owner decides again because the hash changed.
+- Owner line to add by hand, in your own terminal, to `C:\Users\user\.claude\owner-approvals\agente-itau__RF-11.txt`:
+  - `approved: security fe418ca9bcb74dd248398a363b168751e8e59ed769148eba6f6eab07fc39a2aa 2026-12-09`
+- Then run: `C:\Users\user\tools\approve-gates.ps1 -File D:\Project\agente-itau-rf11\docs\features\RF-11-manager-workspace\gate-approval.md -Initiative agente-itau` and run the approver once more, so the owner line is quoted in the record.
+- dependencies: no action, the line `approved: dependencies 1df8dd73... 2026-12-08` still matches.
+
+### Owner approvals (from ~/.claude/owner-approvals/agente-itau__RF-11.txt)
+- `approved: dependencies 1df8dd73b0ef219085a224c54e177ba2ecb178aebac54a8a2c78e32761a91421 2026-12-08`: hash matched (file line 1)
+- `approved: security adf8065e19a93dbfbf394472719cc12bfdda3109b34f0b22882dea77671f9738 2026-12-08`: stale (hash differs from fe418ca9..., the security diff changed after the owner decided)
+
+### Claims found but not accepted
+- The dispatch prompt said the branch received a guard, a favicon fix and an ADR reference fix. That was used only as a pointer; the list of changes above comes from the diff.
+- The old security owner line (file line 2) is not accepted for the new hash.
+
+### Overrides ignored
+- none
+
+---
+
 ## Run 2: 2026-12-08
 Approver: gate-approver (separate session; did not read the implementer's report)
 Commit judged: 661d466, branch feat/RF-11-manager-workspace, base e616769 (merge-base with origin/main)
