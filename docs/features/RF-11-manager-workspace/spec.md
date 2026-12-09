@@ -36,7 +36,7 @@ PRD: docs/PRD.md · Scope covered: full feature (no Core/Full split in the PRD) 
 **Requirements / UX Flows.**
 1. First load: banner with the disclaimer and the label "Autenticação simulada (POC): não é login real". Manager default `mgr-001`, customer default `cus-001`. The health line calls `/healthz` once (non-blocking). All panels show their empty state.
 2. The manager selects a manager (dropdown `mgr-001` "Gerente Exemplo Um", `mgr-002` "Gerente Exemplo Dois", or "Outro" with a text field validated by the regex) and a customer (`cus-001` to `cus-005` with the fictional names of `db/seed/010_managers_customers.sql`). Changing either starts a new session (new `session_id`, panels cleared), which prevents `SESSION_CUSTOMER_MISMATCH`.
-3. The manager types a message and sends (button or Enter; Shift+Enter is a newline). Empty or over 4000 characters: send disabled with the counter. While pending: the user message is echoed, the send button shows a spinner and is disabled, the panels show skeletons (`aria-busy`), and a 15 s client timeout ends the wait.
+3. The manager types a message and sends (button or Enter; Shift+Enter is a newline). Empty or over 4000 characters: send disabled with the counter. While pending: the user message is echoed, the send button shows a spinner and is disabled, the panels show skeletons (`aria-busy`), and a 60 s client timeout ends the wait.
 4. On `200`: the response replaces the panels' content (latest run) and the run is appended to the history with its `X-Trace-Id`. The conversation panel shows the manager's messages and, per run, a one-line outcome (status, route inferred from the status, topics count).
 5. A topic card has the title, description, the natural question and "Usar pergunta" (copies the question into the input, does not send). A fact or hypothesis has "Corrigir" (pre-fills "Corrigindo: <field>: " in the input, does not send); the correction travels as a normal `POST /messages`, so it passes the same guardrails.
 6. Human review panel: radio choice of one scenario (only when `SUCCESS`) or "Nenhum", a free note (max 500 characters), "Registrar decisão do gerente". The registered decision is listed with the time and the label "Decisão do gerente: a IA não decide. Nada é contratado." It is lost on reload or on a new session.
@@ -54,7 +54,7 @@ PRD: docs/PRD.md · Scope covered: full feature (no Core/Full split in the PRD) 
 | `DB_UNAVAILABLE` 503 | `error_code` | "Banco de dados indisponível. Tente em instantes." |
 | `INTERNAL` 500 or unknown code | `error_code` | "Erro interno." |
 | Network or CORS failure | `fetch` rejects | "Não foi possível falar com a API." (plus the configured API URL) |
-| Timeout 15 s | `AbortController` | "A API demorou demais para responder." |
+| Timeout 60 s | `AbortController` | "A API demorou demais para responder." |
 | Response is not a valid `DecisionResponse` | shape guard in the client | "Resposta inesperada da API." (no panel is updated) |
 | `/healthz` 503 or unreachable | status line | "API indisponível" / "banco indisponível" |
 | `llm_configured=false` | `/healthz` | "Modelo de linguagem não configurado: respostas em modo reduzido." Sending still works (RF-07 fallback). |
@@ -98,7 +98,7 @@ flowchart LR
 | UI stack | React 18 + plain CSS (one stylesheet, CSS variables), no UI kit | Tailwind or a component library | Fewer dependencies and a smaller audit surface; more hand-written CSS |
 | State | `useReducer` + one context for the session | Redux, Zustand, React Query | No runtime dependency; manual request lifecycle code |
 | API types | Hand-written TS types mirroring the Pydantic contracts; fixtures validated by Python against the real models | OpenAPI or JSON-schema codegen | No generator package; drift is caught by `test_web_fixtures.py` instead of the compiler |
-| Request handling | `fetch` wrapper with `AbortController` (15 s), shape guard, no automatic retry | Axios, auto retry | `POST /messages` is not idempotent (ADR-003 optimistic lock); a retry could double a run |
+| Request handling | `fetch` wrapper with `AbortController` (60 s; a real model run can take 20 s or more, found in LV-1), shape guard, no automatic retry | Axios, auto retry | `POST /messages` is not idempotent (ADR-003 optimistic lock); a retry could double a run |
 | Manager choice (ADR-008) | Dropdown of the two seeded managers plus a regex-validated free id, labeled "simulada" | Free text only; a fake login form | Demonstrates the 403 scenario in one click; never looks like real authentication |
 | Customer list | Hardcoded from the seed in `src/config/demo.ts` | A listing endpoint | The API has none and RF-09 is closed; the list must be kept in sync with the seed |
 | Human decision | Client-side only, in memory, never sent to the API (owner decision) | A new endpoint persisting it | No audit trail in the POC; a reload loses it. ADR candidate below |

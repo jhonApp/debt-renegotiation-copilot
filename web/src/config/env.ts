@@ -5,6 +5,6 @@ export const API_BASE_URL: string = (raw && raw.length > 0 ? raw : "http://local
   /\/+$/,
   "",
 );
-export const REQUEST_TIMEOUT_MS = 15_000;
+export const REQUEST_TIMEOUT_MS = 60_000;
 export const MAX_MESSAGE_LENGTH = 4000;
 export const MAX_NOTE_LENGTH = 500;

@@ -108,7 +108,7 @@ describe("client", () => {
     expect((error as ApiError).kind).toBe("network");
   });
 
-  it("times out after 15 seconds", async () => {
+  it("times out after 60 seconds", async () => {
     vi.useFakeTimers();
     const fetchFn = vi.fn(
       (_url: string, init: RequestInit) =>
@@ -119,7 +119,7 @@ describe("client", () => {
         }),
     ) as unknown as typeof fetch;
     const pending = createClient({ fetchFn }).postMessage("mgr-001", REQUEST).catch((e: unknown) => e);
-    await vi.advanceTimersByTimeAsync(14_999);
+    await vi.advanceTimersByTimeAsync(59_999);
     let settled = false;
     void pending.then(() => (settled = true));
     await Promise.resolve();
