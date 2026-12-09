@@ -19,7 +19,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-12 | Evals | 4 | RF-06, RF-07 | yes | 4/4 | 13/13 | passed | success | 2026-12-08 aa04f0b |
 | RF-13 | Manager Workspace visual redesign | 5 | RF-11 | yes | 3/3 | 14/14 | n/a | success | 2026-12-09 95a8cd3 |
 | RF-14 | Evals sync to Langfuse (optional) | 5 | RF-10, RF-12 | yes | 3/3 | 7/9 | pending | success | 2026-12-09 ba0c05d |
-| RF-15 | Manager Workspace prototype fidelity | 6 | RF-13 | yes | 0/4 | 0/16 | n/a | spec ready | none |
+| RF-15 | Manager Workspace prototype fidelity | 6 | RF-13 | yes | 4/4 | 16/16 | n/a | success | 2026-12-09 d8e57e8 |
 | RF-16 | Langfuse step-level tracing (optional) | 6 | RF-09, RF-10 | yes | 4/4 | 12/12 | passed | success | 2026-12-09 07d1777 |
 
 ## Criteria
@@ -250,8 +250,27 @@ Last run: 2026-12-09, commit 6153952 (verify-feature cycle 1: needs human; detai
 - ✓ AC-9 backend failure keeps exit code and reports, flush bounded (test_eval_langfuse_cli.py::test_backend_failure_keeps_exit_code_and_reports, test_eval_langfuse_sync.py::test_flush_is_bounded)
 - ✓ Hand-off RF-12 report to client (test_eval_langfuse_cli.py::test_handoff_rf12_report_reaches_fake_client; RAG run not exercised, no database)
 
+### RF-15. Manager Workspace prototype fidelity
+Last run: 2026-12-09, commit efa8aeb (verify-feature cycle 1: needs human; details in docs/features/RF-15-manager-workspace-prototype-fidelity/evaluation.md). Harness re-run independently: 2265 pass, 72 allowed, 0 fail. Open: `Header.test.tsx::rejects an invalid free manager id` (also fails on main e22d76e) and `HumanReviewPanel.test.tsx::registers a decision locally` time out at 5 s on this host under load; all 129 tests pass with a 30 s timeout. Closed 2026-12-09 by the owner (typed in chat: "marque o RF-15 como success com base no CI"): every check of the PR #42 CI is green on d8e57e8 (`stack`, `web` with the default 5 s test timeout, `secrets`, CodeQL and the three analyses), so the two timeouts of the dev host did not reproduce in CI and AC-3 and AC-6 are now ✓. The first CI run failed in the `stack` Docker build (the web build context has no `scripts/`, so tsc could not resolve `compare-lib.mjs` from two fidelity tests); fixed in d8e57e8 by excluding those two tests from tsc in web/tsconfig.json (they still run in vitest), with the security hash unchanged.
+- ✓ AC-1 harness exists, baseline stored (fidelity-map and fidelity-compare tests; V1, V2 re-run)
+- ✓ AC-2 frame and grid (V3, rows F)
+- ✓ AC-3 header (rows H pass; Header.test.tsx passes in the PR #42 CI; the 5 s timeout seen on the dev host is pre-existing on main)
+- ✓ AC-4 section labels (V3, F-06)
+- ✓ AC-5 conversation (ConversationPanel.test.tsx; rows C)
+- ✓ AC-6 human review (rows R pass; HumanReviewPanel.test.tsx passes in the PR #42 CI; the dev-host timeout was load-related)
+- ✓ AC-7 readiness (visuals, StatusChip, RuleDonut, ReadinessPanel tests; rows D)
+- ✓ AC-8 pending items and topics (labels, TopicsPanel tests)
+- ✓ AC-9 facts, hypotheses, conflict (EvidencePanel and labels tests; V5)
+- ✓ AC-10 scenarios (ScenariosPanel, CapacityBar, labels tests; rows S)
+- ✓ AC-11 debug footer (DebugPanel.test.tsx; rows G)
+- ✓ AC-12 403 screen (ErrorBanner tests; row X-01)
+- ✓ AC-13 error banner, skeletons, spinner (rows X; frames erro, timeout, carregando)
+- ✓ AC-14 raw codes (labels tests; raw-code scan clean)
+- ✓ AC-15 deliberate differences (tokens tests; global checks; allow-list reasons)
+- ✓ AC-16 regression and scope (build passes; scope and no-dependency checks; no third-party request)
+
 ### RF-16. Langfuse step-level tracing (optional)
-Last run: 2026-12-09, commit 07d1777 (verify-feature cycle 2: needs human, waiting for the owner to close the stack-dependent soft-fail on the green CI; details in docs/features/RF-16-langfuse-step-tracing/evaluation.md). Closed 2026-12-09 by the owner (typed in chat: "marque o RF-16 como success com base no CI"): every check of the PR #43 CI is green on 07d1777 (`stack`, `web`, `secrets`, CodeQL and the three analyses), which covers the stack-dependent tests the verifier could not run (the verifier did not read the `stack` job logs). The live check (AC-12) was run by the owner against Langfuse US with the evidence in evidence/live-trace.md.
+Last run: 2026-12-09, commit 07d1777 (verify-feature cycle 2: needs human, waiting for the owner to close the stack-dependent soft-fail on the green CI; details in docs/features/RF-16-langfuse-step-tracing/evaluation.md). Closed 2026-12-09 by the owner (typed in chat: "marque o RF-16 como success com base no CI"): every check of the PR #43 CI is green on 07d1777 (`stack`, `web`, `secrets`, CodeQL and the three analyses), which covers the stack-dependent tests the verifier could not run (the verifier did not read the `stack` job logs). The live check (AC-12) was run on 2026-12-09, at the owner's request and from the owner's api container environment, against Langfuse US, with the evidence in evidence/live-trace.md.
 - ✓ AC-1 flag off: nothing imported or built, factories return their input, events identical (test_langfuse_trace_observer.py::test_flag_off_builds_nothing_and_imports_nothing, test_adapters_factory.py::test_flag_off_returns_inputs_unchanged, test_run_events.py::test_events_identical_with_trace_turns_on_and_off)
 - ✓ AC-2 one trace per turn with ids, session and tags (test_langfuse_trace_observer.py::test_one_trace_per_turn_with_ids_session_and_tags, test_turn_trace.py::test_root_input_and_output_summaries)
 - ✓ AC-3 tree, parents, durations, retries folded, rules and scenarios (test_turn_trace.py)
@@ -263,5 +282,5 @@ Last run: 2026-12-09, commit 07d1777 (verify-feature cycle 2: needs human, waiti
 - ✓ AC-9 three scores (test_turn_trace.py)
 - ✓ AC-10 concurrent turns do not mix; own events, /debug/runs and RF-14 sync unchanged (test_langfuse_trace_observer.py::test_concurrent_turns_do_not_mix; existing suites green)
 - ✓ AC-11 hand-off through the real runner, graph and both workers (test_langfuse_trace_handoff.py)
-- ✓ AC-12 trace read back from Langfuse US (evidence/live-trace.md, owner run 2026-12-09, model none, cost US$ 0; tree and scores agree with live_trace_check.py)
+- ✓ AC-12 trace read back from Langfuse US (evidence/live-trace.md, run 2026-12-09 at the owner's request, model none, cost US$ 0; tree and scores agree with live_trace_check.py)
 Verified (verify-feature): ruff and mypy --strict clean; api/tests 561 passed, 6 skipped, 67 errors in 4 runs, plus ../tests 9 passed, 7 skipped; the 67 errors are identical on main 879bdbc (need .env.local and the stack); no intermittent failure reproduced; security (owner line, hash cd836cbe) and adr (rule adr-added) gates approved; cycle 2 (07d1777): weak assertion strengthened, live evidence accepted, same 561/6/67 counts, gate hashes recomputed and matching; open: owner sentence closing the stack-dependent soft-fail on CI.

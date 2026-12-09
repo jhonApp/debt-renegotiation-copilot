@@ -1,10 +1,8 @@
-import { copy } from "../copy/pt-BR";
 import type { FactValue } from "../api/types";
+import { objectiveLabel } from "./labels";
 import { formatCents } from "./money";
 
-export function fieldLabel(field: string): string {
-  return copy.fieldLabels[field] ?? field;
-}
+export { fieldLabel } from "./labels";
 
 const MONEY_FIELD = /capacity|income|balance|amount|cents|charges|installment/;
 
@@ -12,6 +10,7 @@ const MONEY_FIELD = /capacity|income|balance|amount|cents|charges|installment/;
 export function formatFactValue(field: string, value: FactValue): string {
   if (value === null) return "-";
   if (typeof value === "number" && MONEY_FIELD.test(field)) return formatCents(value);
+  if (field === "renegotiation_objective" && typeof value === "string") return objectiveLabel(value);
   if (typeof value === "boolean") return value ? "sim" : "não";
   return String(value);
 }

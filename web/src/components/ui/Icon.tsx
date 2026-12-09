@@ -1,5 +1,20 @@
 // Decorative inline SVG icons (always aria-hidden): the text next to them carries the meaning.
-export type IconName = "sparkle" | "check" | "x" | "dash" | "arrow" | "bang" | "plus";
+export type IconName =
+  | "sparkle"
+  | "check"
+  | "x"
+  | "dash"
+  | "arrow"
+  | "bang"
+  | "plus"
+  | "info"
+  | "swap"
+  | "copy"
+  | "forbidden"
+  | "chevron-down"
+  | "chevron-right"
+  | "warning"
+  | "refresh";
 
 export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   const common = { width: size, height: size, viewBox: "0 0 24 24", "aria-hidden": true, focusable: false } as const;
@@ -39,6 +54,61 @@ export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
       return (
         <svg {...common} className="icon" {...stroke}>
           <path d="M12 5v14M5 12h14" />
+        </svg>
+      );
+    case "info":
+      return (
+        <svg {...common} className="icon" {...stroke}>
+          <circle cx="12" cy="12" r="9.5" />
+          <path d="M12 11v6" />
+          <circle cx="12" cy="7.4" r="0.6" fill="currentColor" />
+        </svg>
+      );
+    case "swap":
+      return (
+        <svg {...common} className="icon" {...stroke}>
+          <path d="M5 8h13M14 4l4 4-4 4M19 16H6M10 12l-4 4 4 4" />
+        </svg>
+      );
+    case "copy":
+      return (
+        <svg {...common} className="icon" {...stroke}>
+          <rect x="8.5" y="8.5" width="11" height="11" rx="2.5" />
+          <path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5" />
+        </svg>
+      );
+    case "forbidden":
+      return (
+        <svg {...common} className="icon" {...stroke}>
+          <circle cx="12" cy="12" r="9.5" />
+          <path d="M5.3 5.3 18.7 18.7" />
+        </svg>
+      );
+    case "chevron-down":
+      return (
+        <svg {...common} className="icon" {...stroke}>
+          <path d="M6 9.5 12 15.5 18 9.5" />
+        </svg>
+      );
+    case "chevron-right":
+      return (
+        <svg {...common} className="icon" {...stroke}>
+          <path d="M9.5 6 15.5 12 9.5 18" />
+        </svg>
+      );
+    case "warning":
+      return (
+        <svg {...common} className="icon" {...stroke}>
+          <path d="M12 3.5 21.5 20h-19Z" />
+          <path d="M12 10v4.5" />
+          <circle cx="12" cy="17.2" r="0.6" fill="currentColor" />
+        </svg>
+      );
+    case "refresh":
+      return (
+        <svg {...common} className="icon" {...stroke}>
+          <path d="M20 12a8 8 0 1 1-2.6-5.9" />
+          <path d="M20 4v5h-5" />
         </svg>
       );
     case "bang":

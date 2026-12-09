@@ -2,7 +2,9 @@ import { useEffect, useRef, type KeyboardEvent } from "react";
 import { MAX_MESSAGE_LENGTH } from "../config/env";
 import { copy } from "../copy/pt-BR";
 import { useSession } from "../state/SessionContext";
+import { isAccessDenied } from "../api/errors";
 import { Panel } from "./Panel";
+import { Icon } from "./ui/Icon";
 
 export function ConversationPanel() {
   const { state, actions } = useSession();
@@ -34,14 +36,21 @@ export function ConversationPanel() {
   return (
     <Panel id="conversation" title={copy.conversation.title}>
       <div className="messages" role="log" aria-live="off" aria-busy={state.pending}>
-        {state.messages.length === 0 && <p className="empty">{copy.conversation.empty}</p>}
-        {state.messages.map((message) => {
+        {state.messages.length === 0 && <p className="empty idle">{copy.conversation.empty}</p>}
+        {state.messages.map((message, index) => {
           const run = state.runs.find((r) => r.messageId === message.id);
+          // "Não enviada": the last message when the send failed for a reason other than access (the grid is gone then)
+          const failed = !run && index === state.messages.length - 1 && state.error !== null && !isAccessDenied(state.error.error);
           return (
             <div key={message.id} className="message">
-              <p className="bubble">
-                <span className="who">{copy.conversation.youSaid}:</span> {message.text}
-              </p>
+              <span className="message-caption">{copy.conversation.caption(index + 1)}</span>
+              <div className="bubble">{message.text}</div>
+              {failed && (
+                <span className="unsent">
+                  <Icon name="warning" size={14} />
+                  {copy.conversation.unsent}
+                </span>
+              )}
               {run && (
                 <p className="outcome">
                   {copy.conversation.outcome(
@@ -61,6 +70,7 @@ export function ConversationPanel() {
           id="message-input"
           ref={input}
           rows={3}
+          placeholder={copy.conversation.placeholder}
           value={state.draft}
           aria-describedby="message-counter"
           onChange={(e) => actions.setDraft(e.target.value)}
@@ -70,7 +80,7 @@ export function ConversationPanel() {
           <span id="message-counter" className={tooLong ? "counter over" : "counter"}>
             {copy.conversation.counter(length, MAX_MESSAGE_LENGTH)}
           </span>
-          <button type="button" className="primary" disabled={!canSend} onClick={submit}>
+          <button type="button" className={state.pending ? "primary busy" : "primary"} disabled={!canSend} onClick={submit}>
             {state.pending ? (
               <>
                 <span className="spinner" aria-hidden="true" /> {copy.conversation.sending}

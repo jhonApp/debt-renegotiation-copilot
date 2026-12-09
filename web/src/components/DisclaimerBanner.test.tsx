@@ -32,7 +32,7 @@ describe("DisclaimerBanner", () => {
     const third = renderWithSession(<App />, failing);
     await sendMessage(third.user, screen, "oi");
     await waitFor(() => expect(failing.postMessage).toHaveBeenCalled());
-    await waitFor(() => expect(screen.getByRole("button", { name: "Enviar" })).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByTestId("error-banner")).toBeInTheDocument());
     expect(within(screen.getByRole("note", { name: "Aviso" })).getByText(DISCLAIMER)).toBeVisible();
   });
 });
