@@ -20,7 +20,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-13 | Manager Workspace visual redesign | 5 | RF-11 | yes | 3/3 | 14/14 | n/a | success | 2026-12-09 95a8cd3 |
 | RF-14 | Evals sync to Langfuse (optional) | 5 | RF-10, RF-12 | yes | 3/3 | 7/9 | pending | success | 2026-12-09 ba0c05d |
 | RF-15 | Manager Workspace prototype fidelity | 6 | RF-13 | yes | 0/4 | 0/16 | n/a | spec ready | none |
-| RF-16 | Langfuse step-level tracing (optional) | 6 | RF-09, RF-10 | yes | 4/4 | 12/12 | passed | needs human | 2026-12-09 07d1777 |
+| RF-16 | Langfuse step-level tracing (optional) | 6 | RF-09, RF-10 | yes | 4/4 | 12/12 | passed | success | 2026-12-09 07d1777 |
 
 ## Criteria
 
@@ -251,7 +251,7 @@ Last run: 2026-12-09, commit 6153952 (verify-feature cycle 1: needs human; detai
 - ✓ Hand-off RF-12 report to client (test_eval_langfuse_cli.py::test_handoff_rf12_report_reaches_fake_client; RAG run not exercised, no database)
 
 ### RF-16. Langfuse step-level tracing (optional)
-Last run: 2026-12-09, commit 07d1777 (verify-feature cycle 2: needs human, waiting for the owner to close the stack-dependent soft-fail on the green CI; details in docs/features/RF-16-langfuse-step-tracing/evaluation.md)
+Last run: 2026-12-09, commit 07d1777 (verify-feature cycle 2: needs human, waiting for the owner to close the stack-dependent soft-fail on the green CI; details in docs/features/RF-16-langfuse-step-tracing/evaluation.md). Closed 2026-12-09 by the owner (typed in chat: "marque o RF-16 como success com base no CI"): every check of the PR #43 CI is green on 07d1777 (`stack`, `web`, `secrets`, CodeQL and the three analyses), which covers the stack-dependent tests the verifier could not run (the verifier did not read the `stack` job logs). The live check (AC-12) was run by the owner against Langfuse US with the evidence in evidence/live-trace.md.
 - ✓ AC-1 flag off: nothing imported or built, factories return their input, events identical (test_langfuse_trace_observer.py::test_flag_off_builds_nothing_and_imports_nothing, test_adapters_factory.py::test_flag_off_returns_inputs_unchanged, test_run_events.py::test_events_identical_with_trace_turns_on_and_off)
 - ✓ AC-2 one trace per turn with ids, session and tags (test_langfuse_trace_observer.py::test_one_trace_per_turn_with_ids_session_and_tags, test_turn_trace.py::test_root_input_and_output_summaries)
 - ✓ AC-3 tree, parents, durations, retries folded, rules and scenarios (test_turn_trace.py)
