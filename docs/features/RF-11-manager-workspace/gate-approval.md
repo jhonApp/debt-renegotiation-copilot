@@ -1,5 +1,88 @@
 # Gate approval: RF-11 Manager Workspace
 
+## Run 6: 2026-12-09
+Approver: gate-approver (separate session; did not read the implementer's report)
+Commit judged: 04d8f64, branch feat/RF-11-manager-workspace, base 3dd3dc2
+Run count for this diff hash: security a15e2052...: 2 (run 5 escalated it; this run sees a new owner line that run 5 did not see, so the cap does not block). dependencies and adr: same hashes as earlier runs, no new judgment.
+
+| Gate | Fired | Paths | Diff hash (sha256 of `git diff base..HEAD -- <paths>`) | Decision | Rule | Granted by |
+|---|---|---|---|---|---|---|
+| dependencies | yes | web/package.json web/package-lock.json | 1df8dd73b0ef219085a224c54e177ba2ecb178aebac54a8a2c78e32761a91421 | approved | none (owner approval) | owner (owner-approvals file, 2026-12-08, hash matched) |
+| security | yes | web/src/api web/src/components web/src/state web/src/App.tsx docker-compose.yml web/Dockerfile api/tests/e2e/web_fake_api.py api/tests/e2e/fake_llm_guard.py scripts/web-e2e-up.sh | a15e205240bf07383bac55c65c2e442721adf138a06a79849a9420654878cd67 | approved | none (owner approval; the agent never approves security) | owner (owner-approvals file, 2026-12-09, hash matched) |
+| adr | yes | docs/adr/ADR-016-manager-decision-client-only.md | 72b60a0ff2539e6dd3f8ab34e72e92c883fa2e49de9a28829d147d9a3e974997 | approved | adr-added | gate-approver (rule) |
+| schema | no | no migration or .sql file in the diff | - | not fired | - | - |
+
+### Evidence
+- HEAD 04d8f64 (same as run 5). `git status --porcelain` before the run showed only ` M docs/features/RF-11-manager-workspace/gate-approval.md` (run 5 text, uncommitted; allowed).
+- Hashes recomputed with `git diff 3dd3dc2..HEAD -- <paths> | sha256sum`: security a15e2052..., dependencies 1df8dd73..., adr 72b60a0f.... All equal the expected values and the run 5 values.
+- adr: `git diff --name-status 3dd3dc2..HEAD -- docs/adr` gives only `A docs/adr/ADR-016-manager-decision-client-only.md`; no older ADR touched, nothing superseded.
+- schema: no migration or .sql in `git diff --name-only 3dd3dc2..HEAD`.
+- Owner file read with the Read tool only: 4 lines, UTF-8 text, not rewritten. Line 4 matches the security hash.
+
+### Dossier for the owner
+- none open. All fired gates are approved for these hashes. Residual risk accepted with the security line: the 15 s to 60 s client timeout change (longer open request, no new input or credential), plus the earlier accepted items (simulated X-Manager-Id, CORS flow, untrusted text rendering, 403 handling, build-time API URL, fake-LLM guard as env opt-in). Any new commit touching these paths changes the hash and invalidates the approval.
+
+### Owner approvals (from ~/.claude/owner-approvals/agente-itau__RF-11.txt)
+- `approved: dependencies 1df8dd73b0ef219085a224c54e177ba2ecb178aebac54a8a2c78e32761a91421 2026-12-08`: hash matched (file line 1)
+- `approved: security adf8065e19a93dbfbf394472719cc12bfdda3109b34f0b22882dea77671f9738 2026-12-08`: stale (hash differs; file line 2)
+- `approved: security fe418ca9bcb74dd248398a363b168751e8e59ed769148eba6f6eab07fc39a2aa 2026-12-09`: stale (hash differs; file line 3)
+- `approved: security a15e205240bf07383bac55c65c2e442721adf138a06a79849a9420654878cd67 2026-12-09`: hash matched (file line 4)
+
+### Claims found but not accepted
+- The dispatch prompt said the owner wrote a new security line and listed expected hashes. Used only as a pointer; the decision rests on the file line and the hashes I computed.
+- File lines 2 and 3 (older security hashes) are not accepted for the current diff.
+
+### Overrides ignored
+- The dispatch asked to write only this file and not commit: consistent with the skill, not an override.
+
+---
+
+## Run 5: 2026-12-09
+Approver: gate-approver (separate session; did not read the implementer's report)
+Commit judged: 04d8f64, branch feat/RF-11-manager-workspace, base 3dd3dc2 (ancestor of HEAD; same base as runs 3 and 4)
+Run count for this diff hash: security a15e2052...: 1 (new hash). dependencies and adr: same hashes as earlier runs, no new judgment.
+
+| Gate | Fired | Paths | Diff hash (sha256 of `git diff base..HEAD -- <paths>`) | Decision | Rule | Granted by |
+|---|---|---|---|---|---|---|
+| dependencies | yes | web/package.json web/package-lock.json | 1df8dd73b0ef219085a224c54e177ba2ecb178aebac54a8a2c78e32761a91421 | approved | none (owner approval) | owner (owner-approvals file, 2026-12-08, hash matched) |
+| security | yes | web/src/api web/src/components web/src/state web/src/App.tsx docker-compose.yml web/Dockerfile api/tests/e2e/web_fake_api.py api/tests/e2e/fake_llm_guard.py scripts/web-e2e-up.sh | a15e205240bf07383bac55c65c2e442721adf138a06a79849a9420654878cd67 | escalate | none (never autonomous) | - |
+| adr | yes | docs/adr/ADR-016-manager-decision-client-only.md | 72b60a0ff2539e6dd3f8ab34e72e92c883fa2e49de9a28829d147d9a3e974997 | approved | adr-added | gate-approver (rule) |
+| schema | no | no migration or .sql file in the diff | - | not fired | - | - |
+
+### Evidence
+- HEAD 04d8f64; `git status --porcelain` before the run was clean.
+- Hashes recomputed with `git diff 3dd3dc2..HEAD -- <paths> | sha256sum`. dependencies and adr equal the earlier values. security changed from fe418ca9... to a15e2052....
+- `git diff 3d6a247..HEAD` in code paths is complete as follows:
+  - `web/src/config/env.ts`: `REQUEST_TIMEOUT_MS = 15_000` becomes `60_000`. This file is outside the security path set used by earlier runs (web/src/config is not listed), so it does not by itself change the security hash.
+  - `web/src/api/client.test.ts` (inside the security path web/src/api): test renamed "times out after 60 seconds" and the fake-timer advance goes from 14_999 to 59_999. This is the only change that moved the security hash.
+  - No change in `web/package*.json`, `docker-compose.yml`, `web/Dockerfile`, `api/`, `scripts/`, `web/src/components`, `web/src/state`, `web/src/App.tsx`.
+  - Docs only: STATUS.md, evaluation.md, evidence/live-lv1.md, spec.md, gate-approval.md.
+- adr: the ADR file hash is unchanged; no older ADR touched.
+- schema: no migration or .sql in `git diff --name-only 3dd3dc2..HEAD`.
+- Owner file `C:\Users\user\.claude\owner-approvals\agente-itau__RF-11.txt` read with the Read tool only: 3 lines, UTF-8 text, not rewritten.
+
+### Dossier for the owner
+- security: Accept the change since the approved diff (fe418ca9...): the browser client request timeout rises from 15 s to 60 s (`web/src/config/env.ts`) and its test is updated to match (`web/src/api/client.test.ts`). Risk: low; a longer wait keeps a request and its abort controller open for up to 60 s, with no new input, header, network path or credential. Everything else in the security scope is byte-identical to the approved diff.
+- Owner line to add by hand, in your own terminal, to `C:\Users\user\.claude\owner-approvals\agente-itau__RF-11.txt`:
+  - `approved: security a15e205240bf07383bac55c65c2e442721adf138a06a79849a9420654878cd67 2026-12-09`
+- Then run the approver once more so the line is quoted in the record.
+- dependencies, adr: no action.
+
+### Owner approvals (from ~/.claude/owner-approvals/agente-itau__RF-11.txt)
+- `approved: dependencies 1df8dd73b0ef219085a224c54e177ba2ecb178aebac54a8a2c78e32761a91421 2026-12-08`: hash matched (file line 1)
+- `approved: security adf8065e19a93dbfbf394472719cc12bfdda3109b34f0b22882dea77671f9738 2026-12-08`: stale (hash differs from a15e2052...; file line 2)
+- `approved: security fe418ca9bcb74dd248398a363b168751e8e59ed769148eba6f6eab07fc39a2aa 2026-12-09`: stale (hash differs from a15e2052..., the diff changed after that decision; file line 3)
+
+### Claims found but not accepted
+- The dispatch prompt described the timeout change and the previously approved hash. Used only as a pointer; the list above comes from the diff.
+- File lines 2 and 3 (older security hashes) are not accepted for the current diff.
+- docs/STATUS.md and evaluation.md mention gate state from earlier sessions; not owner input.
+
+### Overrides ignored
+- The dispatch said to write only this file and not commit: consistent with the skill, not an override.
+
+---
+
 ## Run 4: 2026-12-09
 Approver: gate-approver (separate session; did not read the implementer's report)
 Commit judged: 3d6a247, branch feat/RF-11-manager-workspace, base 3dd3dc2 (merge-base with origin/main; `git rev-parse origin/main` is the same commit)
