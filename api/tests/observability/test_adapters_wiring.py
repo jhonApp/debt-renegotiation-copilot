@@ -107,7 +107,8 @@ async def test_build_deps_with_both_flags_reaches_both_backends(
     (turn,) = trace_sink.turns
     (gen,) = [o for o in turn.observations if o.type == "generation"]
     assert turn.metadata["app_trace_id"] == "tr-e2e" and gen.input["model"] is not None
-    assert gen.level is None and "SYS" not in str(gen.input)
+    # Payloads are off: the generation input holds exactly provider and model, never any text.
+    assert gen.level is None and set(gen.input) == {"provider", "model"}
     assert len(deps.shutdown) == 1
 
 
