@@ -1,5 +1,51 @@
 # Evaluation: RF-10 Observability adapters
 
+## Cycle 2 of 4: needs human
+Date: 2026-12-08
+Commit evaluated: 03f6162, branch feat/RF-10-observability-adapters, base e616769 (origin/main)
+Judging: model-assisted (medium complexity, a live check, fired gates)
+Overrides: none. The live test was not run by this session and no key or .env.local was read. As instructed, `tests/foundation/test_stack_smoke.py` was NOT run (it recreates the shared compose stack).
+
+### Deterministic checks
+| Check | Result | Evidence |
+|---|---|---|
+| Full suite (lint, typecheck, tests) | pass, with one soft-fail | ruff clean; mypy --strict app evals: 78 files, no issues; `api/tests` 541 passed, 4 skipped (live tier), after setting `MCP_SERVER_URL=http://localhost:8082` (see Environment note); `../tests` minus stack smoke: 11 passed. Stack smoke not run (soft-fail below) |
+| Named tests exist and ran | pass | Unchanged since cycle 1 (code identical); the observability tests ran in the full run. `test_langfuse_live` skipped by design (live tier) |
+| Test diff against the base | pass | `api/tests` diff is 764 insertions, 0 deletions; no new skip or xfail |
+| Architecture contracts | pass | No architecture-test config in the diff |
+| Component Overview | pass | Same code as cycle 1 |
+| Live evidence | pass | `evidence/live-langfuse.md`: model `deepseek/deepseek-v4.1-flash-1017`, date 2026-12-08, cost US$ 0.0000183 (cap 0.01), 1 call (cap 2), commit 85aec4d, host `https://us.cloud.langfuse.com`, shortened output (usage 125/21, observation fields); no key or text in the file (grep for key prefixes: none). `git diff --name-only a2bbf27..HEAD` lists only docs/STATUS.md, evaluation.md and the evidence file, so the code the live run used is the code under test |
+
+Environment note: the first `api/tests` run had 35 failures, all in tests that need the shared compose stack (`context/test_handoff_real_stack`, `decision/test_handoff_go_server`, `e2e`, `mcp_client`), all with `MCP server is unavailable`. The stack's MCP server is published on port 8082 while the worktree's env file points to 8081 (nothing listens there). Re-running those files with the process variable `MCP_SERVER_URL=http://localhost:8082` gave 61 passed, 1 skipped. None of those files is touched by RF-10. Together with the first run: 541 passed, 4 skipped.
+
+### Criteria
+- ✓ AC-1 to AC-3, AC-5 to AC-10: unchanged since cycle 1, tests re-ran green (see cycle 1 for the mapping)
+- ✓ AC-4 One generation per `complete()` with metadata, response and inner error unchanged: fake half passes (`test_langfuse_llm.py`, `test_langfuse_sink_matches_the_installed_sdk`). Live half judged by the spec's wording: model, date, cost, commit and host are recorded; the real SDK call (`start_observation`, langfuse 5.3.0) delivered one GENERATION `llm.complete`, confirmed by a read-back through `GET /api/public/v2/observations` with model, usage 125/21/146, cost 0.000018295 and metadata keys. Minor gap: the spec asks for the trace id as evidence; the file gives the generation name and metadata but not the trace id. Not enough to fail it. The read-back was done by hand, outside the test (stated in the file)
+
+### Gates
+- security: fired; hash recomputed against e616769 = 80f83ffb728e01d97553ea9671a14475efcc742697d41869b5e2c514aebe92ca, equals the approval record; owner approval (file, 2026-12-08), approved.
+- dependencies: fired; a8a995a885d9783613a50291b4aa6d12c20e535d43b7d356586961d622176670 equals the record; owner approval, approved.
+- adr: fired; 5d7e391cf88c3a2688d60ecfe4097c6c077d3a821879093b7dbd2e5366297f95 equals the record; approved by rule `adr-added`.
+- schema, architecture-contract: not fired. All code is unchanged since a2bbf27.
+
+### Findings
+1. Silent degradation is consistent with the spec but not documented. AC-5 and ADR-015 say a backend failure never fails or changes a run, and the evidence shows exactly that (the EU-host run passed while nothing was delivered). But `docs/observability.md` only says "the failure is printed once to stderr" and lists `LANGFUSE_HOST` with the EU default; it says nothing about regions or that wrong keys or a wrong host leave no visible signal in the run (the SDK's own errors go to its logger, not to `observer.export_error`). ADR-015 does not mention it either. Recommendation (docs only): add to `docs/observability.md` that `LANGFUSE_HOST` must match the project's region (US: `https://us.cloud.langfuse.com`), and that delivery is verified in the Langfuse UI, not by the app. Optional: a note in `.env.example`.
+2. The pin `langfuse>=3,<6` admits SDKs that break at runtime. Installed and locked: 5.3.0. It sends through OTLP (`/api/public/otel/v1/traces`, `langfuse/_client/span_processor.py`), not the legacy `/api/public/ingestion` endpoint, so the removal of the v3 REST APIs on Langfuse Cloud does not affect it. Checked the wheels: 3.0.0 and 3.3.0 are also OTLP-based (no `api/public/ingestion`), so the transport is fine across the whole range. But `LangfuseSink.record` calls `start_observation(..., as_type="generation", cost_details=...)`, and `def start_observation` does not exist in 3.0.0 or 3.3.0; it exists from 3.3.4 (also 3.4.0, 3.5.0, 3.14.0, 4.0.0). With 3.0.x to 3.3.0 the call raises `AttributeError` inside `emit`, is swallowed by design, and Langfuse silently receives nothing. The 5.x line also deprecates the `host` argument in favour of `base_url` (still accepted in 5.3.0). Only 5.3.0 was exercised live; 3.x and 4.x are untested against the code. Recommendation: raise the lower bound to the version tested (`langfuse>=5,<6`) or at least `>=3.4`, and re-lock; switch `host=` to `base_url=` when the floor is 5. No code was changed by this verification.
+3. Evidence file omits the trace id the spec lists (minor).
+4. Carried from cycle 1: the shutdown bound is 5 s per step (about 10 s worst case); `run` root span naming; privacy test split in two. Not failures.
+
+### Soft-fails
+- `tests/foundation/test_stack_smoke.py` (2 tests) not run, on the caller's instruction, because running it recreates the shared compose project `debt-renegotiation-copilot`. It passed in cycle 1 on a2bbf27, and nothing but docs changed since. The verify-feature rules say a skipped check blocks `success`, so this run cannot set it.
+- `api/tests` needed `MCP_SERVER_URL` pointed at the running stack's port 8082 (environment, not code).
+
+### What I did not verify
+- The live call itself (not re-run; judged from the evidence file and the commit diff). The read-back was not independently repeated.
+- Real OTLP/HTTP export (no collector); the flush bound against a slow backend; the 3.x/4.x SDK range against the code beyond the wheel inspection above.
+- The stated removal date of the v3 REST APIs (taken from the caller; the code does not use those APIs).
+
+### Decision for the owner
+Everything else holds: 10 of 10 criteria pass, the live check is accepted, all three gate hashes match. To reach `success` the owner must either accept the stack-smoke soft-fail (it passed in cycle 1 on the same code) or run `tests/foundation/test_stack_smoke.py` once on the shared stack, then re-run verify-feature. Findings 1 and 2 are recommendations and are not required for `success`, but finding 2 is worth fixing before relying on Langfuse.
+
 ## Cycle 1 of 4: not verified against a real provider
 Date: 2026-12-08
 Commit evaluated: a2bbf27, branch feat/RF-10-observability-adapters, base e616769 (origin/main)
