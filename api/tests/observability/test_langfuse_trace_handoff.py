@@ -198,3 +198,20 @@ async def test_payloads_on_carry_the_sanitized_request_and_never_chunk_text() ->
     assert rag.input["query"] and rag.output["doc_ids"] == ["doc-1"]
     assert CHUNK_TEXT not in json.dumps([o.input for o in turn.observations], default=str)
     assert CHUNK_TEXT not in json.dumps([o.output for o in turn.observations], default=str)
+
+
+def test_recorded_fixture_replays_into_the_full_tree() -> None:
+    """The live check replays this fixture: offline it must already build the whole tree."""
+    from app.observability.langfuse_trace import LangfuseTraceObserver
+    from tests.observability.trace_support import replay_fixture
+
+    sink = FakeTraceSink()
+    replay_fixture(
+        LangfuseTraceObserver(sink, include_payloads=False), trace_id="tr-fixture",
+        session_id=str(SESSION_ID),
+    )
+    (turn,) = sink.turns
+    assert {"analyzer", "llm.complete", "readiness", "rule.R1", "simulation", "scenario.cond-A",
+            "mcp.call simulate_renegotiation", "persist.decision"} <= names(turn)
+    assert parent_name(turn, "llm.complete") == "analyzer"
+    assert turn.session_id == str(SESSION_ID) and len(turn.scores) == 3

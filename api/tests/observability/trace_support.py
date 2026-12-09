@@ -16,6 +16,7 @@ from app.observability.turn_bag import TurnBag
 from app.observability.turn_trace import TurnRecord
 from tests.decision.states import readiness_result
 from tests.http.fakes import decision_for, record_for
+from tests.observability.trace_replay import FIXTURE, replay_fixture  # noqa: F401
 
 T0 = datetime(2026, 12, 9, 12, 0, 0, tzinfo=UTC)
 SESSION = UUID("5b7f3c1e-0d52-4a8e-9a47-6c2f8b1d9e10")
@@ -176,3 +177,15 @@ def forbidden_keys_in(turn: TurnRecord) -> set[str]:
 
 
 # ------------------------------------------------------------------ recorded turn (live check)
+
+def write_fixture() -> None:  # pragma: no cover - how the fixture was recorded
+    """Regenerate the fixture: a sanitized READY turn of the fictional dataset, no model call."""
+    import json
+
+    gen = generation()
+    data = {
+        "events": [e.to_dict() for e in timeline()],
+        "generation": {**gen.__dict__, "arrived_ms": 399},
+        "response": response_for("READY").model_dump(mode="json"),
+    }
+    FIXTURE.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

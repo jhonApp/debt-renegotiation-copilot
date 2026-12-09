@@ -9,7 +9,7 @@ Questions first, tools later. The same data lets a developer or an agent verify 
 - Python `Observer` interface. Default: JSON Lines on stdout + in-memory store of the last 200 runs.
 - Endpoints: `GET /debug/runs/{trace_id}`, `GET /debug/runs?session_id=`, `GET /debug/metrics`.
 - Go: `slog` JSON.
-- OpenTelemetry and Langfuse: optional adapters in RF-10, off by default; Langfuse wraps only the LLM call.
+- OpenTelemetry and Langfuse: optional adapters in RF-10, off by default. Langfuse records the model call (RF-10) and, with the flag on, one trace per manager turn with a tree of every step (RF-16, below).
 
 ## Common fields (every event)
 
@@ -115,3 +115,38 @@ The api image is built without the optional extra, so a flag set to `true` makes
 - **What never is sent.** The LLM key, `OPENROUTER_API_KEY`, any `LANGFUSE_*` value, prompts, raw model text and the environment. Only ids, tags, the fictional case content, counts and numbers.
 - **Fail fast.** With the flag on, before any suite runs (nothing is spent): a missing package (message with the install hint), a missing key, a host that is not http(s) or a bad flag value end with exit 2, naming the package or the variable, never a value.
 - **Failure isolation and silent failure.** A backend or SDK failure during the sync never changes the result: the reports are written, the exit code is the one the run would give, and one line `langfuse.sync_error <ExceptionClass>` goes to stderr. Flush waits at most 5 s. As with the adapters above, a wrong host or wrong keys give no signal: the summary line `langfuse: synced <n> items, <m> runs (<host>)` says what was sent, not that it arrived. Check the datasets and runs in the Langfuse UI.
+
+## Langfuse step-level tracing (optional, RF-16)
+
+With `LANGFUSE_ENABLED=true` each manager turn (`POST /messages`) becomes one Langfuse trace named `manager_turn` that shows what the agent did in every step ([ADR-019](adr/ADR-019-langfuse-step-tracing-from-events.md), which extends ADR-015 and ADR-011). It uses the same variables and the same optional extra as the adapters above; there is no new variable. With the flag off nothing changes: `langfuse` is not imported and the events, `/debug/runs` and the responses are the same.
+
+- **How.** A `LangfuseTraceObserver` joins the observer; `WorkflowRunner` keeps a per-turn bag of the turn's own events, the model generation and a few step inputs and outputs (three one-line hooks: runner, MCP client, RAG service). At `run.end` a pure builder makes the tree and a sink sends it. Start of a step = `ts - duration_ms`; the parent is the smallest enclosing interval. Rules and scenarios come from the final response, as point events at the end of their parent.
+- **Tree.** `manager_turn` > `node.context_intelligence` (`session.load`, `mcp.call get_customer_context`, `rag.search`, `context.validator`, `guardrail.input`, `analyzer` with the `llm.complete` generation inside, `guardrail.output`, `session.save`) and `node.decision` (`readiness` with `mcp.call validate_decision_readiness` and one `rule.R<n>` per rule, `routing`, `investigation`, `simulation` with `mcp.call simulate_renegotiation` and one `scenario.<condition_id>` per scenario, `response.validation`, `persist.decision`). A retried MCP call is one span with `retry` child events and `retries` in metadata. A failed step and the root have level `ERROR` and the error code as status message.
+- **Session and user.** `session_id` is the conversation id, so all turns of a conversation are one Langfuse session; `user_id` is the pseudonymized manager id. Tags: `prompt:<PROMPT_VERSION>`, `llm_mode:<mode>`, `app:debt-renegotiation-copilot`. The Langfuse environment is read by the SDK from `LANGFUSE_TRACING_ENVIRONMENT`; the app does not set it.
+- **Scores on the trace.** `readiness_status` (CATEGORICAL: `READY`, `NOT_READY`, `ERROR`, `UNSUPPORTED`; `ERROR` when the turn failed before a result), `tool_success` (BOOLEAN: every MCP call of the turn ended `ok`) and `analysis_accepted` (BOOLEAN: the output guardrail accepted the analysis; absent when no analyzer ran). They are the filters for the later "dataset from a failed run" loop.
+
+| Observation | `LOG_PAYLOADS=false` (input / output) | `LOG_PAYLOADS=true` adds |
+|---|---|---|
+| `manager_turn` | `{message_chars, customer, session}` / `{status, readiness_status, route, simulation_status, scenario_count, topic_codes, error_codes}` | input `manager_message` |
+| `mcp.call` | `{tool}` / `{status, retries, error_code}` | sanitized request and response (ids pseudonymized) |
+| `rag.search` | `{top_k, scope}` / `{doc_ids, scores, empty}` | `query` as input; never chunk text |
+| other events | the event data as is (counts, codes, flags) | nothing more |
+| `rule.R<n>`, `scenario.<id>` | `{rule_id}` / `{result}`, `{condition_id}` / `{fits_capacity}` | scenario `term_months`, `installment_cents`, `total_cents` |
+| `llm.complete` | provider, model, tokens, cost, stop reason, retries, attempt, prompt version | prompt and response text (the text of retrieved documents inside the prompt is replaced by `[text omitted]`) |
+
+Every observation always has an Input and an Output (a structured summary), so the panels are never empty. To read the manager message and the model text in Langfuse, set `LOG_PAYLOADS=true` in the local `.env.local` (local development only). Amounts in cents appear only with payloads on. Every structure goes through the `FORBIDDEN_KEYS` guard again before export; ids are the pseudonyms described above and a key is never part of any field.
+
+**Failure isolation and flush.** Building or sending the trace is wrapped: a failure leaves the response unchanged and prints one `observer.export_error <ExceptionClass>` line. The SDK exports in a batch; at the end of a turn one daemon thread flushes (never joined on the response path, at most one at a time); shutdown keeps the 5 s bound. A request that fails before the runner (401, 403, 400) has no bag and therefore no trace. Wrong host or keys still fail silently (see above).
+
+**Limits.** The tree appears when the turn ends. Parents come from time containment (whole milliseconds, 2 ms tolerance, a nested step cannot outlast its parent), not from the call stack, so steps shorter than 1 ms can be misplaced. A model call outside a turn is the loose generation of RF-10.
+
+**Live check (owner only, AC-12).** `api/tests/observability/live_trace_check.py` (run through `api/tests/observability/test_langfuse_trace_live.py::test_live_trace_tree_in_langfuse` with pytest, or as a plain module) replays a recorded, fictional turn (no model call, cost US$ 0) through the real sink and reads the tree back from the Langfuse API (`GET /api/public/v2/observations`, through the SDK, and the scores). It needs `LIVE_APPROVED=1` and `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` and `LANGFUSE_HOST` (the US project: `https://us.cloud.langfuse.com`) in the process environment, and never reads `.env.local`. The api image has the dependencies of the extra but no pytest, so the module form is the one to use in the container: copy `api/app` and `api/tests/observability` into a throwaway container of the api image (built with `UV_EXTRAS="--extra observability"`) or into the running api container, then run it with that container's own environment:
+
+```
+docker exec <api-container> mkdir -p /tmp/rf16/tests
+docker cp api/app <api-container>:/tmp/rf16/app
+docker cp api/tests/observability <api-container>:/tmp/rf16/tests/observability
+docker exec -e LIVE_APPROVED=1 -w /tmp/rf16 <api-container> python -m tests.observability.live_trace_check
+```
+
+It prints the trace id, the session id, the observation names with their parents, the score names and the Langfuse URL, never a key. It fails with an assertion that names the missing observation or the wrong parent. The copied files live under `/tmp/rf16`, so the container's own `/app` is not touched.
