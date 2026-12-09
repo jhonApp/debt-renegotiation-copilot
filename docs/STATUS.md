@@ -17,7 +17,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-10 | Observability adapters (optional) | 5 | RF-05, RF-07 | yes | 3/3 | 10/10 | passed | success | 2026-12-09 2898064 |
 | RF-11 | Manager Workspace | 4 | RF-09 | yes | 4/4 | 19/19 | passed | success | 2026-12-09 cf7335e |
 | RF-12 | Evals | 4 | RF-06, RF-07 | yes | 4/4 | 13/13 | passed | success | 2026-12-08 aa04f0b |
-| RF-13 | Manager Workspace visual redesign | 5 | RF-11 | yes | 3/3 | 14/14 | n/a | needs human | 2026-12-09 95a8cd3 |
+| RF-13 | Manager Workspace visual redesign | 5 | RF-11 | yes | 3/3 | 14/14 | n/a | success | 2026-12-09 95a8cd3 |
 | RF-14 | Evals sync to Langfuse (optional) | 5 | RF-10, RF-12 | yes | 3/3 | 7/9 | pending | success | 2026-12-09 ba0c05d |
 
 ## Criteria
@@ -202,7 +202,7 @@ Last run: 2026-12-09, commit 95a8cd3 (verify-feature, cycle 1 of 4; web 116 test
 - ✓ AC-12 accessibility (App.test, StatusChip.test; browser: 3 px blue focus ring on every tab stop, polite live region, reduced motion, fonts blocked gives fallback)
 - ✓ AC-13 behaviour unchanged (RF-11 tests only appended; nothing under api/ mcp-server/ db/ compose .github; bundle.test, no-raw-html.test; browser V9)
 - ✓ AC-14 nine frames plus extras at 1440 and 1024 (re-captured by the verifier)
-Open for the owner: (1) plan step 14, verbatim copy of the 3 prototype files into docs/design/manager-workspace/ (owner/main session, before 2026-12-14); (2) tests/foundation/test_db_schema.py and the stack smoke were not run by the verifier (shared compose project): decide by the PR CI result. Gates: security approved by the owner's typed line (hash 64f5125e), adr approved by rule. Details: docs/features/RF-13-manager-workspace-redesign/evaluation.md
+Closed 2026-12-09 by the owner (typed in chat: "marque o RF-13 como success com base no CI"): every check of the PR #38 CI is green (`stack` 4m08 with tests/foundation/test_db_schema.py and the stack smoke, `web`, `secrets`, CodeQL and the three analyses; no open code-scanning alert), so the test_db_schema failure the implementer saw was environmental. Plan step 14 is done in f29a4ae: the 3 prototype files are in docs/design/manager-workspace/ with a README of origin and sha256; support.js is byte exact, the two .dc.html files were transcribed by the agent and checked structurally only (caveat in the README). Still open for the owner, not blocking: review of the new interface copy (kicker, callouts, R1 to R5 descriptors, "copiar") and an optional byte comparison of the two .dc.html files. Gates: security approved by the owner's typed line (hash 64f5125e), adr approved by rule. Details: docs/features/RF-13-manager-workspace-redesign/evaluation.md
 
 ### RF-12. Evals
 Last run: 2026-12-08, commit aa04f0b (verify-feature, cycle 2)
