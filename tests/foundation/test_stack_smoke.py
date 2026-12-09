@@ -33,7 +33,12 @@ def test_compose_services_healthy(stack):
         assert payload["status"] == "ok" and payload["service"] == service
 
 
-def test_web_placeholder_shows_disclaimer(stack):
+def test_web_serves_manager_workspace(stack):
+    # RF-11 replaced the placeholder with a client-rendered app: the served HTML
+    # is the SPA shell (the disclaimer is rendered by the app and covered by the
+    # web tests), so check the shell and the built assets.
     status, body = _get(f"http://127.0.0.1:{stack['WEB_PORT']}/")
     assert status == 200
-    assert "Valores fictícios, não são ofertas" in body
+    assert '<div id="root"></div>' in body
+    assert "Manager Workspace" in body
+    assert "/assets/" in body
