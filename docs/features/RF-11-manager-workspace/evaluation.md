@@ -1,5 +1,78 @@
 # Evaluation: RF-11 Manager Workspace
 
+## Cycle 3 of 4: not verified against a real provider
+Date: 2026-12-09
+Commit evaluated: 349c494 (code under test = 04d8f64; 349c494 adds only gate-approval.md), branch feat/RF-11-manager-workspace, base 3dd3dc2 (equals origin/main)
+Judging: model-assisted (fired gates, live evidence)
+Overrides: none. Dispatch constraints applied: no live check run, no `test_stack_smoke.py` and no run of the `tests/foundation` directory, no compose up/down on the shared project, key never read or printed.
+
+### Deterministic checks
+| Check | Result | Evidence |
+|---|---|---|
+| Web unit tests | pass | `npm test`: 22 files, 86 tests passed. `npx tsc --noEmit` clean. `npm run build` OK. No web lint script exists |
+| Lint and types (api) | pass | `ruff check app tests evals` clean; `mypy --strict app evals`: no issues in 78 files |
+| `pytest tests` (api) | pass | 557 passed, 4 skipped (live tier), `MCP_SERVER_URL=http://localhost:8082`, from the worktree `.venv` |
+| Foundation tests except smoke | pass | `tests/foundation/test_db_schema.py` and `test_repo_hygiene.py` by explicit file name: 12 passed |
+| `test_stack_smoke.py` | soft-fail, not run | Shared compose project; the PR `stack` CI check runs it on a clean environment |
+| Named tests exist and ran | pass with a spec note | All names ran inside the passing suites. The spec AC-9 row still names `client.test.ts::times out after 15 seconds`; the test was renamed `times out after 60 seconds` in 04d8f64 (it exists, ran and passes). See finding 2 |
+| Test diff against the base | pass | Since cycle 2 only `client.test.ts` changed: title and fake-timer advance 14_999 to 59_999, the assertion on the boundary is kept (consistent with `REQUEST_TIMEOUT_MS = 60_000`); no deleted test, no new skip or xfail |
+| Architecture contracts | pass | No architecture-test configuration in the diff |
+| Component Overview | pass | Unchanged since cycle 2; `env.ts` still the timeout constant holder |
+| Live evidence | stale | `evidence/live-lv1.md` exists with model, date, cost, commit and output, but its commit is fa197fd and 04d8f64 changed non-documentation files (`web/src/config/env.ts`, `client.test.ts`). See Criteria |
+
+### Application run
+Run on my own stack: database `agente_itau_claude_rf11_verify` (created in the running shared Postgres container and dropped afterwards; before that I confirmed with a login check that the `.env.local` role passwords equal the cluster's, so migration 005 changed no password), own Go MCP container (port 8093), the fake-LLM API entry through `scripts/web-e2e-up.sh` (API 8013, `WEB_E2E_FAKE_LLM=1`, key unset) and `vite preview` on 5186, headless Chromium 1280 px with `playwright-cli`, driven by run-code scripts. Real MCP, Postgres and RAG; model faked. Everything I started was stopped, the container and database removed, the copied `.env.local` deleted. The shared containers were not touched (same uptimes before and after).
+
+| Step | Result | Observed |
+|---|---|---|
+| V1 | ok | Disclaimer and "Autenticação simulada (POC): não é login real"; Gerente Exemplo Um and Ana Exemplo Souza preselected; empty text in every panel; health "API disponível · Base de conhecimento pronta"; console 0 errors (the favicon 404 of cycle 1 is gone). API stopped and reloaded: "API indisponível", page still renders with the disclaimer |
+| V2 | ok | Options Gerente Exemplo Um, Gerente Exemplo Dois, Outro; `bad id!` refused ("Id inválido: use letras, números, _ ou - (1 a 64 caracteres)."); `mgr-001` accepted; 0 password inputs; changing the customer cleared the conversation. Storage keys: sessionStorage `mw.session_id`, `mw.manager_id`, `mw.customer_id`; localStorage empty while debug was off |
+| V3 | ok | Counter 53/4000; send disabled right after Enter; "Você: ..." echoed; READY · simulação; 5 facts labelled FATO with source and "confirmado"; scenario A (12 meses, R$ 1.650,00, "não cabe na capacidade") and B (24 meses, R$ 975,00, "cabe na capacidade") with the disclaimer in the panel and "nenhum cenário foi excluído". 4001 chars: counter 4001/4000 and send disabled; 4000: enabled. The skeleton frame (`aria-busy`) was not caught at 30 ms; covered by unit test |
+| V4 | ok | cus-002: NOT_READY, topic "Capacidade mensal de pagamento" with its question; "Usar pergunta" filled the input, POST count unchanged; scenarios panel "Sem simulação para esta resposta." |
+| V5 | ok | Disclaimer present in the empty, ready, not-ready and 403 states |
+| V6 | ok | cus-003: CONFLITO "Renda mensal declarada" tagged BLOQUEANTE, in its own list apart from facts; income clarification topic; NOT_READY |
+| V7 | ok | cus-004: "o sistema consulta de novo na próxima mensagem", balance (STALE_DATA, R2), 0 topics; second message produced another NOT_READY run |
+| V8 | ok | cus-005: "Jornada não suportada (UNSUPPORTED)", human referral text, no topics, no simulation |
+| V9 | ok | mgr-002 on cus-001: "Este gerente não tem acesso a este cliente." with "Código de rastreio"; evidence, topics, scenarios empty; disclaimer visible. A 65-character manager id was refused on "Usar" and no POST was sent |
+| V10 | ok | Scenario A chosen, note written, decision listed with "Decisão do gerente: a IA não decide. Nada é contratado." and 0 POSTs for it. "Corrigir" filled "Corrigindo: monthly_payment_capacity: ", 0 POSTs until Enter, then exactly 1 POST and a new run. The decision lives in memory only (reload not repeated in this cycle; no storage key holds it) |
+| V11 | ok | Toggle on: timeline (step, event, status, duration, data as text; `guardrail.output` shown as "error (erro)"), Execuções tab (2 runs), Métricas tab; requests `/debug/runs/{trace}`, `/debug/runs?session_id=`, `/debug/metrics`. Toggle off then a new message: 0 debug requests. API restarted with `DEBUG_ROUTES_ENABLED=false`: "Depuração desativada no servidor" and two more messages answered |
+| V12 | ok | Scenario 6 message: NOT_READY with the capacity topic, no scenarios, 0 img/script/iframe/a in main, 0 dialogs. The recorded output has no markup, so literal markup rendering rests on the unit tests |
+| V13 | ok | Tab order manager, customer, Nova conversa, message, scenario radio, note, debug checkbox, each with a solid 3px outline; typing, Tab to Enviar and Space sent the message; one `aria-live=polite` region carried "Resultado: READY ..."; 1 h1, 7 h2, main, banner, log and status landmarks; 0 console errors |
+| Extra: API down | ok | "Não foi possível falar com a API." with 1 "Tentar novamente"; 0 POSTs in the following 5 s |
+
+Built assets: no `sk-` or `OPENROUTER` match in `web/dist`.
+
+### Gates
+Base 3dd3dc2. Recomputed `git diff 3dd3dc2..HEAD -- <paths> | sha256sum` and compared with `gate-approval.md` run 6 (committed in 349c494):
+- security: fired; a15e205240bf07383bac55c65c2e442721adf138a06a79849a9420654878cd67 equals the record; approved by the owner per the record (owner-approvals file, 2026-12-09).
+- dependencies: fired; 1df8dd73b0ef219085a224c54e177ba2ecb178aebac54a8a2c78e32761a91421 equals the record; approved by the owner (2026-12-08).
+- adr: fired; 72b60a0ff2539e6dd3f8ab34e72e92c883fa2e49de9a28829d147d9a3e974997 equals the record; approved by rule `adr-added` (gate-approver).
+- schema, architecture-contract: not fired.
+
+### Criteria
+- ✓ AC-1 to AC-18: mapped tests re-ran and passed (web 86, api 557); AC-1 to AC-8, AC-10 to AC-12, AC-14, AC-16 to AC-18 also re-checked in the browser this cycle (V1 to V13 above). AC-9 by tests only (the 60 s timeout is the unit test with fake timers)
+- — AC-19 live check LV-1: not accepted as a pass. What the evidence proves (run on fa197fd, real model `deepseek/deepseek-v4.1-flash-1017`, cost about US$0.0023): the real stack with a real model reaches READY with scenarios in the UI, `llm.call` carries tokens and cost, the cost is far below the cap, CORS works (L1 to L4). What it does not prove: L5 "no console error" was not met (the first send hit the 15 s client timeout on a 17.7 s run and passed only after one retry), and the fix (60 s) was never exercised against a real model; it is covered only by the unit test `times out after 60 seconds`. The evidence commit is also stale for the code now at HEAD (04d8f64 touched `env.ts`). A criterion that needs a live run cannot be `✓` on that basis
+
+### Findings
+1. AC-19 stays open for the reasons above; no second live run was approved or run.
+2. Spec text drift: the AC-9 row of `spec.md` (line 270) still says "15 s timeout" and names the test `times out after 15 seconds`, while Section 3 and the code say 60 s and the test is now `times out after 60 seconds`. The test exists and passes, so I did not treat it as a missing test; the spec row needs a one-line fix by the spec owner (I do not edit specs).
+3. The spec's live script L5 and the fix: after 04d8f64 a real-model run above 15 s no longer shows the timeout state (60 s limit, API `LLM_TIMEOUT_S` times retries stays below it in the observed 17.7 s case). Not proven live.
+4. The shared stack was not disturbed in this cycle (no `docker compose` command was run); the cycle 2 incident (finding 1 there) remains for the owner to check.
+
+### Soft-fails
+- `test_stack_smoke.py` not run on purpose; the PR `stack` CI check is to run it on a clean environment.
+- LV-1: live evidence stale and L5 not met (live pending).
+- The loading skeleton frame of V3 was not captured in the browser (unit tested).
+
+### What I did not verify
+- The 60 s timeout against a real model, and anything with a real model after fa197fd.
+- Literal rendering of real hostile model markup in the browser.
+- Reload clearing the decision (V10 last sentence) and the full-compose `web` service with the build arg.
+- Cross-browser, mobile, visual regression (out of scope in the spec).
+
+### Verdict
+No failure and no open gate; the live check is pending (stale, L5 not met) and the stack smoke is a soft-fail: not verified against a real provider. To reach `success`: the owner approves a second LV-1 run on the current commit (cap US$0.30) or accepts the evidence in his own words, and the PR `stack` check passes the smoke.
+
 ## Cycle 2 of 4: not verified against a real provider
 Date: 2026-12-09
 Commit evaluated: e7c1f38 (code under test = 0aaf38c plus the merge of origin/main; later commits are docs only), branch feat/RF-11-manager-workspace, base 3dd3dc2 (equals origin/main)
