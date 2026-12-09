@@ -1,4 +1,4 @@
-import { screen, waitFor } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import App from "../App";
 import { ApiError } from "../api/errors";
@@ -63,5 +63,28 @@ describe("ErrorBanner", () => {
       expect(await screen.findByTestId("error-banner")).toHaveTextContent(text);
       unmount();
     }
+  });
+
+  it("copy pill writes the trace id", async () => {
+    const client = fakeClient({ postMessage: failWith("DB_UNAVAILABLE", 503, "trace-copy-1") as never });
+    const { user } = renderWithSession(<App />, client);
+    await sendMessage(user, screen, "oi");
+    const banner = await screen.findByTestId("error-banner");
+    await user.click(within(banner).getByRole("button", { name: /copiar/ }));
+    expect(await navigator.clipboard.readText()).toBe("trace-copy-1");
+    expect(await within(banner).findByRole("button", { name: /copiado/ })).toBeInTheDocument();
+    expect(within(banner).getByRole("button", { name: "Tentar novamente" })).toBeInTheDocument();
+  });
+
+  it("403 renders the access view and no retry", async () => {
+    const client = fakeClient({ postMessage: failWith("SESSION_CUSTOMER_MISMATCH", 403, "trace-403") as never });
+    const { user } = renderWithSession(<App />, client);
+    await sendMessage(user, screen, "oi");
+    const banner = await screen.findByTestId("error-banner");
+    expect(banner).toHaveClass("access-denied");
+    expect(banner).toHaveTextContent("Este gerente não tem acesso a este cliente.");
+    expect(banner).toHaveTextContent("403");
+    expect(within(banner).queryByRole("button", { name: "Tentar novamente" })).not.toBeInTheDocument();
+    expect(screen.queryByTestId("readiness-status")).not.toBeInTheDocument();
   });
 });

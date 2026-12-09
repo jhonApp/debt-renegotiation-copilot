@@ -3,9 +3,11 @@ import type { DebugEvent } from "../api/types";
 import { DEBUG_DISABLED, copy } from "../copy/pt-BR";
 import { useDebugRun } from "../hooks/useDebugRun";
 import { formatDuration } from "../lib/time";
+import { costOf, timelineLayout, tokensOf } from "../lib/visuals";
 import { latestRun } from "../state/reducer";
 import { useSession } from "../state/SessionContext";
 import { Panel } from "./Panel";
+import { TimelineBar } from "./ui/TimelineBars";
 
 type Tab = "timeline" | "runs" | "metrics";
 const MAX_VALUE = 80;
@@ -50,6 +52,7 @@ export function DebugPanel() {
 
   const events = view.run?.events ?? [];
   const slowest = slowestIndex(events);
+  const layout = timelineLayout(events);
 
   return (
     <Panel id="debug" title={copy.debug.title}>
@@ -92,7 +95,10 @@ export function DebugPanel() {
                   <th>{copy.debug.columns.step}</th>
                   <th>{copy.debug.columns.event}</th>
                   <th>{copy.debug.columns.status}</th>
+                  <th>{copy.debug.columns.bar}</th>
                   <th>{copy.debug.columns.duration}</th>
+                  <th>{copy.debug.columns.tokens}</th>
+                  <th>{copy.debug.columns.cost}</th>
                   <th>{copy.debug.columns.error}</th>
                   <th>Dados</th>
                 </tr>
@@ -111,10 +117,15 @@ export function DebugPanel() {
                       {e.status === "error" && " (erro)"}
                       {e.status === "retry" && " (nova tentativa)"}
                     </td>
+                    <td className="tl-cell">
+                      <TimelineBar event={e.event} offsetPct={layout[i].offsetPct} widthPct={layout[i].widthPct} />
+                    </td>
                     <td>
                       {formatDuration(e.duration_ms)}
                       {i === slowest && <span> · {copy.debug.slowest}</span>}
                     </td>
+                    <td>{tokensOf(e.data) ?? "-"}</td>
+                    <td>{costOf(e.data) ?? "-"}</td>
                     <td>{e.error_code ?? ""}</td>
                     <td>{dataText(e.data)}</td>
                   </tr>

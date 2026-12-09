@@ -3,6 +3,7 @@ import { fieldLabel, formatFactValue } from "../lib/fields";
 import { latestRun } from "../state/reducer";
 import { useSession } from "../state/SessionContext";
 import { Panel } from "./Panel";
+import { Icon } from "./ui/Icon";
 
 /** Facts, hypotheses and conflicts are three kinds with different labels and shapes. */
 export function EvidencePanel() {
@@ -24,7 +25,10 @@ export function EvidencePanel() {
           <ul className="evidence-list">
             {evidence.facts.map((fact, i) => (
               <li key={`f${i}`} className="item fact" data-kind="fact">
-                <span className="tag tag-fact">{copy.evidence.fact}</span>{" "}
+                <span className="tag tag-fact">
+                  <Icon name="check" size={12} />
+                  {copy.evidence.fact}
+                </span>{" "}
                 <strong>{fieldLabel(fact.field)}</strong>: {formatFactValue(fact.field, fact.value)}
                 <div className="meta">
                   {copy.evidence.source}: {fact.source} ·{" "}
@@ -47,7 +51,10 @@ export function EvidencePanel() {
           <ul className="evidence-list">
             {evidence.hypotheses.map((h, i) => (
               <li key={`h${i}`} className="item hypothesis" data-kind="hypothesis">
-                <span className="tag tag-hypothesis">{copy.evidence.hypothesis}</span> {h.statement}
+                <span className="tag tag-hypothesis">
+                  <Icon name="dash" size={12} />
+                  {copy.evidence.hypothesis}
+                </span> {h.statement}
                 <div className="meta">{h.evidence_refs.join(", ")}</div>
                 <button
                   type="button"
@@ -66,9 +73,17 @@ export function EvidencePanel() {
           <ul className="evidence-list">
             {evidence.conflicts.map((c, i) => (
               <li key={`c${i}`} className="item conflict" data-kind="conflict">
-                <span className="tag tag-conflict">{copy.evidence.conflict}</span>{" "}
+                <span className="tag tag-conflict">
+                  <Icon name="bang" size={14} />
+                  {copy.evidence.conflict}
+                </span>{" "}
                 <strong>{fieldLabel(c.field)}</strong>
-                {c.blocking && <span className="tag tag-blocking">{copy.evidence.blocking}</span>}
+                {c.blocking && (
+                  <span className="tag tag-blocking">
+                    <Icon name="x" size={12} />
+                    {copy.evidence.blocking}
+                  </span>
+                )}
                 <div className="meta">{c.sources.join(" × ")}</div>
               </li>
             ))}

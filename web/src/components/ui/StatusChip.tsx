@@ -1,0 +1,22 @@
+import { copy } from "../../copy/pt-BR";
+import { Icon, type IconName } from "./Icon";
+
+const VARIANT: Record<string, { cls: string; icon: IconName }> = {
+  READY: { cls: "chip-ready", icon: "check" },
+  NOT_READY: { cls: "chip-not-ready", icon: "bang" },
+  UNSUPPORTED: { cls: "chip-unsupported", icon: "arrow" },
+  ERROR: { cls: "chip-error", icon: "bang" },
+};
+
+/** Readiness status as a 56 px chip: icon (decorative) plus the text and the raw status code. */
+export function StatusChip({ status }: { status: string }) {
+  const v = VARIANT[status] ?? VARIANT.ERROR;
+  return (
+    <p className={`status chip ${v.cls} status-${status}`} data-testid="readiness-status">
+      <Icon name={v.icon} size={28} />
+      <span>
+        {copy.readiness.status[status] ?? status} <span className="code">({status})</span>
+      </span>
+    </p>
+  );
+}

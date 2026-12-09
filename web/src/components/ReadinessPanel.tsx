@@ -4,12 +4,17 @@ import { fieldLabel } from "../lib/fields";
 import { latestRun } from "../state/reducer";
 import { useSession } from "../state/SessionContext";
 import { Panel } from "./Panel";
+import { Icon, type IconName } from "./ui/Icon";
+import { RuleDonut } from "./ui/RuleDonut";
+import { StatusChip } from "./ui/StatusChip";
 
 const GROUPS: { resolution: Blocker["resolution"]; label: string }[] = [
   { resolution: "ASK_CUSTOMER", label: copy.readiness.askCustomer },
   { resolution: "REFRESH_SYSTEM", label: copy.readiness.refreshSystem },
   { resolution: "HUMAN_REVIEW", label: copy.readiness.humanReview },
 ];
+
+const RULE_ICON: Record<string, IconName> = { PASS: "check", BLOCK: "x", SKIPPED: "dash" };
 
 function mergedBlockers(readiness: Blocker[], pending: Blocker[]): Blocker[] {
   const seen = new Set(readiness.map((b) => `${b.rule_id}|${b.field}`));
@@ -30,10 +35,8 @@ export function ReadinessPanel() {
         <p className="empty">{copy.readiness.empty}</p>
       ) : (
         <>
-          <p className={`status status-${decision.readiness.status}`} data-testid="readiness-status">
-            {copy.readiness.status[decision.readiness.status] ?? decision.readiness.status}{" "}
-            <span className="code">({decision.readiness.status})</span>
-          </p>
+          <StatusChip status={decision.readiness.status} />
+          <p className="callout">{copy.readiness.callout[decision.readiness.status] ?? ""}</p>
           {referral && (
             <p className="notice" role="status" data-testid="human-referral">
               {copy.readiness.humanReferral}
@@ -42,13 +45,27 @@ export function ReadinessPanel() {
           {!referral && (
             <>
               <h3>{copy.readiness.rules}</h3>
-              <ul className="rules">
-                {decision.readiness.rules.map((rule) => (
-                  <li key={rule.rule_id}>
-                    {rule.rule_id}: {rule.result}
-                  </li>
-                ))}
-              </ul>
+              <div className="rules-row">
+                <RuleDonut rules={decision.readiness.rules} status={decision.readiness.status} />
+                <ul className="rules">
+                  {decision.readiness.rules.map((rule) => (
+                    <li key={rule.rule_id} className={`rule-pill rule-${rule.result}`}>
+                      <span className="rule-disc">
+                        <Icon name={RULE_ICON[rule.result] ?? "dash"} size={16} />
+                      </span>
+                      <span className="rule-text">
+                        <strong>{rule.rule_id}</strong>
+                        {copy.readiness.ruleDescriptors[rule.rule_id] && (
+                          <span className="meta"> {copy.readiness.ruleDescriptors[rule.rule_id]}</span>
+                        )}
+                      </span>
+                      <span className="rule-result">
+                        {copy.readiness.ruleResults[rule.result] ?? rule.result} <span className="code">({rule.result})</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
               <h3>{copy.readiness.blockers}</h3>
               {(() => {
                 const blockers = mergedBlockers(decision.readiness.blockers, decision.pending_blockers);
