@@ -1,0 +1,22 @@
+{
+  "request": {},
+  "status": 200,
+  "trace_id_header": null,
+  "body": {
+    "session_id": "0bfe73e4-d127-4c96-b36e-1d8083be35d6",
+    "runs": [
+      {
+        "trace_id": "470f6618e8034e549d203f0df631673c",
+        "event_count": 20,
+        "status": "ok",
+        "readiness_status": "READY"
+      },
+      {
+        "trace_id": "118690284ac54d2b86b2fb9d2d8b5069",
+        "event_count": 5,
+        "status": "error",
+        "readiness_status": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "request": {},
+  "status": 200,
+  "trace_id_header": null,
+  "body": {
+    "status": "ok",
+    "service": "api",
+    "version": "0.0.0",
+    "llm_configured": true,
+    "knowledge": "ready"
+  }
+}

@@ -15,3 +15,17 @@ make check                   # Python and Go tests
 ```
 
 Requires Docker, `make` and a POSIX shell.
+
+## Web (Manager Workspace)
+
+`make up` serves the UI on `WEB_PORT` (default 5174). The browser calls the API directly, so the URL is fixed at build time by `VITE_API_BASE_URL` (default `http://localhost:${API_PORT}`) and `CORS_ALLOW_ORIGINS` must contain the web origin (default `http://localhost:${WEB_PORT}`).
+
+```bash
+cd web && npm ci
+npm test            # Vitest + Testing Library (jsdom), no server needed
+npm run build       # tsc --noEmit (strict) + vite build
+WEB_PORT=5175 npm run dev
+```
+
+Browser checks without a model key: `bash scripts/web-e2e-up.sh` starts, on the ports and database of `.env.local`, the Go MCP server, the API with a scenario-aware fake model (`api/tests/e2e/web_fake_api.py`, real stack, no cost) and the web build; `bash scripts/web-e2e-up.sh down` stops them. The verification script is in section 7 of [the spec](docs/features/RF-11-manager-workspace/spec.md). The manager's decision is client-side only ([ADR-016](docs/adr/ADR-016-manager-decision-client-only.md)).
+

@@ -1,0 +1,101 @@
+{
+  "request": {
+    "manager_id": "mgr-001",
+    "schema_version": "1",
+    "session_id": "c0d2f845-d990-4e92-a9e9-6b1ff153a483",
+    "customer_id": "cus-005",
+    "message": "Quero diminuir a parcela, consigo pagar 1200 por mes."
+  },
+  "status": 200,
+  "trace_id_header": "445d4017074a4cb996f1ce6e3953c779",
+  "body": {
+    "schema_version": "1",
+    "session_id": "c0d2f845-d990-4e92-a9e9-6b1ff153a483",
+    "context_version": 1,
+    "readiness": {
+      "schema_version": "1",
+      "status": "UNSUPPORTED",
+      "context_version": 1,
+      "resolved_contract_id": null,
+      "rules": [
+        {
+          "rule_id": "R1",
+          "result": "SKIPPED"
+        },
+        {
+          "rule_id": "R2",
+          "result": "SKIPPED"
+        },
+        {
+          "rule_id": "R3",
+          "result": "SKIPPED"
+        },
+        {
+          "rule_id": "R4",
+          "result": "SKIPPED"
+        },
+        {
+          "rule_id": "R5",
+          "result": "SKIPPED"
+        }
+      ],
+      "blockers": [],
+      "errors": []
+    },
+    "investigation_topics": [],
+    "pending_blockers": [],
+    "simulation": null,
+    "evidence": {
+      "facts": [
+        {
+          "field": "monthly_payment_capacity",
+          "value": 120000,
+          "source": "conversation",
+          "as_of": "2026-12-08T22:09:23.259445Z",
+          "ref": "msg-1",
+          "confirmed": true
+        },
+        {
+          "field": "renegotiation_objective",
+          "value": "REDUCE_INSTALLMENT",
+          "source": "conversation",
+          "as_of": "2026-12-08T22:09:23.259445Z",
+          "ref": "msg-1",
+          "confirmed": true
+        },
+        {
+          "field": "declared_monthly_income",
+          "value": 900000,
+          "source": "mcp",
+          "as_of": "2026-12-08T22:07:41.485892Z",
+          "ref": null,
+          "confirmed": true
+        },
+        {
+          "field": "conditions_version",
+          "value": "v1",
+          "source": "mcp",
+          "as_of": "2026-12-08T22:09:23.170573Z",
+          "ref": null,
+          "confirmed": true
+        },
+        {
+          "field": "balance:ctr-005",
+          "value": 15000000,
+          "source": "mcp",
+          "as_of": "2026-12-08T22:07:42.835771Z",
+          "ref": "ctr-005",
+          "confirmed": true
+        }
+      ],
+      "hypotheses": [],
+      "conflicts": []
+    },
+    "errors": [
+      {
+        "code": "HUMAN_REFERRAL",
+        "message": "Jornada não suportada: encaminhar para atendimento humano."
+      }
+    ]
+  }
+}

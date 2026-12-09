@@ -3,6 +3,9 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
+# The browser calls the API directly (CORS must allow the web origin): fixed at build time.
+ARG VITE_API_BASE_URL=http://localhost:8001
+ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
 RUN npm run build
 
 FROM nginx:alpine

@@ -1,0 +1,10 @@
+{
+  "request": {},
+  "status": 403,
+  "trace_id_header": "118690284ac54d2b86b2fb9d2d8b5069",
+  "body": {
+    "error_code": "SESSION_CUSTOMER_MISMATCH",
+    "message": "not authorized",
+    "trace_id": "118690284ac54d2b86b2fb9d2d8b5069"
+  }
+}

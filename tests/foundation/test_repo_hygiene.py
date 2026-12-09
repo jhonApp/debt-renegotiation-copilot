@@ -73,3 +73,15 @@ def test_make_up_migrates_before_the_api_starts():
     migrate = next(i for i, line in enumerate(lines) if "migrate" in line)
     full_up = max(i for i, line in enumerate(lines) if "up -d" in line)
     assert "postgres" in lines[first_up] and first_up < migrate < full_up, lines
+
+
+def test_web_build_arg_in_compose_and_dockerfile():
+    """RF-11: the browser calls the API at a build-time URL, so both files must carry the arg."""
+    compose = _compose_text()
+    assert re.search(r"^        VITE_API_BASE_URL: .*API_PORT", compose, re.M), "compose build arg"
+    dockerfile = (ROOT / "web" / "Dockerfile").read_text(encoding="utf-8")
+    arg = dockerfile.index("ARG VITE_API_BASE_URL")
+    assert arg < dockerfile.index("RUN npm run build"), "the arg must precede the build"
+    assert "ENV VITE_API_BASE_URL" in dockerfile
+    ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    assert "npm test" in ci, "the CI web job must run the web tests"

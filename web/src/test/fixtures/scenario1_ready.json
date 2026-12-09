@@ -1,0 +1,127 @@
+{
+  "request": {
+    "manager_id": "mgr-001",
+    "schema_version": "1",
+    "session_id": "0bfe73e4-d127-4c96-b36e-1d8083be35d6",
+    "customer_id": "cus-001",
+    "message": "Quero diminuir a parcela, consigo pagar 1200 por mes."
+  },
+  "status": 200,
+  "trace_id_header": "470f6618e8034e549d203f0df631673c",
+  "body": {
+    "schema_version": "1",
+    "session_id": "0bfe73e4-d127-4c96-b36e-1d8083be35d6",
+    "context_version": 1,
+    "readiness": {
+      "schema_version": "1",
+      "status": "READY",
+      "context_version": 1,
+      "resolved_contract_id": "ctr-001",
+      "rules": [
+        {
+          "rule_id": "R1",
+          "result": "PASS"
+        },
+        {
+          "rule_id": "R2",
+          "result": "PASS"
+        },
+        {
+          "rule_id": "R3",
+          "result": "PASS"
+        },
+        {
+          "rule_id": "R4",
+          "result": "PASS"
+        },
+        {
+          "rule_id": "R5",
+          "result": "PASS"
+        }
+      ],
+      "blockers": [],
+      "errors": []
+    },
+    "investigation_topics": [],
+    "pending_blockers": [],
+    "simulation": {
+      "schema_version": "1",
+      "status": "SUCCESS",
+      "context_version": 1,
+      "contract_id": "ctr-001",
+      "objective": "REDUCE_INSTALLMENT",
+      "conditions_version": "v1",
+      "current_conditions_version": "v1",
+      "balance_cents": 1800000,
+      "monthly_capacity_cents": 120000,
+      "scenarios": [
+        {
+          "condition_id": "cond-A",
+          "label": "Cenario A - 12 meses",
+          "term_months": 12,
+          "charges_cents": 180000,
+          "total_cents": 1980000,
+          "installment_cents": 165000,
+          "fits_capacity": false
+        },
+        {
+          "condition_id": "cond-B",
+          "label": "Cenario B - 24 meses",
+          "term_months": 24,
+          "charges_cents": 540000,
+          "total_cents": 2340000,
+          "installment_cents": 97500,
+          "fits_capacity": true
+        }
+      ],
+      "errors": []
+    },
+    "evidence": {
+      "facts": [
+        {
+          "field": "monthly_payment_capacity",
+          "value": 120000,
+          "source": "conversation",
+          "as_of": "2026-12-08T22:09:13.276138Z",
+          "ref": "msg-1",
+          "confirmed": true
+        },
+        {
+          "field": "renegotiation_objective",
+          "value": "REDUCE_INSTALLMENT",
+          "source": "conversation",
+          "as_of": "2026-12-08T22:09:13.276138Z",
+          "ref": "msg-1",
+          "confirmed": true
+        },
+        {
+          "field": "declared_monthly_income",
+          "value": 500000,
+          "source": "mcp",
+          "as_of": "2026-12-08T22:07:41.485892Z",
+          "ref": null,
+          "confirmed": true
+        },
+        {
+          "field": "conditions_version",
+          "value": "v1",
+          "source": "mcp",
+          "as_of": "2026-12-08T22:09:13.194706Z",
+          "ref": null,
+          "confirmed": true
+        },
+        {
+          "field": "balance:ctr-001",
+          "value": 1800000,
+          "source": "mcp",
+          "as_of": "2026-12-08T22:07:42.835771Z",
+          "ref": "ctr-001",
+          "confirmed": true
+        }
+      ],
+      "hypotheses": [],
+      "conflicts": []
+    },
+    "errors": []
+  }
+}

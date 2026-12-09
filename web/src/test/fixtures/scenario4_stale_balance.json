@@ -1,0 +1,112 @@
+{
+  "request": {
+    "manager_id": "mgr-001",
+    "schema_version": "1",
+    "session_id": "177abdce-cfd4-4396-8d32-6fc8cd021bde",
+    "customer_id": "cus-004",
+    "message": "Quero diminuir a parcela, consigo pagar 1200 por mes."
+  },
+  "status": 200,
+  "trace_id_header": "3ae5299e62b941498a98380dbd42505f",
+  "body": {
+    "schema_version": "1",
+    "session_id": "177abdce-cfd4-4396-8d32-6fc8cd021bde",
+    "context_version": 1,
+    "readiness": {
+      "schema_version": "1",
+      "status": "NOT_READY",
+      "context_version": 1,
+      "resolved_contract_id": "ctr-004",
+      "rules": [
+        {
+          "rule_id": "R1",
+          "result": "PASS"
+        },
+        {
+          "rule_id": "R2",
+          "result": "BLOCK"
+        },
+        {
+          "rule_id": "R3",
+          "result": "PASS"
+        },
+        {
+          "rule_id": "R4",
+          "result": "PASS"
+        },
+        {
+          "rule_id": "R5",
+          "result": "PASS"
+        }
+      ],
+      "blockers": [
+        {
+          "rule_id": "R2",
+          "field": "balance",
+          "type": "STALE_DATA",
+          "resolution": "REFRESH_SYSTEM",
+          "detail": null
+        }
+      ],
+      "errors": []
+    },
+    "investigation_topics": [],
+    "pending_blockers": [
+      {
+        "rule_id": "R2",
+        "field": "balance",
+        "type": "STALE_DATA",
+        "resolution": "REFRESH_SYSTEM",
+        "detail": null
+      }
+    ],
+    "simulation": null,
+    "evidence": {
+      "facts": [
+        {
+          "field": "monthly_payment_capacity",
+          "value": 120000,
+          "source": "conversation",
+          "as_of": "2026-12-08T22:09:20.756020Z",
+          "ref": "msg-1",
+          "confirmed": true
+        },
+        {
+          "field": "renegotiation_objective",
+          "value": "REDUCE_INSTALLMENT",
+          "source": "conversation",
+          "as_of": "2026-12-08T22:09:20.756020Z",
+          "ref": "msg-1",
+          "confirmed": true
+        },
+        {
+          "field": "declared_monthly_income",
+          "value": 520000,
+          "source": "mcp",
+          "as_of": "2026-12-08T22:07:41.485892Z",
+          "ref": null,
+          "confirmed": true
+        },
+        {
+          "field": "conditions_version",
+          "value": "v1",
+          "source": "mcp",
+          "as_of": "2026-12-08T22:09:20.614818Z",
+          "ref": null,
+          "confirmed": true
+        },
+        {
+          "field": "balance:ctr-004",
+          "value": 1200000,
+          "source": "mcp",
+          "as_of": "2026-11-28T22:07:42.835771Z",
+          "ref": "ctr-004",
+          "confirmed": true
+        }
+      ],
+      "hypotheses": [],
+      "conflicts": []
+    },
+    "errors": []
+  }
+}

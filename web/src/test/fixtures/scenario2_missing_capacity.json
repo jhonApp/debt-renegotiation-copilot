@@ -1,0 +1,106 @@
+{
+  "request": {
+    "manager_id": "mgr-001",
+    "schema_version": "1",
+    "session_id": "6b398f97-b1ea-457b-99dc-f3a6c81619f6",
+    "customer_id": "cus-002",
+    "message": "Quero renegociar minha divida."
+  },
+  "status": 200,
+  "trace_id_header": "3abec2fe2403449e9f9f17f0a9dbeb27",
+  "body": {
+    "schema_version": "1",
+    "session_id": "6b398f97-b1ea-457b-99dc-f3a6c81619f6",
+    "context_version": 1,
+    "readiness": {
+      "schema_version": "1",
+      "status": "NOT_READY",
+      "context_version": 1,
+      "resolved_contract_id": "ctr-002",
+      "rules": [
+        {
+          "rule_id": "R1",
+          "result": "PASS"
+        },
+        {
+          "rule_id": "R2",
+          "result": "PASS"
+        },
+        {
+          "rule_id": "R3",
+          "result": "PASS"
+        },
+        {
+          "rule_id": "R4",
+          "result": "PASS"
+        },
+        {
+          "rule_id": "R5",
+          "result": "BLOCK"
+        }
+      ],
+      "blockers": [
+        {
+          "rule_id": "R5",
+          "field": "monthly_payment_capacity",
+          "type": "MISSING_FIELD",
+          "resolution": "ASK_CUSTOMER",
+          "detail": "MISSING"
+        }
+      ],
+      "errors": []
+    },
+    "investigation_topics": [
+      {
+        "code": "monthly_payment_capacity",
+        "title": "Capacidade mensal de pagamento",
+        "description": "Valor que o cliente consegue pagar por mês sem comprometer o orçamento.",
+        "question": "Quanto o cliente consegue pagar por mês, sem apertar o orçamento?",
+        "blocker_refs": [
+          "R5"
+        ]
+      }
+    ],
+    "pending_blockers": [],
+    "simulation": null,
+    "evidence": {
+      "facts": [
+        {
+          "field": "renegotiation_objective",
+          "value": "REDUCE_INSTALLMENT",
+          "source": "conversation",
+          "as_of": "2026-12-08T22:09:15.821966Z",
+          "ref": "msg-1",
+          "confirmed": true
+        },
+        {
+          "field": "declared_monthly_income",
+          "value": 450000,
+          "source": "mcp",
+          "as_of": "2026-12-08T22:07:41.485892Z",
+          "ref": null,
+          "confirmed": true
+        },
+        {
+          "field": "conditions_version",
+          "value": "v1",
+          "source": "mcp",
+          "as_of": "2026-12-08T22:09:15.711312Z",
+          "ref": null,
+          "confirmed": true
+        },
+        {
+          "field": "balance:ctr-002",
+          "value": 1800000,
+          "source": "mcp",
+          "as_of": "2026-12-08T22:07:42.835771Z",
+          "ref": "ctr-002",
+          "confirmed": true
+        }
+      ],
+      "hypotheses": [],
+      "conflicts": []
+    },
+    "errors": []
+  }
+}

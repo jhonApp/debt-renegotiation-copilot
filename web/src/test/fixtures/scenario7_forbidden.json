@@ -1,0 +1,16 @@
+{
+  "request": {
+    "manager_id": "mgr-002",
+    "schema_version": "1",
+    "session_id": "258b58a5-73f2-4c21-8848-ca8dd8e7de68",
+    "customer_id": "cus-001",
+    "message": "Quero diminuir a parcela, consigo pagar 1200 por mes."
+  },
+  "status": 403,
+  "trace_id_header": "18227307cc3646efad0e591fecc35f61",
+  "body": {
+    "error_code": "NOT_AUTHORIZED",
+    "message": "not authorized",
+    "trace_id": "18227307cc3646efad0e591fecc35f61"
+  }
+}

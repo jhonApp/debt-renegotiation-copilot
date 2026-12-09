@@ -1,0 +1,10 @@
+{
+  "request": {},
+  "status": 400,
+  "trace_id_header": "4d5f5b7b796b4b1fb47fbc04bf1cedad",
+  "body": {
+    "error_code": "INVALID_ARGS",
+    "message": "invalid arguments",
+    "trace_id": "4d5f5b7b796b4b1fb47fbc04bf1cedad"
+  }
+}
