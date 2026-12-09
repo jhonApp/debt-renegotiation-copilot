@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#8A7B70;font-family:'Hanken Grotesk',system-ui,sans-serif;color:#2B2A28}
+a{color:#2B2A28}a:hover{color:#FF6A13}
+@keyframes mwPulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes mwSpin{to{transform:rotate(360deg)}}
+button,textarea,input{font-family:inherit}
+</style>
+</helmet>
+<div style="padding:24px 24px 64px;display:flex;flex-direction:column;align-items:center;gap:20px;min-width:1100px">
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;max-width:1440px">
+    <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="9">
+      <button onClick="{{ t.go }}" style="cursor:pointer;border:0;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:500;background:{{ t.bg }};color:#2B2A28" style-focus="outline:3px solid #2B3FFF;outline-offset:2px">{{ t.n }} · {{ t.label }}</button>
+    </sc-for>
+    <span style="width:1px;height:24px;background:#D9D6D2;margin:0 6px"></span>
+    <button onClick="{{ setD }}" style="cursor:pointer;border:0;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:500;background:{{ bgD }};color:#2B2A28" style-focus="outline:3px solid #2B3FFF;outline-offset:2px">Desktop 1440</button>
+    <button onClick="{{ setT }}" style="cursor:pointer;border:0;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:500;background:{{ bgT }};color:#2B2A28" style-focus="outline:3px solid #2B3FFF;outline-offset:2px">Tablet 1024</button>
+    <button onClick="{{ toggleConflict }}" style="cursor:pointer;border:0;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:500;background:{{ bgC }};color:#2B2A28" style-focus="outline:3px solid #2B3FFF;outline-offset:2px">{{ conflictLabel }}</button>
+    <a href="Design System.dc.html" style="color:#EEE9E1;font-size:14px;font-weight:500;margin-left:6px">Sistema de design →</a>
+  </div>
+
+  <div style="width:{{ frameW }};background-color:#FFFFFF;background-image:linear-gradient(rgba(43,42,40,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(43,42,40,.045) 1px,transparent 1px);background-size:48px 48px;border-radius:36px;padding:32px 40px 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:24px">
+
+    <!-- Cabeçalho -->
+    <header style="display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:flex-end">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:10px"><span style="color:#2B3FFF;font-size:22px" aria-hidden="true">✦</span><span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B635B">Copiloto de renegociação</span></div>
+        <h1 style="margin:0;font-size:44px;font-weight:300;letter-spacing:-.02em;line-height:1">Manager <span style="color:#FF6A13">Workspace</span></h1>
+        <div style="display:flex;align-items:center;gap:8px;font-size:14px;color:#2B2A28" role="status"><span style="width:10px;height:10px;border-radius:50%;background:{{ apiDot }}"></span><span style="font-size:13px;font-weight:600">{{ apiIcon }}</span><span>{{ apiText }}</span></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6B635B">Gerente
+          <span style="display:flex;align-items:center;gap:8px;background:#EEE9E1;border-radius:999px;padding:0 14px;height:48px;font-size:15px;letter-spacing:0;text-transform:none;color:#2B2A28"><select style="appearance:none;border:0;background:transparent;font:inherit;color:inherit;height:44px;min-width:150px" style-focus="outline:3px solid #2B3FFF"><option>Marina Alves · mgr-001</option><option>Rafael Souza · mgr-002</option></select>▾</span>
+        </label>
+        <label style="display:flex;flex-direction:column;gap:4px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6B635B">Cliente
+          <span style="display:flex;align-items:center;gap:10px;background:#EEE9E1;border-radius:999px;padding:0 14px 0 4px;height:48px;font-size:15px;letter-spacing:0;text-transform:none;color:#2B2A28">
+            <span style="width:40px;height:40px;border-radius:50%;border:3px solid #FF6A13;background:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;box-sizing:border-box">{{ avatar }}</span>
+            <span style="min-width:150px">{{ clientName }}</span>▾</span>
+        </label>
+        <button onClick="{{ newConv }}" style="cursor:pointer;border:2px solid #2B2A28;background:transparent;border-radius:999px;height:48px;padding:0 22px;font-size:15px;font-weight:500;color:#2B2A28;align-self:flex-end" style-hover="background:#2B2A28;color:#FFFFFF" style-focus="outline:3px solid #2B3FFF;outline-offset:2px">+ Nova conversa</button>
+      </div>
+    </header>
+
+    <!-- Erro -->
+    <sc-if value="{{ isErr }}" hint-placeholder-val="{{ false }}">
+      <div role="alert" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:#2B2A28;color:#FFFFFF;border-radius:28px;padding:18px 24px">
+        <div style="display:flex;gap:14px;align-items:center">
+          <span style="width:40px;height:40px;border-radius:50%;background:#FF6A13;color:#2B2A28;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;flex:none">!</span>
+          <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:17px;font-weight:500">{{ errTitle }}</span><span style="font-size:14px;color:#D9D6D2">{{ errMsg }}</span></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+          <button onClick="{{ copyTrace }}" style="cursor:pointer;display:flex;gap:8px;align-items:center;background:transparent;border:1.5px solid #D9D6D2;color:#FFFFFF;border-radius:999px;height:44px;padding:0 16px;font-size:14px" style-focus="outline:3px solid #FF6A13;outline-offset:2px"><span style="color:#D9D6D2">id de rastreio</span><b style="font-weight:600;font-family:ui-monospace,monospace">trc-8f2a91c4</b><span>{{ copyLabel }}</span></button>
+          <button onClick="{{ retry }}" style="cursor:pointer;background:#FF6A13;color:#2B2A28;border:0;border-radius:999px;height:44px;padding:0 22px;font-size:15px;font-weight:600" style-focus="outline:3px solid #FFFFFF;outline-offset:2px">↻ Tentar novamente</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- 403 -->
+    <sc-if value="{{ isDenied }}" hint-placeholder-val="{{ false }}">
+      <section role="alert" style="background:#EEE9E1;border-radius:36px;padding:72px 32px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center">
+        <div style="font-size:120px;font-weight:300;font-style:italic;line-height:1;letter-spacing:-.04em">403</div>
+        <h2 style="margin:0;font-size:34px;font-weight:300">Acesso <span style="color:#FF6A13">negado</span></h2>
+        <p style="margin:0;max-width:460px;font-size:17px;line-height:1.5">Você não está vinculado a este cliente. Nenhum dado foi carregado. Escolha outro cliente ou fale com o administrador.</p>
+        <span style="display:inline-flex;gap:8px;align-items:center;background:#FFFFFF;border-radius:999px;padding:8px 16px;font-size:13px">⊘ NOT_AUTHORIZED · trc-3b71d0e5</span>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ notDenied }}" hint-placeholder-val="{{ true }}">
+    <main style="display:grid;grid-template-columns:{{ cols }};gap:24px;align-items:start">
+
+      <!-- Esquerda -->
+      <div style="display:flex;flex-direction:column;gap:24px;min-width:0">
+        <section aria-label="Conversa" style="background:#EEE9E1;border-radius:32px;padding:24px;display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;align-items:center;gap:12px"><span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B635B">Conversa</span><span style="flex:1;height:1px;background:#8C8279;opacity:.4"></span></div>
+          <sc-if value="{{ noMsgs }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:15px;line-height:1.5;color:#2B2A28">Nenhuma mensagem ainda. Digite o que o cliente disse para começar.</p></sc-if>
+          <sc-for list="{{ msgs }}" as="m" hint-placeholder-count="1">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <span style="font-size:12px;color:#6B635B">{{ m.who }} · {{ m.id }}</span>
+              <div style="background:#FFFFFF;border-radius:24px 24px 24px 6px;border-bottom:3px solid #FF6A13;padding:14px 18px;font-size:15px;line-height:1.5">{{ m.text }}</div>
+              <sc-if value="{{ m.failed }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;font-weight:600">⚠ Não enviada</span></sc-if>
+            </div>
+          </sc-for>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <label for="mw-msg" style="font-size:12px;color:#6B635B">Mensagem do gerente</label>
+            <textarea id="mw-msg" value="{{ text }}" onInput="{{ onText }}" maxlength="4000" rows="3" placeholder="O que o cliente disse?" style="resize:none;border:1.5px solid #8C8279;background:#FFFFFF;border-radius:24px;padding:14px 18px;font-size:15px;line-height:1.5;color:#2B2A28" style-focus="outline:3px solid #2B3FFF;outline-offset:2px"></textarea>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+              <span style="font-size:13px;color:#6B635B">{{ textLen }}/4000</span>
+              <button onClick="{{ send }}" disabled="{{ isLoading }}" style="cursor:pointer;display:flex;align-items:center;gap:10px;background:#FF6A13;color:#2B2A28;border:0;border-radius:999px;height:48px;padding:0 26px;font-size:15px;font-weight:600" style-focus="outline:3px solid #2B3FFF;outline-offset:2px"><sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}"><span style="width:16px;height:16px;border-radius:50%;border:2.5px solid #2B2A28;border-top-color:transparent;animation:mwSpin .9s linear infinite"></span></sc-if>{{ sendLabel }}</button>
+            </div>
+          </div>
+        </section>
+
+        <section aria-label="Revisão humana" style="background:#EEE9E1;border-radius:32px;padding:24px;display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;align-items:center;gap:12px"><span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B635B">Revisão humana</span><span style="flex:1;height:1px;background:#8C8279;opacity:.4"></span></div>
+          <div style="display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.45;font-weight:500"><span style="color:#2B3FFF;font-size:18px" aria-hidden="true">✦</span><span>Decisão do gerente: a IA não decide. Nada é contratado.</span></div>
+          <fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;opacity:{{ reviewOpacity }}">
+            <legend style="position:absolute;width:1px;height:1px;overflow:hidden">Decisão</legend>
+            <sc-for list="{{ options }}" as="o" hint-placeholder-count="3">
+              <label style="display:flex;align-items:center;gap:12px;background:{{ o.bg }};border-radius:999px;padding:0 16px;height:48px;font-size:15px;cursor:pointer;box-sizing:border-box">
+                <input type="radio" name="mw-dec" checked="{{ o.on }}" onChange="{{ o.pick }}" disabled="{{ noScen }}" style="accent-color:#FF6A13;width:18px;height:18px;margin:0"><span>{{ o.label }}</span></label>
+            </sc-for>
+          </fieldset>
+          <sc-if value="{{ noScen }}" hint-placeholder-val="{{ true }}"><span style="font-size:13px;color:#6B635B">Disponível quando houver cenários de simulação.</span></sc-if>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:#6B635B">Observação
+            <textarea value="{{ obs }}" onInput="{{ onObs }}" maxlength="500" rows="2" disabled="{{ noScen }}" style="resize:none;border:1.5px solid #8C8279;background:#FFFFFF;border-radius:20px;padding:12px 16px;font-size:15px;color:#2B2A28" style-focus="outline:3px solid #2B3FFF;outline-offset:2px"></textarea>
+            <span style="align-self:flex-end">{{ obsLen }}/500</span>
+          </label>
+          <button onClick="{{ register }}" disabled="{{ regOff }}" style="cursor:pointer;background:{{ regBg }};color:#2B2A28;border:0;border-radius:999px;height:48px;padding:0 22px;font-size:15px;font-weight:600" style-focus="outline:3px solid #2B3FFF;outline-offset:2px">Registrar decisão do gerente</button>
+          <div style="display:flex;align-items:center;gap:12px"><span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B635B">Decisões registradas</span><span style="flex:1;height:1px;background:#8C8279;opacity:.4"></span></div>
+          <sc-if value="{{ noDecisions }}" hint-placeholder-val="{{ true }}"><span style="font-size:15px">Nenhuma decisão registrada.</span></sc-if>
+          <sc-for list="{{ decisions }}" as="d" hint-placeholder-count="0">
+            <div style="background:#FFFFFF;border-radius:20px;padding:12px 16px;font-size:14px;line-height:1.45;display:flex;flex-direction:column;gap:2px"><b style="font-weight:600">✓ {{ d.label }}</b><span>{{ d.obs }}</span><span style="font-size:12px;color:#6B635B">{{ d.when }} · apenas nesta tela</span></div>
+          </sc-for>
+        </section>
+      </div>
+
+      <!-- Centro -->
+      <div style="display:flex;flex-direction:column;gap:24px;min-width:0">
+        <section aria-label="Prontidão" style="background:#EEE9E1;border-radius:32px;padding:24px;display:flex;flex-direction:column;gap:20px">
+          <div style="display:flex;align-items:center;gap:12px"><span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B635B">Prontidão</span><span style="flex:1;height:1px;background:#8C8279;opacity:.4"></span></div>
+          <sc-if value="{{ isIdle }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:15px;line-height:1.5">{{ idleText }}</p></sc-if>
+          <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:14px" aria-busy="true">
+              <div style="height:64px;width:60%;border-radius:999px;background:#D9D6D2;animation:mwPulse 1.4s ease-in-out infinite"></div>
+              <div style="height:20px;width:90%;border-radius:999px;background:#D9D6D2;animation:mwPulse 1.4s ease-in-out infinite"></div>
+              <div style="height:20px;width:80%;border-radius:999px;background:#D9D6D2;animation:mwPulse 1.4s ease-in-out infinite"></div>
+              <div style="height:20px;width:85%;border-radius:999px;background:#D9D6D2;animation:mwPulse 1.4s ease-in-out infinite"></div>
+              <div style="height:20px;width:70%;border-radius:999px;background:#D9D6D2;animation:mwPulse 1.4s ease-in-out infinite"></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ showData }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center">
+              <div style="width:104px;height:104px;border-radius:50%;background:{{ donut }};display:flex;align-items:center;justify-content:center;flex:none"><div style="width:72px;height:72px;border-radius:50%;background:#EEE9E1;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font-size:28px;font-weight:300;font-style:italic;line-height:1">{{ passCount }}<span style="font-size:14px">/5</span></span></div></div>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <span style="display:inline-flex;align-items:center;gap:10px;background:{{ chipBg }};color:#2B2A28;border-radius:999px;padding:0 26px 0 12px;height:56px;font-size:24px;font-weight:600;letter-spacing:.04em"><span style="width:34px;height:34px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:18px">{{ chipIcon }}</span>{{ statusName }}</span>
+                <span style="font-size:26px;font-style:italic;font-weight:300;color:#2B2A28">{{ callout }}</span>
+              </div>
+            </div>
+            <sc-if value="{{ isUnsup }}" hint-placeholder-val="{{ false }}">
+              <div style="background:#FFFFFF;border-radius:24px;padding:18px 20px;font-size:15px;line-height:1.5"><b style="font-weight:600">Pedido fora do escopo.</b> Este copiloto só apoia renegociação de dívidas de pessoa física. Encaminhe o cliente a um atendente humano da área responsável e registre o motivo no atendimento.</div>
+            </sc-if>
+            <div style="display:flex;align-items:center;gap:12px"><span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B635B">Regras</span><span style="flex:1;height:1px;background:#8C8279;opacity:.4"></span></div>
+            <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
+              <sc-for list="{{ rules }}" as="r" hint-placeholder-count="5">
+                <li style="display:flex;align-items:center;gap:12px;background:#FFFFFF;border-radius:999px;padding:6px 18px 6px 6px;font-size:15px">
+                  <span style="width:32px;height:32px;border-radius:50%;background:{{ r.bg }};color:{{ r.fg }};display:flex;align-items:center;justify-content:center;font-weight:700;flex:none">{{ r.icon }}</span>
+                  <b style="font-weight:600;width:28px">{{ r.id }}</b><span style="flex:1">{{ r.name }}</span><span style="font-size:13px;color:#6B635B">{{ r.res }}</span>
+                </li>
+              </sc-for>
+            </ul>
+            <div style="display:flex;align-items:center;gap:12px"><span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B635B">Pendências</span><span style="flex:1;height:1px;background:#8C8279;opacity:.4"></span></div>
+            <sc-if value="{{ noPend }}" hint-placeholder-val="{{ false }}"><span style="font-size:15px">{{ noPendText }}</span></sc-if>
+            <sc-for list="{{ pend }}" as="p" hint-placeholder-count="0">
+              <div style="background:#FFFFFF;border-radius:24px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.45"><span style="width:28px;height:28px;border-radius:50%;background:#FF6A13;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none">!</span><span><b style="font-weight:600">{{ p.rule }} · {{ p.title }}</b><br>{{ p.detail }}</span></div>
+            </sc-for>
+          </sc-if>
+        </section>
+
+        <section aria-label="Contexto e evidências" style="background:#EEE9E1;border-radius:32px;padding:24px;display:flex;flex-direction:column;gap:20px">
+          <div style="display:flex;align-items:center;gap:12px"><span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B635B">Contexto e evidências</span><span style="flex:1;height:1px;background:#8C8279;opacity:.4"></span></div>
+          <sc-if value="{{ isIdle }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:15px;line-height:1.5">Fatos, hipóteses, conflitos e tópicos aparecem aqui depois da primeira mensagem.</p></sc-if>
+          <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px" aria-busy="true">
+              <div style="height:110px;border-radius:24px;background:#D9D6D2;animation:mwPulse 1.4s ease-in-out infinite"></div><div style="height:110px;border-radius:24px;background:#D9D6D2;animation:mwPulse 1.4s ease-in-out infinite"></div>
+              <div style="height:110px;border-radius:24px;background:#D9D6D2;animation:mwPulse 1.4s ease-in-out infinite"></div><div style="height:110px;border-radius:24px;background:#D9D6D2;animation:mwPulse 1.4s ease-in-out infinite"></div>
+            </div>
+            <div style="height:72px;border-radius:24px;background:#D9D6D2;animation:mwPulse 1.4s ease-in-out infinite"></div>
+          </sc-if>
+          <sc-if value="{{ isUnsup }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:15px;line-height:1.5">Nenhum fato foi extraído: o pedido está fora do escopo.</p></sc-if>
+          <sc-if value="{{ showCtx }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;align-items:center;gap:12px"><span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B635B">Fatos</span><span style="flex:1;height:1px;background:#8C8279;opacity:.4"></span></div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
+              <sc-for list="{{ facts }}" as="f" hint-placeholder-count="4">
+                <div style="background:#FFFFFF;border-radius:24px;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+                  <span style="font-size:13px;color:#6B635B;line-height:1.3">{{ f.label }}</span>
+                  <span style="font-size:{{ f.size }}px;font-weight:300;font-style:italic;letter-spacing:-.01em;line-height:1.15">{{ f.value }}</span>
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+                    <span style="background:#EEE9E1;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:500">{{ f.origin }}</span>
+                    <span style="background:{{ f.cbg }};border-radius:999px;padding:4px 12px;font-size:12px;font-weight:500">{{ f.cicon }} {{ f.conf }}</span>
+                    <button style="cursor:pointer;margin-left:auto;background:transparent;border:1.5px solid #2B2A28;border-radius:999px;height:32px;padding:0 14px;font-size:13px;font-weight:500;color:#2B2A28" style-hover="background:#2B2A28;color:#FFFFFF" style-focus="outline:3px solid #2B3FFF;outline-offset:2px">Corrigir</button>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px"><span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B635B">Hipóteses</span><span style="flex:1;height:1px;background:#8C8279;opacity:.4"></span></div>
+            <sc-for list="{{ hyps }}" as="h" hint-placeholder-count="2">
+              <div style="background:#FFFFFF;border-radius:28px 28px 28px 8px;border-bottom:3px solid #FF6A13;padding:16px 20px;display:flex;flex-direction:column;gap:12px">
+                <span style="align-self:flex-start;background:#D9D6D2;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600">⚠ não confirmada</span>
+                <span style="font-size:15px;line-height:1.5">{{ h.text }}</span>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span style="font-size:12px;color:#6B635B">Evidências</span>
+                  <sc-for list="{{ h.refs }}" as="rf" hint-placeholder-count="1"><span style="background:#FFFFFF;border:1px solid #D9D6D2;border-bottom:2.5px solid #FF6A13;border-radius:999px;padding:3px 12px;font-size:13px;font-family:ui-monospace,monospace">{{ rf }}</span></sc-for>
+                </div>
+              </div>
+            </sc-for>
+            <div style="display:flex;align-items:center;gap:12px"><span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B635B">Conflitos</span><span style="flex:1;height:1px;background:#8C8279;opacity:.4"></span></div>
+            <sc-if value="{{ noConflict }}" hint-placeholder-val="{{ true }}"><span style="font-size:15px">Nenhum conflito.</span></sc-if>
+            <sc-if value="{{ hasConflict }}" hint-placeholder-val="{{ false }}">
+              <div style="background:#FFFFFF;border-radius:24px;border:2px solid #2B2A28;padding:16px 20px;display:flex;flex-direction:column;gap:10px">
+                <div style="display:flex;gap:10px;align-items:center;font-size:16px;font-weight:600"><span style="width:28px;height:28px;border-radius:50%;background:#FF6A13;display:flex;align-items:center;justify-content:center">⇄</span>Conflito de renda mensal</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px">
+                  <div style="background:#EEE9E1;border-radius:18px;padding:12px 14px"><span style="font-size:12px;color:#6B635B">conversa · msg-1</span><br><span style="font-size:24px;font-weight:300;font-style:italic">R$ 5.000,00</span></div>
+                  <div style="background:#EEE9E1;border-radius:18px;padding:12px 14px"><span style="font-size:12px;color:#6B635B">mcp · doc-002</span><br><span style="font-size:24px;font-weight:300;font-style:italic">R$ 3.200,00</span></div>
+                </div>
+                <span style="font-size:13px">Não bloqueante · confirme a renda com o cliente.</span>
+              </div>
+            </sc-if>
+            <div style="display:flex;align-items:center;gap:12px"><span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B635B">Tópicos de investigação</span><span style="flex:1;height:1px;background:#8C8279;opacity:.4"></span></div>
+            <sc-for list="{{ topics }}" as="tp" hint-placeholder-count="1">
+              <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#FFFFFF;border-radius:999px;padding:8px 8px 8px 18px;font-size:15px"><span style="color:#2B3FFF" aria-hidden="true">✦</span><span style="flex:1;min-width:180px">{{ tp.text }}</span><span style="background:#FF6A13;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600">{{ tp.action }}</span></div>
+            </sc-for>
+            <sc-if value="{{ noTopics }}" hint-placeholder-val="{{ false }}"><span style="font-size:15px">Nenhum tópico pendente.</span></sc-if>
+          </sc-if>
+        </section>
+      </div>
+
+      <!-- Direita -->
+      <section aria-label="Cenários de simulação" style="grid-column:{{ rightCol }};background:#EEE9E1;border-radius:32px;padding:24px;display:flex;flex-direction:column;gap:20px;min-width:0">
+        <div style="display:flex;align-items:center;gap:12px"><span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6B635B">Cenários de simulação</span><span style="flex:1;height:1px;background:#8C8279;opacity:.4"></span></div>
+        <sc-if value="{{ noScenIdle }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:15px;line-height:1.5">{{ scenIdleText }}</p></sc-if>
+        <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+          <div style="height:300px;border-radius:28px;background:#D9D6D2;animation:mwPulse 1.4s ease-in-out infinite" aria-busy="true"></div>
+          <div style="height:300px;border-radius:28px;background:#D9D6D2;animation:mwPulse 1.4s ease-in-out infinite"></div>
+        </sc-if>
+        <sc-if value="{{ showScen }}" hint-placeholder-val="{{ true }}">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+            <sc-for list="{{ scens }}" as="s" hint-placeholder-count="2">
+              <article style="background:#FFFFFF;border-radius:28px;padding:20px 22px;display:flex;flex-direction:column;gap:14px">
+                <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600">{{ s.name }}</b><span style="background:#EEE9E1;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:500">{{ s.months }} meses</span></div>
+                <div><span style="font-size:12px;color:#6B635B">Parcela mensal</span>
+                  <div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:18px;font-weight:300">R$</span><span style="font-size:60px;font-weight:300;font-style:italic;letter-spacing:-.03em;line-height:1">{{ s.inst }}</span></div></div>
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <div style="position:relative;height:24px;border-radius:999px;background:#D9D6D2" role="img" aria-label="{{ s.aria }}">
+                    <div style="height:100%;width:{{ s.w }}%;border-radius:999px;background:#FF6A13"></div>
+                    <div style="position:absolute;top:-4px;bottom:-4px;left:{{ capPos }}%;width:3px;border-radius:2px;background:#2B2A28"></div>
+                  </div>
+                  <div style="position:relative;height:16px;font-size:12px;color:#6B635B"><span style="position:absolute;left:{{ capPos }}%;transform:translateX(-50%);white-space:nowrap">capacidade R$ 1.200,00</span></div>
+                </div>
+                <span style="align-self:flex-start;display:inline-flex;gap:6px;align-items:center;background:{{ s.cbg }};border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600">{{ s.cicon }} {{ s.chip }}</span>
+                <dl style="margin:0;display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:15px;border-top:1px solid #D9D6D2;padding-top:12px"><dt style="color:#6B635B">Encargos</dt><dd style="margin:0">R$ {{ s.fees }}</dd><dt style="color:#6B635B">Total</dt><dd style="margin:0;font-weight:600">R$ {{ s.total }}</dd></dl>
+              </article>
+            </sc-for>
+          </div>
+          <div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45"><span style="color:#2B3FFF" aria-hidden="true">✦</span><span>O indicador de capacidade é informativo: nenhum cenário foi excluído.</span></div>
+        </sc-if>
+        <div style="display:flex;gap:8px;align-items:center;align-self:flex-start;border:1.5px solid #2B2A28;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600">ⓘ Valores fictícios, não são ofertas</div>
+      </section>
+    </main>
+    </sc-if>
+
+    <!-- Rodapé: depuração -->
+    <footer style="background:#EEE9E1;border-radius:32px;padding:16px 24px;display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+        <button onClick="{{ toggleDebug }}" aria-expanded="{{ debug }}" style="cursor:pointer;display:flex;align-items:center;gap:12px;background:transparent;border:0;padding:6px 4px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#2B2A28" style-focus="outline:3px solid #2B3FFF;outline-offset:2px"><span style="font-size:14px">{{ debugArrow }}</span>Depuração<span style="letter-spacing:0;text-transform:none;font-size:13px;color:#6B635B">{{ debugLabel }}</span></button>
+        <span style="font-size:13px;font-weight:600">ⓘ Valores fictícios, não são ofertas</span>
+      </div>
+      <sc-if value="{{ debug }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:grid;grid-template-columns:200px 1fr 80px 120px 90px;gap:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6B635B;padding:0 16px"><span>Evento</span><span>Linha do tempo</span><span style="text-align:right">Duração</span><span style="text-align:right">Tokens</span><span style="text-align:right">Custo</span></div>
+          <sc-for list="{{ events }}" as="e" hint-placeholder-count="6">
+            <div style="display:grid;grid-template-columns:200px 1fr 80px 120px 90px;gap:12px;align-items:center;background:#FFFFFF;border-radius:999px;padding:8px 16px;font-size:14px">
+              <span style="font-family:ui-monospace,monospace;font-size:13px">{{ e.name }}</span>
+              <div style="position:relative;height:14px;border-radius:999px;background:#D9D6D2"><div style="position:absolute;top:0;bottom:0;left:{{ e.l }}%;width:{{ e.w }}%;border-radius:999px;background:{{ e.c }}"></div></div>
+              <span style="text-align:right">{{ e.dur }}</span><span style="text-align:right">{{ e.tok }}</span><span style="text-align:right">{{ e.cost }}</span>
+            </div>
+          </sc-for>
+          <div style="font-size:13px;color:#2B2A28;padding:4px 16px">Total: 4,1 s · 2.318 tokens · US$ 0,0087 · trace_id trc-8f2a91c4 · laranja = chamada ao modelo, grafite = ferramenta</div>
+        </div>
+      </sc-if>
+    </footer>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { scene: 'ready', vp: 'd', conflict: false, debug: false, text: '', obs: '', choice: '', decisions: [], copied: false };
+  go(id) { this.setState({ scene: id, debug: id === 'debug', text: '' }); }
+  renderVals() {
+    const S = this.state, sc = S.scene;
+    const O = '#FF6A13', G = '#2B2A28', L = '#D9D6D2';
+    const tabDef = [['vazio','Vazio'],['carregando','Carregando'],['ready','READY'],['notready','NOT_READY'],['unsupported','UNSUPPORTED'],['erro','Erro de API'],['timeout','Tempo esgotado'],['negado','Acesso negado'],['debug','Depuração']];
+    const tabs = tabDef.map((t, i) => ({ n: i + 1, label: t[1], bg: sc === t[0] ? O : '#EEE9E1', go: () => this.go(t[0]) }));
+    const tablet = S.vp === 't';
+    const isErr = sc === 'erro' || sc === 'timeout', isDenied = sc === 'negado', isLoading = sc === 'carregando';
+    const isReady = sc === 'ready' || sc === 'debug', isNot = sc === 'notready', isUnsup = sc === 'unsupported';
+    const showData = isReady || isNot || isUnsup;
+    const isIdle = sc === 'vazio' || isErr;
+    const showScen = isReady;
+    const money = (v) => v;
+    const rule = (id, name, r) => ({ id, name, icon: r === 'P' ? '✓' : r === 'B' ? '✕' : '–', bg: r === 'P' ? O : r === 'B' ? G : L, fg: r === 'B' ? '#FFFFFF' : G, res: r === 'P' ? 'aprovada' : r === 'B' ? 'falhou' : 'não avaliada' });
+    const names = ['Contrato identificado','Saldo atualizado','Condições consultadas','Objetivo confirmado','Capacidade confirmada'];
+    const res = isReady ? 'PPPPP' : isNot ? 'PBPBB' : 'SSSSS';
+    const rules = names.map((n, i) => rule('R' + (i + 1), n, res[i]));
+    const pass = res.split('').filter(c => c === 'P').length;
+    const donut = isUnsup ? `conic-gradient(${L} 0 100%)` : `conic-gradient(${O} 0 ${pass * 20}%, ${G} ${pass * 20}% 100%)`;
+    const fact = (label, value, origin, ok, size) => ({ label, value, origin, conf: ok ? 'confirmado' : 'não confirmado', cicon: ok ? '✓' : '⚠', cbg: ok ? O : L, size: size || 30 });
+    const facts = isReady ? [fact('Capacidade mensal de pagamento','R$ 1.200,00','conversa',true), fact('Objetivo da renegociação','quitar mais rápido','conversa',true,24), fact('Renda mensal declarada','R$ 5.000,00','conversa',true), fact('Saldo do contrato ctr-001','R$ 18.000,00','mcp',true)]
+      : [fact('Capacidade mensal de pagamento','não informada','conversa',false,24), fact('Objetivo da renegociação','reduzir parcela','conversa',false,24), fact('Renda mensal declarada','R$ 5.000,00','conversa',true), fact('Saldo do contrato ctr-001','R$ 18.000,00','mcp',true)];
+    const hyps = isReady ? [
+      { text: "A mensagem diz 'quitar a parcela pagando 1200 por mês'; 'quitar' aponta para quitação, mas 'parcela' pode indicar redução do valor da parcela.", refs: ['msg-1'] },
+      { text: 'O valor de 1200 por mês pode ser a capacidade total de pagamento ou apenas o valor desejado para a parcela.', refs: ['msg-1','doc-002'] }]
+      : [{ text: "A mensagem diz 'não sei quanto posso pagar'; a capacidade mensal ainda não foi informada pelo cliente.", refs: ['msg-1'] }];
+    const topics = isNot ? [
+      { text: 'Dado desatualizado: atualizar o sistema', action: 'atualizar o sistema' },
+      { text: 'Perguntar qual valor mensal o cliente consegue pagar', action: 'perguntar ao cliente' },
+      { text: 'Confirmar se o objetivo é reduzir a parcela ou quitar', action: 'perguntar ao cliente' }] : [];
+    const pend = isNot ? [
+      { rule: 'R2', title: 'Saldo desatualizado', detail: 'O saldo do contrato ctr-001 tem mais de 24 horas. Atualize o sistema.' },
+      { rule: 'R4', title: 'Objetivo não confirmado', detail: 'Pergunte ao cliente se deseja reduzir a parcela ou quitar mais rápido.' },
+      { rule: 'R5', title: 'Capacidade ausente', detail: 'O cliente ainda não informou o valor mensal que consegue pagar.' }] : [];
+    const mk = (name, months, inst, fees, total, w, fits) => ({ name, months, inst, fees, total, w, chip: fits ? 'cabe na capacidade' : 'não cabe na capacidade', cicon: fits ? '✓' : '✕', cbg: fits ? O : L, aria: `Parcela R$ ${inst} contra capacidade de R$ 1.200,00` });
+    const scens = [mk('Cenário A', 12, '1.650,00', '1.800,00', '19.800,00', 82.5, false), mk('Cenário B', 24, '975,00', '5.400,00', '23.400,00', 48.75, true)];
+    const msgTxt = isUnsup ? 'O cliente quer saber como investir em renda variável.' : isNot ? 'O cliente quer renegociar, mas não sabe quanto pode pagar por mês.' : 'O cliente quer quitar a parcela pagando 1200 por mês. Renda declarada de 5000.';
+    const msgs = sc === 'vazio' ? [] : [{ who: 'Gerente', id: 'msg-1', text: msgTxt, failed: isErr }];
+    const ev = [
+      ['llm.extract_context', 0, 38, '1,6 s', '1.204', 'US$ 0,0041', 1], ['tool.get_customer_context', 38, 3, '120 ms', '–', '–', 0],
+      ['llm.hypotheses', 41, 24, '1,0 s', '684', 'US$ 0,0023', 1], ['tool.validate_readiness', 65, 2, '86 ms', '–', '–', 0],
+      ['tool.simulate_renegotiation', 67, 2, '94 ms', '–', '–', 0], ['llm.compose_reply', 69, 31, '1,2 s', '430', 'US$ 0,0023', 1]
+    ].map(e => ({ name: e[0], l: e[1], w: Math.max(e[2], 2), dur: e[3], tok: e[4], cost: e[5], c: e[6] ? O : G }));
+    const opts = [['Cenário A - 12 meses'],['Cenário B - 24 meses'],['Nenhum']];
+    const options = opts.map(o => ({ label: o[0], on: S.choice === o[0], bg: S.choice === o[0] ? '#FFFFFF' : 'rgba(255,255,255,.55)', pick: () => this.setState({ choice: o[0] }) }));
+    const noScen = !showScen;
+    const regOff = noScen || !S.choice;
+    const apiOff = isErr;
+    const bg = (c) => c ? O : '#EEE9E1';
+    return {
+      tabs, frameW: tablet ? '1024px' : '1440px', cols: tablet ? '300px minmax(0,1fr)' : '360px minmax(0,1fr) 400px', rightCol: tablet ? '1 / -1' : 'auto',
+      setD: () => this.setState({ vp: 'd' }), setT: () => this.setState({ vp: 't' }), bgD: bg(!tablet), bgT: bg(tablet),
+      toggleConflict: () => this.setState({ conflict: !S.conflict }), bgC: bg(S.conflict), conflictLabel: S.conflict ? 'Conflito de renda: ligado' : 'Conflito de renda: desligado',
+      apiDot: apiOff ? G : O, apiIcon: apiOff ? '✕' : '✓', apiText: apiOff ? 'API indisponível · Base de conhecimento pronta' : 'API disponível · Base de conhecimento pronta',
+      avatar: isDenied ? '?' : 'CM', clientName: isDenied ? 'Sem acesso' : 'Carlos Mendes · cus-001',
+      newConv: () => this.setState({ scene: 'vazio', text: '', choice: '', obs: '', debug: false }),
+      isErr, errTitle: sc === 'timeout' ? 'Tempo esgotado' : 'Erro de API', errMsg: sc === 'timeout' ? 'A API não respondeu em 30 s. Nada foi alterado. Tente novamente.' : 'Não foi possível processar a mensagem (HTTP 502). Nada foi alterado.',
+      copyTrace: () => { try { navigator.clipboard.writeText('trc-8f2a91c4'); } catch (e) {} this.setState({ copied: true }); setTimeout(() => this.setState({ copied: false }), 1800); }, copyLabel: S.copied ? '✓ copiado' : '⧉ copiar',
+      retry: () => this.go('carregando'),
+      isDenied, notDenied: !isDenied,
+      noMsgs: msgs.length === 0, msgs, text: S.text, onText: (e) => this.setState({ text: e.target.value }), textLen: S.text.length,
+      isLoading, sendLabel: isLoading ? 'Enviando…' : 'Enviar',
+      send: () => { this.setState({ scene: 'carregando' }); setTimeout(() => { if (this.state.scene === 'carregando') this.setState({ scene: 'ready', text: '' }); }, 2200); },
+      options, noScen, reviewOpacity: noScen ? 0.55 : 1, obs: S.obs, obsLen: S.obs.length, onObs: (e) => this.setState({ obs: e.target.value }),
+      regOff, regBg: regOff ? L : O,
+      register: () => this.setState(s => ({ decisions: [{ label: s.choice, obs: s.obs || 'Sem observação.', when: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) }, ...s.decisions], choice: '', obs: '' })),
+      noDecisions: S.decisions.length === 0, decisions: S.decisions,
+      isIdle, idleText: isErr ? 'Sem resultado desta consulta. Tente novamente.' : 'Aguardando a primeira mensagem. Digite o que o cliente disse e clique em Enviar.',
+      showData, isUnsup, showCtx: isReady || isNot,
+      donut, passCount: pass, chipBg: isReady ? O : isNot ? '#FFFFFF' : L, chipIcon: isReady ? '✓' : isNot ? '!' : '↗',
+      statusName: isReady ? 'READY' : isNot ? 'NOT_READY' : 'UNSUPPORTED',
+      callout: isReady ? 'pronto para simular' : isNot ? 'atenção' : 'fora do escopo',
+      rules, noPend: pend.length === 0, noPendText: isUnsup ? 'Nenhuma pendência. Encaminhe a um humano.' : 'Nenhuma pendência.', pend,
+      facts, hyps, topics, noTopics: topics.length === 0,
+      hasConflict: S.conflict && isReady, noConflict: !(S.conflict && isReady),
+      noScenIdle: !isLoading && !showScen, scenIdleText: isNot ? 'Simulação indisponível enquanto houver pendências.' : isUnsup ? 'Simulação indisponível: pedido fora do escopo.' : 'Os cenários aparecem quando a prontidão for READY.',
+      showScen, scens, capPos: 60,
+      debug: S.debug || sc === 'debug', toggleDebug: () => this.setState({ debug: !(S.debug || sc === 'debug'), scene: sc === 'debug' ? 'ready' : sc }),
+      debugArrow: (S.debug || sc === 'debug') ? '▾' : '▸', debugLabel: (S.debug || sc === 'debug') ? 'ligada' : 'desligada',
+      events: ev
+    };
+  }
+}
+
+</script>
+</body>
+</html>
