@@ -54,7 +54,9 @@ export const copy = {
     counter: (n: number, max: number) => `${n}/${max}`,
     outcome: (status: string, route: string, topics: number) =>
       `Resultado: ${status} · ${route} · ${topics} ${topics === 1 ? "tópico" : "tópicos"}`,
-    youSaid: "Você",
+    caption: (n: number) => `Gerente · msg-${n}`,
+    unsent: "Não enviada",
+    placeholder: "O que o cliente disse?",
     routes: {
       READY: "simulação",
       NOT_READY: "investigação",
@@ -156,6 +158,7 @@ export const copy = {
     chosen: (label: string) => `Cenário escolhido: ${label}`,
     nothing: "Nenhum cenário escolhido",
     noScenarioChoice: "A escolha de cenário aparece quando a simulação for bem-sucedida.",
+    onlyThisScreen: "apenas nesta tela",
   },
   debug: {
     title: "Depuração",

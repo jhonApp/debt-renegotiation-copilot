@@ -20,7 +20,7 @@ export function EvidencePanel() {
         <p className="empty">{copy.evidence.empty}</p>
       ) : (
         <>
-          <h3>{copy.evidence.facts}</h3>
+          <h3 className="section-label">{copy.evidence.facts}</h3>
           {evidence.facts.length === 0 && <p className="empty">{copy.evidence.noFacts}</p>}
           <ul className="evidence-list">
             {evidence.facts.map((fact, i) => (
@@ -46,7 +46,7 @@ export function EvidencePanel() {
             ))}
           </ul>
 
-          <h3>{copy.evidence.hypotheses}</h3>
+          <h3 className="section-label">{copy.evidence.hypotheses}</h3>
           {evidence.hypotheses.length === 0 && <p className="empty">{copy.evidence.noHypotheses}</p>}
           <ul className="evidence-list">
             {evidence.hypotheses.map((h, i) => (
@@ -68,7 +68,7 @@ export function EvidencePanel() {
             ))}
           </ul>
 
-          <h3>{copy.evidence.conflicts}</h3>
+          <h3 className="section-label">{copy.evidence.conflicts}</h3>
           {evidence.conflicts.length === 0 && <p className="empty">{copy.evidence.noConflicts}</p>}
           <ul className="evidence-list">
             {evidence.conflicts.map((c, i) => (

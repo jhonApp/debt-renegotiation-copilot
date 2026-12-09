@@ -38,30 +38,32 @@ export default function App() {
   return (
     <div className="app">
       <DisclaimerBanner />
-      <Header />
-      <LiveRegion />
-      <main>
+      <div className="frame">
+        <Header />
+        <LiveRegion />
         <ErrorBanner />
-        <div className="layout">
-          <div className="col-left">
-            <ConversationPanel />
-            <HumanReviewPanel />
-          </div>
-          <div className="col-centre">
-            <ReadinessPanel />
-            <div className="centre-block">
-              <EvidencePanel />
-              <TopicsPanel />
+        <main>
+          <div className="layout">
+            <div className="col-left">
+              <ConversationPanel />
+              <HumanReviewPanel />
+            </div>
+            <div className="col-centre">
+              <ReadinessPanel />
+              <div className="centre-block">
+                <EvidencePanel />
+                <TopicsPanel />
+              </div>
+            </div>
+            <div className="col-right">
+              <ScenariosPanel />
             </div>
           </div>
-          <div className="col-right">
-            <ScenariosPanel />
-          </div>
-        </div>
+        </main>
         <div className="footer">
           <DebugPanel />
         </div>
-      </main>
+      </div>
     </div>
   );
 }

@@ -120,8 +120,9 @@
     const rect = el.getBoundingClientRect();
     const cs = style(el, s.pseudo, rect);
     const next = el.nextElementSibling;
-    const w = s.pseudo ? cs._w : Math.round(rect.width * 100) / 100;
-    const h = s.pseudo ? cs._h : Math.round(rect.height * 100) / 100;
+    const rotated = getComputedStyle(el).transform !== "none"; // a spinning box would change its bounding rect
+    const w = s.pseudo ? cs._w : rotated ? el.offsetWidth : Math.round(rect.width * 100) / 100;
+    const h = s.pseudo ? cs._h : rotated ? el.offsetHeight : Math.round(rect.height * 100) / 100;
     out[row.id] = {
       found: true,
       count: els.length,

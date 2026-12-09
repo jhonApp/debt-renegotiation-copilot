@@ -12,7 +12,7 @@ export function TopicsPanel() {
   const topics = referral ? [] : (decision?.investigation_topics ?? []);
 
   return (
-    <Panel id="topics" title={copy.topics.title} busy={state.pending}>
+    <Panel id="topics" title={copy.topics.title} busy={state.pending} headingLevel={3}>
       {topics.length === 0 ? (
         <p className="empty">{copy.topics.empty}</p>
       ) : (

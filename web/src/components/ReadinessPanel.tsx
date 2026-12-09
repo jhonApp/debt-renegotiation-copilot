@@ -32,7 +32,7 @@ export function ReadinessPanel() {
   return (
     <Panel id="readiness" title={copy.readiness.title} busy={state.pending}>
       {!decision ? (
-        <p className="empty">{copy.readiness.empty}</p>
+        <p className="empty idle">{copy.readiness.empty}</p>
       ) : (
         <>
           <StatusChip status={decision.readiness.status} />
@@ -44,7 +44,7 @@ export function ReadinessPanel() {
           )}
           {!referral && (
             <>
-              <h3>{copy.readiness.rules}</h3>
+              <h3 className="section-label">{copy.readiness.rules}</h3>
               <div className="rules-row">
                 <RuleDonut rules={decision.readiness.rules} status={decision.readiness.status} />
                 <ul className="rules">
@@ -66,7 +66,7 @@ export function ReadinessPanel() {
                   ))}
                 </ul>
               </div>
-              <h3>{copy.readiness.blockers}</h3>
+              <h3 className="section-label">{copy.readiness.blockers}</h3>
               {(() => {
                 const blockers = mergedBlockers(decision.readiness.blockers, decision.pending_blockers);
                 if (blockers.length === 0) return <p className="empty">{copy.readiness.noBlockers}</p>;

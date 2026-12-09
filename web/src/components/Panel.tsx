@@ -8,16 +8,22 @@ export function Panel({
   busy = false,
   children,
   className = "",
+  headingLevel = 2,
 }: {
   id: string;
   title: string;
   busy?: boolean;
   children: ReactNode;
   className?: string;
+  /** 3 for a panel that is a sub-section of a shared block (the topics under the evidence). */
+  headingLevel?: 2 | 3;
 }) {
+  const Heading = headingLevel === 3 ? "h3" : "h2";
   return (
     <section className={`panel ${className}`} aria-labelledby={`${id}-title`} aria-busy={busy} data-testid={id}>
-      <h2 id={`${id}-title`}>{title}</h2>
+      <Heading id={`${id}-title`} className="section-label">
+        {title}
+      </Heading>
       {busy ? (
         <div className="skeleton" role="presentation">
           <span className="sr-only">{copy.loading}</span>
