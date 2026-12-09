@@ -63,7 +63,7 @@ PRD: docs/PRD.md · Scope covered: full feature (no Core/Full split in the PRD) 
 
 ## 2. Architecture Impact
 
-**Affected components:** `web/` (all), `web/Dockerfile`, `docker-compose.yml` (build arg of `web`), `.github/workflows/ci.yml` (job `web`), `api/tests/e2e/web_fake_api.py` (new, test-only), `api/tests/contracts/test_web_fixtures.py` (new), `scripts/web-e2e-up.sh` (new), `docs/adr/ADR-015-manager-decision-client-only.md` (new, candidate), `README.md` (web run notes), `docs/STATUS.md` (RF-11 row only). No file of `api/app/**` changes.
+**Affected components:** `web/` (all), `web/Dockerfile`, `docker-compose.yml` (build arg of `web`), `.github/workflows/ci.yml` (job `web`), `api/tests/e2e/web_fake_api.py` (new, test-only), `api/tests/contracts/test_web_fixtures.py` (new), `scripts/web-e2e-up.sh` (new), `docs/adr/ADR-016-manager-decision-client-only.md` (new, candidate), `README.md` (web run notes), `docs/STATUS.md` (RF-11 row only). No file of `api/app/**` changes.
 
 ```mermaid
 flowchart LR
@@ -109,7 +109,7 @@ flowchart LR
 | Deterministic browser checks | A test-only API entry with a scenario-aware fake LLM over the real stack | Real model only; mocks only | Real data path with zero model cost; needs a small test file in `api/tests/e2e` |
 | Test tooling | Vitest, Testing Library, jsdom, optional MSW (dev only, pinned) | Jest; Playwright test runner in the repo | Reuses Vite config; the browser checks are run by `playwright-cli` outside the dependency tree |
 
-**ADR candidate:** ADR-015 "Manager decision is client-side only in the POC" (context: PRD section 7 "the manager can decide"; alternatives: a persisted decision endpoint; consequence: no audit trail, lost on reload). The number is the next free one at implementation time `(inferred)` (RF-10 may take one). It is autonomous under the owner's `adr` rule.
+**ADR candidate:** ADR-016 "Manager decision is client-side only in the POC" (context: PRD section 7 "the manager can decide"; alternatives: a persisted decision endpoint; consequence: no audit trail, lost on reload). The number is the next free one at implementation time `(inferred)` (RF-10 may take one). It is autonomous under the owner's `adr` rule.
 
 **Assumptions** (each inference is marked `(inferred)`; the first item holds the owner decisions of the interview):
 - Owner-confirmed: the decision is client-only with an ADR candidate; manager and customer lists hardcoded from the seed plus a validated free manager id; browser checks with a fake-LLM API mode through a test-only entry point on the session's own database, ports and env file, plus a mock-based fallback for UI-only criteria; dev-only pinned npm packages; one live end-to-end browser check with the real model, cap US$0.30, only with the owner's separate approval at the end; editing `web/Dockerfile` and `docker-compose.yml` for the build arg; merge order RF-10 first, then RF-11 (only the STATUS row can conflict).
@@ -191,7 +191,7 @@ flowchart LR
 | `api/tests/contracts/test_web_fixtures.py` | New | Contract guard | Validates every web fixture with the real Pydantic models |
 | `tests/foundation/test_repo_hygiene.py` | Modified | Repo hygiene | One new test for the build arg in compose and Dockerfile |
 | `scripts/web-e2e-up.sh` | New | Bring-up | Session database, env file, ports check, MCP and Postgres up, fake API and web served |
-| `docs/adr/ADR-015-manager-decision-client-only.md` | New | ADR candidate | Decision, alternatives, consequences |
+| `docs/adr/ADR-016-manager-decision-client-only.md` | New | ADR candidate | Decision, alternatives, consequences |
 | `README.md` | Modified | Docs | How to run the web locally and the browser verification |
 | `docs/STATUS.md` | Modified | Status | RF-11 row only |
 
@@ -336,4 +336,4 @@ Where RF-11 is the provider: none, no later feature consumes the UI.
 - `schema`: not fired (no migration).
 - `security`: expected to fire (simulated `X-Manager-Id` handling in the browser, CORS-dependent flow, untrusted text rendering). Never autonomous: the approver prepares the dossier (ADR-008 respected, `403` renders no data, no `dangerouslySetInnerHTML`, no secret in the bundle, storage limited to ids, CORS unchanged).
 - `dependencies`: fires (dev-only npm packages, pinned, lockfile changed; no new runtime dependency).
-- `adr`: ADR-015 candidate, autonomous under the owner's rule.
+- `adr`: ADR-016 candidate, autonomous under the owner's rule.
