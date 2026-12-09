@@ -29,7 +29,6 @@ from evals.dataset import DEFAULT_ROOT, REPO_ROOT, Dataset, DatasetError, load_d
 from evals.langfuse_sync import (
     DatasetSink,
     LangfuseDatasetSink,
-    langfuse_host,
     preflight,
     sync_enabled,
     sync_to_langfuse,
@@ -147,8 +146,9 @@ def print_sync(
         print(f"langfuse.sync_error {type(exc).__name__}", file=sys.stderr)
         return
     summary = sync_to_langfuse(dataset, report, sink)
-    print(f"langfuse: synced {summary.items} items, {summary.runs} runs ({langfuse_host(env)})",
-          file=stream)
+    # Counts only: the host is never printed, a URL can carry credentials (CodeQL
+    # py/clear-text-logging-sensitive-data).
+    print(f"langfuse: synced {summary.items} items, {summary.runs} runs", file=stream)
 
 
 def main(

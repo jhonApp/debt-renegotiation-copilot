@@ -178,6 +178,7 @@ def test_handoff_rf12_report_reaches_fake_client() -> None:
     assert runs["itau-evals-analyzer"]["metadata"]["prompt_version"] == report["prompt_version"]
     rag_ok = report["suites"]["rag"]["status"] == "ok"
     assert ("itau-evals-rag" in runs) == rag_ok
-    assert re.search(rf"langfuse: synced 44 items, {len(runs)} runs \({re.escape(host)}\)", shown)
+    assert re.search(rf"langfuse: synced 44 items, {len(runs)} runs$", shown, re.MULTILINE)
+    assert host not in shown and "langfuse.com" not in shown  # the host is never printed
     scored = {e.name for x in client.experiments for e in x["evaluations"]}
     assert {"pass_rate", "pass_k"} <= scored
