@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Protocol
 
@@ -33,6 +33,7 @@ class Deps:
     lifecycle: Sequence[Lifecycle]  # objects with open() and close(), opened in order
     llm_configured: bool
     observer: Observer  # where the HTTP layer emits `authz.check` (the store plus the log)
+    shutdown: Sequence[Callable[[], None]] = ()  # run once at shutdown (RF-10 adapters flush)
 
 
 def get_deps(request: Request) -> Deps:

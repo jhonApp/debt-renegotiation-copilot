@@ -7,7 +7,13 @@ from typing import Any
 
 from app.contracts import DecisionResponse, MessageRequest
 from app.decision import route_for
-from app.observability import EventContext, Observer, make_event
+from app.observability import (
+    EventContext,
+    Observer,
+    make_event,
+    reset_trace_context,
+    set_trace_context,
+)
 from app.workflow.state import GraphState
 
 
@@ -24,6 +30,15 @@ class WorkflowRunner:
             trace_id=trace_id, session_id=str(request.session_id), manager_id=manager_id,
             customer_id=request.customer_id,
         )
+        token = set_trace_context(ctx)  # the optional adapters correlate the model call with it
+        try:
+            return await self._run(ctx, manager_id, trace_id, request)
+        finally:
+            reset_trace_context(token)
+
+    async def _run(
+        self, ctx: EventContext, manager_id: str, trace_id: str, request: MessageRequest
+    ) -> DecisionResponse:
         self._observer.emit(make_event(ctx, "run.start", "run"))
         start = time.perf_counter()
         initial: GraphState = {"request": request, "manager_id": manager_id, "trace_id": trace_id}

@@ -68,3 +68,28 @@ Observability shows real runs; evals ([evaluation](evaluation.md)) measure quali
 ## Out of scope (next steps)
 
 Dashboards, alert rules, sampling, long-term retention, durable trace storage.
+
+## Adapters (optional, RF-10)
+
+Both adapters are off by default and need the optional extra: `uv sync --extra observability` ([ADR-015](adr/ADR-015-observability-adapters.md)).
+
+| Variable | Default | Needed when |
+|---|---|---|
+| `OTEL_ENABLED` | `false` | |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | none | `OTEL_ENABLED=true` (http(s) base URL; `/v1/traces` is appended) |
+| `OTEL_SERVICE_NAME` | `debt-renegotiation-copilot-api` | |
+| `LANGFUSE_ENABLED` | `false` | |
+| `LANGFUSE_HOST` | `https://cloud.langfuse.com` | must match the project region (below) |
+| `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` | none | `LANGFUSE_ENABLED=true` |
+
+A flag on with a missing variable or package stops the startup with a `ConfigError` that names the variable, never its value.
+
+**What is sent.** OpenTelemetry: one span per event (name = event, `app.*` attributes: trace id, step, status, error code, session id, context version, pseudonymized manager and customer ids, and the sanitized `data` flattened as `app.data.*`), grouped under the run's root span. Langfuse: one generation per model call with provider, model, tokens, cost, duration, stop reason, retries, status and error code.
+
+**What never is.** Message text, prompts, raw model output and document text (the `FORBIDDEN_KEYS` guard runs again before export); raw `manager_id` and `customer_id` (sent as the first 16 hex characters of their sha256). Prompt and output text reach Langfuse only with `LOG_PAYLOADS=true`, local development only.
+
+**Langfuse region and silent failure.** `LANGFUSE_HOST` must match the region of the Langfuse project: EU `https://cloud.langfuse.com` (default), US `https://us.cloud.langfuse.com`, HIPAA `https://hipaa.cloud.langfuse.com`. A wrong host or wrong keys give no signal in the app: the run succeeds and nothing is delivered (by design, see ADR-015). Check delivery in the Langfuse UI or through its REST API (`GET /api/public/v2/observations`; the v3 traces API was removed from Langfuse Cloud). Requires `langfuse>=5`.
+
+**Failure isolation.** A dead collector or Langfuse never fails or changes a run; the failure is printed once to stderr as `observer.export_error <ExceptionClass>`. Flush and shutdown wait at most 5 s.
+
+**Wiring.** `build_deps` builds the observer with `build_observer(settings, CompositeObserver(log, store))` and the model client with `wrap_llm(settings, ...)`; `WorkflowRunner.run` calls `set_trace_context` before the run and `reset_trace_context` after it; the app lifespan flushes and shuts the adapters down (5 s bound) through `Deps.shutdown`.
