@@ -17,7 +17,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-10 | Observability adapters (optional) | 5 | RF-05, RF-07 | yes | 3/3 | 10/10 | passed | success | 2026-12-09 2898064 |
 | RF-11 | Manager Workspace | 4 | RF-09 | yes | 4/4 | 19/19 | passed | success | 2026-12-09 cf7335e |
 | RF-12 | Evals | 4 | RF-06, RF-07 | yes | 4/4 | 13/13 | passed | success | 2026-12-08 aa04f0b |
-| RF-13 | Manager Workspace visual redesign | 5 | RF-11 | yes | 0/3 | 0/14 | n/a | spec ready | none |
+| RF-13 | Manager Workspace visual redesign | 5 | RF-11 | yes | 1/3 | 0/14 | n/a | in progress | none |
 
 ## Criteria
 

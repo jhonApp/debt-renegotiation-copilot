@@ -43,17 +43,23 @@ export default function App() {
       <main>
         <ErrorBanner />
         <div className="layout">
-          <div className="column">
+          <div className="col-left">
             <ConversationPanel />
             <HumanReviewPanel />
           </div>
-          <div className="column">
+          <div className="col-centre">
             <ReadinessPanel />
-            <EvidencePanel />
-            <TopicsPanel />
-            <ScenariosPanel />
-            <DebugPanel />
+            <div className="centre-block">
+              <EvidencePanel />
+              <TopicsPanel />
+            </div>
           </div>
+          <div className="col-right">
+            <ScenariosPanel />
+          </div>
+        </div>
+        <div className="footer">
+          <DebugPanel />
         </div>
       </main>
     </div>
