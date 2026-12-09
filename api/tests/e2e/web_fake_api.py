@@ -3,7 +3,7 @@
 Real Go MCP server, Postgres, session repository and RAG; only the model is replaced by the
 recorded Analyzer outputs of `fixtures/llm/*.json`, chosen from the message text. Never imported by
 `app/`. Run from `api/` with the environment of the session loaded:
-`python -m tests.e2e.web_fake_api` (port from API_PORT).
+`WEB_E2E_FAKE_LLM=1 python -m tests.e2e.web_fake_api` (port from API_PORT). It exits without the flag.
 """
 
 from __future__ import annotations
@@ -15,6 +15,9 @@ import app.composition as composition
 from app.config import load_settings
 from app.http import create_app
 from app.llm import LLMRequest, LLMResponse
+from tests.e2e.fake_llm_guard import require_fake_llm_flag
+
+require_fake_llm_flag()
 
 FIXTURES = Path(__file__).parent / "fixtures" / "llm"
 

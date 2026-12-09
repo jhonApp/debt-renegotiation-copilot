@@ -14,6 +14,7 @@ ENV_FILE="${ENV_FILE:-.env.local}"
 ACTION="${1:-up}"
 set -a; . "./$ENV_FILE"; set +a
 unset OPENROUTER_API_KEY
+export WEB_E2E_FAKE_LLM=1  # explicit opt-in required by api/tests/e2e/web_fake_api.py
 RUN_DIR="${WEB_E2E_DIR:-${TMPDIR:-/tmp}/web-e2e-${POSTGRES_DB}}"
 MCP_NAME="web-e2e-mcp-${POSTGRES_DB}"
 mkdir -p "$RUN_DIR"
