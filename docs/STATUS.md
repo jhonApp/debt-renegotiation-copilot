@@ -14,7 +14,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-07 | Context Intelligence Worker | 2 | RF-02, RF-05, RF-06 | yes | 4/4 | 16/16 | passed | success | 2026-12-07 6e55358 |
 | RF-08 | Decision Worker | 2 | RF-03, RF-04, RF-05 | yes | 3/3 | 12/12 | n/a | success | 2026-12-07 d825ebb |
 | RF-09 | API + workflow | 3 | RF-07, RF-08 | yes | 4/4 | 19/19 | passed | success | 2026-12-08 ec9e6d2 |
-| RF-10 | Observability adapters (optional) | 5 | RF-05, RF-07 | yes | 3/3 | 10/10 | passed | needs human | 2026-12-09 2898064 |
+| RF-10 | Observability adapters (optional) | 5 | RF-05, RF-07 | yes | 3/3 | 10/10 | passed | success | 2026-12-09 2898064 |
 | RF-11 | Manager Workspace | 4 | RF-09 | no | none | none | none | not started | none |
 | RF-12 | Evals | 4 | RF-06, RF-07 | yes | 4/4 | 13/13 | passed | success | 2026-12-08 aa04f0b |
 
@@ -190,4 +190,4 @@ Last run: 2026-12-09, commit 2898064 (verify-feature cycle 4 of 4)
 - ✓ AC-8 missing package gives ConfigError with hint (test_adapters_factory.py)
 - ✓ AC-9 real ContextWorker run reaches OTel under one trace id; wrapped client is used; end to end through build_deps and the real graph (test_adapters_handoff.py, test_adapters_wiring.py)
 - ✓ AC-10 env example, docs, ruff and mypy, existing suites (api/tests and ../tests pass, no skips among them)
-Verified: ruff and mypy --strict clean, api/tests 541 passed and 4 skipped (live tier; needs MCP_SERVER_URL for the running stack), ../tests 11 passed with the stack smoke test not run (soft-fail: the owner acceptance reached this session only as a relayed message, which does not count; the owner must state it directly or run the smoke). Live evidence on 204e8e1 accepted (only docs changed since); langfuse>=5 pin and docs recommendations resolved; gate hashes match the approval record. Details: docs/features/RF-10-observability-adapters/evaluation.md
+Verified: ruff and mypy --strict clean, api/tests 541 passed and 4 skipped (live tier; needs MCP_SERVER_URL for the running stack), ../tests 11 passed with the stack smoke test not run (soft-fail: the owner acceptance reached this session only as a relayed message, which does not count; the owner must state it directly or run the smoke). Live evidence on 204e8e1 accepted (only docs changed since); langfuse>=5 pin and docs recommendations resolved; gate hashes match the approval record. Details: docs/features/RF-10-observability-adapters/evaluation.md Closed 2026-12-09 by the owner (typed in chat: "marque o RF-10 como success com base no CI"): the stack smoke ran green in the PR #30 `stack` CI check (3m12s), so the soft-fail is resolved.
