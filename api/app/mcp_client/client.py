@@ -39,7 +39,7 @@ from app.mcp_client.allowlist import (
     Role,
     ToolAllowlist,
 )
-from app.observability import EventContext, NullObserver, Observer, make_event
+from app.observability import EventContext, NullObserver, Observer, make_event, note_step
 
 _ID = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 _Resp = TypeVar("_Resp", bound=BaseModel)
@@ -151,6 +151,16 @@ class McpClient:
     # ------------------------------------------------------------------ the one call path
 
     async def _call(
+        self, ctx: CallContext, tool: str, req: _Req, response_model: type[_Resp]
+    ) -> _Resp:
+        result: _Resp | None = None
+        try:
+            result = await self._attempt(ctx, tool, req, response_model)
+            return result
+        finally:
+            note_step(f"mcp.{tool}", req, result)  # step-level tracing: payloads only
+
+    async def _attempt(
         self, ctx: CallContext, tool: str, req: _Req, response_model: type[_Resp]
     ) -> _Resp:
         start = time.perf_counter()

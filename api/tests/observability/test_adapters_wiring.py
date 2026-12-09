@@ -23,12 +23,14 @@ from app.observability import (
 )
 from app.observability import otel as otel_module
 from app.observability.langfuse_llm import LangfuseLLMClient, LangfuseSink
+from app.observability.langfuse_trace import LangfuseTraceSink
 from app.observability.trace_context import current_trace_context
 from app.workflow import WorkflowRunner, build_graph
 from tests.context.fakes import FakeMcp, FakeRag, InMemoryRepository, message_request
 from tests.context.states import NOW, customer_context, fixture_text, make_record, search_result
 from tests.http.fakes import DB_URL, FakeContextRunner, FakeDecisionRunner, make_deps
 from tests.observability.test_langfuse_llm import FakeSink
+from tests.observability.trace_support import FakeTraceSink
 
 VALID = fixture_text("scenario1_valid.json")
 ENV_BOTH = {
@@ -81,6 +83,10 @@ async def test_build_deps_with_both_flags_reaches_both_backends(
         classmethod(lambda cls, s: cls(exporter, service_name=s.otel_service_name, batch=False)),
     )
     monkeypatch.setattr(LangfuseSink, "from_settings", classmethod(lambda cls, s: sink))
+    trace_sink = FakeTraceSink()  # RF-16: the turn's trace goes to its own sink
+    monkeypatch.setattr(
+        LangfuseTraceSink, "from_settings", classmethod(lambda cls, s: trace_sink)
+    )
     monkeypatch.setattr(
         composition.OpenRouterClient, "from_settings", classmethod(lambda cls, s: FakeLLMClient(VALID))
     )
@@ -96,8 +102,13 @@ async def test_build_deps_with_both_flags_reaches_both_backends(
     root = [s for s in spans if s.name == "run"]
     assert len(root) == 1 and root[0].parent is None
     assert {"llm.call", "node.decision"} <= {s.name for s in spans}
-    (gen,) = sink.records
-    assert gen.trace_id == "tr-e2e" and gen.status == "ok" and gen.input_text is None
+    # RF-16 (ADR-019): inside a turn the generation is nested in the trace tree, not loose.
+    assert sink.records == []
+    (turn,) = trace_sink.turns
+    (gen,) = [o for o in turn.observations if o.type == "generation"]
+    assert turn.metadata["app_trace_id"] == "tr-e2e" and gen.input["model"] is not None
+    # Payloads are off: the generation input holds exactly provider and model, never any text.
+    assert gen.level is None and set(gen.input) == {"provider", "model"}
     assert len(deps.shutdown) == 1
 
 
