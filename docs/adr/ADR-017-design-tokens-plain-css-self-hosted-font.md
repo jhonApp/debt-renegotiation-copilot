@@ -22,3 +22,8 @@ RF-13 restyles the Manager Workspace (RF-11) to the Claude Design prototype with
 - The visual identity is tested by a headless browser script (tokens, font, contrast, nine frames at 1440 and 1024), not by pixel diff.
 - A reviewer must not widen the exception: any new money arithmetic in `web/` needs its own ADR.
 - Dark theme, brand assets and animations beyond the skeleton and spinner stay out of scope (PRD section 6).
+
+## Note 2026-12-09 (RF-15)
+- The consequence "tested by a headless browser script, not by pixel diff" is refined by RF-15: fidelity to the archived prototype is now proven numerically (computed style and boxes of corresponding elements, within stated tolerances and an explicit allow-list), not by a checklist. Pixel diff stays out of scope.
+- The capacity label under the bar shows `simulation.monthly_capacity_cents` formatted as received, with no arithmetic. The geometry-only exception above is not widened: the only division is still the bar's percentage, never shown, stored or used to decide.
+- Nothing is reversed or superseded.

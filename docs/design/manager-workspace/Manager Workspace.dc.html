@@ -28,6 +28,7 @@ button,textarea,input{font-family:inherit}
     <button onClick="{{ setD }}" style="cursor:pointer;border:0;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:500;background:{{ bgD }};color:#2B2A28" style-focus="outline:3px solid #2B3FFF;outline-offset:2px">Desktop 1440</button>
     <button onClick="{{ setT }}" style="cursor:pointer;border:0;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:500;background:{{ bgT }};color:#2B2A28" style-focus="outline:3px solid #2B3FFF;outline-offset:2px">Tablet 1024</button>
     <button onClick="{{ toggleConflict }}" style="cursor:pointer;border:0;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:500;background:{{ bgC }};color:#2B2A28" style-focus="outline:3px solid #2B3FFF;outline-offset:2px">{{ conflictLabel }}</button>
+    <button onClick="{{ demo }}" style="cursor:pointer;border:0;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:600;background:#2B2A28;color:#FFFFFF" style-focus="outline:3px solid #2B3FFF;outline-offset:2px">▶ Reproduzir demonstração</button>
     <a href="Design System.dc.html" style="color:#EEE9E1;font-size:14px;font-weight:500;margin-left:6px">Sistema de design →</a>
   </div>
 
@@ -286,6 +287,23 @@ button,textarea,input{font-family:inherit}
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
   state = { scene: 'ready', vp: 'd', conflict: false, debug: false, text: '', obs: '', choice: '', decisions: [], copied: false };
+  demo() {
+    const msg = 'O cliente quer quitar a parcela pagando 1200 por mês. Renda declarada de 5000.';
+    const T = [], at = (ms, f) => T.push(setTimeout(f, ms));
+    (this._t || []).forEach(clearTimeout); this._t = T;
+    this.setState({ scene: 'vazio', vp: 'd', text: '', obs: '', choice: '', decisions: [], debug: false, conflict: false });
+    let t = 1200;
+    for (let i = 1; i <= msg.length; i++) at(t + i * 35, () => this.setState({ text: msg.slice(0, i) }));
+    t += msg.length * 35 + 800;
+    at(t, () => this.setState({ scene: 'carregando' }));
+    at(t += 2200, () => this.setState({ scene: 'ready', text: '' }));
+    at(t += 3500, () => this.setState({ choice: 'Cenário B - 24 meses' }));
+    const ob = 'Cabe na capacidade do cliente.';
+    for (let i = 1; i <= ob.length; i++) at(t + 1000 + i * 45, () => this.setState({ obs: ob.slice(0, i) }));
+    at(t += 1000 + ob.length * 45 + 800, () => this.setState(s => ({ decisions: [{ label: s.choice, obs: s.obs, when: 'agora' }], choice: '', obs: '' })));
+    at(t += 2500, () => this.setState({ debug: true }));
+    at(t += 3500, () => this.setState({ debug: false }));
+  }
   go(id) { this.setState({ scene: id, debug: id === 'debug', text: '' }); }
   renderVals() {
     const S = this.state, sc = S.scene;
@@ -336,7 +354,7 @@ class Component extends DCLogic {
     const apiOff = isErr;
     const bg = (c) => c ? O : '#EEE9E1';
     return {
-      tabs, frameW: tablet ? '1024px' : '1440px', cols: tablet ? '300px minmax(0,1fr)' : '360px minmax(0,1fr) 400px', rightCol: tablet ? '1 / -1' : 'auto',
+      demo: () => this.demo(), tabs, frameW: tablet ? '1024px' : '1440px', cols: tablet ? '300px minmax(0,1fr)' : '360px minmax(0,1fr) 400px', rightCol: tablet ? '1 / -1' : 'auto',
       setD: () => this.setState({ vp: 'd' }), setT: () => this.setState({ vp: 't' }), bgD: bg(!tablet), bgT: bg(tablet),
       toggleConflict: () => this.setState({ conflict: !S.conflict }), bgC: bg(S.conflict), conflictLabel: S.conflict ? 'Conflito de renda: ligado' : 'Conflito de renda: desligado',
       apiDot: apiOff ? G : O, apiIcon: apiOff ? '✕' : '✓', apiText: apiOff ? 'API indisponível · Base de conhecimento pronta' : 'API disponível · Base de conhecimento pronta',
