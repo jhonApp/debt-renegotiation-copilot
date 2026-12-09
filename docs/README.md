@@ -8,7 +8,7 @@ Decision Intelligence POC for bank managers renegotiating individual debts. Fict
 
 | Document | Purpose | Neighbours |
 |---|---|---|
-| [PRD.md](PRD.md) | What and why, RF-01..RF-16, waves, out of scope, demo success criteria | → HLD, DECISIONS-PENDING |
+| [PRD.md](PRD.md) | What and why, RF-01..RF-17, waves, out of scope, demo success criteria | → HLD, DECISIONS-PENDING |
 | [HLD.md](HLD.md) | Macro architecture, C4 diagrams, boundaries, data flow | ↔ PRD, ADR, security, observability |
 | [adr/](adr/) | One decision per file (ADR-001..013) | ← HLD, guidelines |
 | [guidelines.md](guidelines.md) | How we write code (Python, Go, TypeScript) | ← ADR-009, ADR-010 |
