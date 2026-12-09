@@ -6,6 +6,7 @@ import {
   capacityMark,
   capacityScale,
   costOf,
+  donutArcs,
   donutSegments,
   initials,
   timelineLayout,
@@ -31,6 +32,26 @@ describe("donut", () => {
     expect(d.segments.map((s) => s.ruleId)).toEqual(["R1", "R2", "R3", "R4"]);
     expect(d.segments[1].start).toBeCloseTo(0.25);
     expect(d.segments[1].length).toBeCloseTo(0.25);
+  });
+
+  it("donut arcs are contiguous by result", () => {
+    const d = donutSegments(
+      [
+        { rule_id: "R1", result: "PASS" },
+        { rule_id: "R2", result: "BLOCK" },
+        { rule_id: "R3", result: "SKIPPED" },
+        { rule_id: "R4", result: "PASS" },
+      ],
+      "NOT_READY",
+    )!;
+    const arcs = donutArcs(d.segments);
+    expect(arcs.map((a) => a.result)).toEqual(["PASS", "PASS", "BLOCK", "SKIPPED"]);
+    let cursor = 0;
+    for (const a of arcs) {
+      expect(a.start).toBeCloseTo(cursor);
+      cursor += a.length;
+    }
+    expect(cursor).toBeCloseTo(1);
   });
 
   it("donut is omitted without rules", () => {

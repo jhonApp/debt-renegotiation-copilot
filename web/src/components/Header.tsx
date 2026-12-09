@@ -34,28 +34,44 @@ export function Header() {
   const words = copy.appTitle.split(" ");
   const lastWord = words.pop();
 
+  const down = health.state === "api_down" || health.state === "db_down";
   return (
     <header className="header">
       <div className="title-block">
-        <p className="kicker">
-          <Icon name="sparkle" size={18} /> {copy.kicker}
-        </p>
+        <div className="kicker">
+          <Icon name="sparkle" size={22} />
+          <span className="kicker-label">{copy.kicker}</span>
+        </div>
         <h1>
           {words.join(" ")} <span className="hl">{lastWord}</span>
         </h1>
+        <div className="health" data-state={health.state} role="status">
+          <span className="health-dot" aria-hidden="true" />
+          {health.state !== "checking" && (
+            <span className="health-icon">
+              <Icon name={down ? "x" : "check"} size={13} />
+            </span>
+          )}
+          <span className="health-text">{health.messages.join(" · ")}</span>
+        </div>
       </div>
       <div className="controls">
-        <label>
-          {copy.manager}
-          <select value={other ? OTHER : state.managerId} onChange={(e) => onManager(e.target.value)}>
-            {MANAGERS.map((m) => (
-              <option key={m.id} value={m.id}>
-                {m.name}
-              </option>
-            ))}
-            <option value={OTHER}>{copy.otherManager}</option>
-          </select>
-        </label>
+        <div className="field">
+          <label className="field-label" htmlFor="manager-select">
+            {copy.manager}
+          </label>
+          <span className="pill-select">
+            <select id="manager-select" value={other ? OTHER : state.managerId} onChange={(e) => onManager(e.target.value)}>
+              {MANAGERS.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.name}
+                </option>
+              ))}
+              <option value={OTHER}>{copy.otherManager}</option>
+            </select>
+            <Icon name="chevron-down" size={14} />
+          </span>
+        </div>
         {other && (
           <span className="free-manager">
             <label>
@@ -77,27 +93,29 @@ export function Header() {
             {invalid && <span role="alert">{copy.invalidManagerId}</span>}
           </span>
         )}
-        <label>
-          {copy.customer}
-          <select value={state.customerId} onChange={(e) => actions.setCustomer(e.target.value)}>
-            {CUSTOMERS.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <span className="avatar" aria-hidden="true" title={customerName} data-testid="avatar">
-          {initials(customerName)}
-        </span>
+        <div className="field">
+          <label className="field-label" htmlFor="customer-select">
+            {copy.customer}
+          </label>
+          <span className="pill-select pill-customer">
+            <span className="avatar" aria-hidden="true" title={customerName} data-testid="avatar">
+              {initials(customerName)}
+            </span>
+            <select id="customer-select" value={state.customerId} onChange={(e) => actions.setCustomer(e.target.value)}>
+              {CUSTOMERS.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+            <Icon name="chevron-down" size={14} />
+          </span>
+        </div>
         <button type="button" className="new-conversation" onClick={actions.newConversation}>
           <Icon name="plus" size={16} />
           {copy.newConversation}
         </button>
       </div>
-      <p className="health" data-state={health.state}>
-        {health.messages.join(" · ")}
-      </p>
     </header>
   );
 }

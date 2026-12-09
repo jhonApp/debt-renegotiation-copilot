@@ -1,0 +1,8249 @@
+{
+ "baseline": true,
+ "total": {
+  "pass": 433,
+  "fail": 776,
+  "allowed": 6
+ },
+ "groups": {
+  "F": {
+   "rows": 35,
+   "fail": 190,
+   "allowed": 0
+  },
+  "H": {
+   "rows": 21,
+   "fail": 84,
+   "allowed": 2
+  },
+  "C": {
+   "rows": 9,
+   "fail": 76,
+   "allowed": 4
+  },
+  "R": {
+   "rows": 10,
+   "fail": 34,
+   "allowed": 0
+  },
+  "D": {
+   "rows": 20,
+   "fail": 126,
+   "allowed": 0
+  },
+  "E": {
+   "rows": 26,
+   "fail": 84,
+   "allowed": 0
+  },
+  "S": {
+   "rows": 18,
+   "fail": 82,
+   "allowed": 0
+  },
+  "G": {
+   "rows": 10,
+   "fail": 30,
+   "allowed": 0
+  },
+  "X": {
+   "rows": 20,
+   "fail": 70,
+   "allowed": 0
+  }
+ },
+ "mapGroups": {
+  "F": 35,
+  "H": 21,
+  "C": 9,
+  "R": 10,
+  "D": 20,
+  "E": 26,
+  "S": 18,
+  "G": 10,
+  "X": 20
+ },
+ "allowUsed": {
+  "A-01": [
+   "H-04b/ready/1440/color",
+   "H-04b/ready/1024/color"
+  ],
+  "A-02": [
+   "C-06a/vazio/1440/color",
+   "C-06a/vazio/1024/color"
+  ],
+  "A-06": [
+   "C-06b/vazio/1440/backgroundColor",
+   "C-06b/vazio/1024/backgroundColor"
+  ]
+ },
+ "failures": [
+  {
+   "id": "F-01",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "backgroundColor",
+   "kind": "exact",
+   "status": "fail",
+   "p": "138,123,112,1",
+   "w": "255,255,255,1",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-01",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "backgroundColor",
+   "kind": "exact",
+   "status": "fail",
+   "p": "138,123,112,1",
+   "w": "255,255,255,1",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-01",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "backgroundColor",
+   "kind": "exact",
+   "status": "fail",
+   "p": "138,123,112,1",
+   "w": "255,255,255,1",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-01",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "backgroundColor",
+   "kind": "exact",
+   "status": "fail",
+   "p": "138,123,112,1",
+   "w": "255,255,255,1",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-02",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-02",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-02",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-02",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-03",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "gridTemplateColumns",
+   "kind": "grid",
+   "status": "fail",
+   "p": [
+    360,
+    552,
+    400
+   ],
+   "w": [
+    360,
+    584,
+    400
+   ],
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-03",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "gridTemplateColumns",
+   "kind": "grid",
+   "status": "fail",
+   "p": [
+    300,
+    620
+   ],
+   "w": [
+    300,
+    652
+   ],
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-03",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "gridTemplateColumns",
+   "kind": "grid",
+   "status": "fail",
+   "p": [
+    360,
+    552,
+    400
+   ],
+   "w": [
+    360,
+    584,
+    400
+   ],
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-03",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "gridTemplateColumns",
+   "kind": "grid",
+   "status": "fail",
+   "p": [
+    300,
+    620
+   ],
+   "w": [
+    300,
+    652
+   ],
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05a",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05a",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05a",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05a",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "display",
+   "kind": "exact",
+   "status": "fail",
+   "p": "flex",
+   "w": "block",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05a",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "flexDirection",
+   "kind": "exact",
+   "status": "fail",
+   "p": "column",
+   "w": "row",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05a",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 16,
+   "w": 0,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05a",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05a",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05a",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05a",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "display",
+   "kind": "exact",
+   "status": "fail",
+   "p": "flex",
+   "w": "block",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05a",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "flexDirection",
+   "kind": "exact",
+   "status": "fail",
+   "p": "column",
+   "w": "row",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05a",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 16,
+   "w": 0,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "display",
+   "kind": "exact",
+   "status": "fail",
+   "p": "flex",
+   "w": "block",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "flexDirection",
+   "kind": "exact",
+   "status": "fail",
+   "p": "column",
+   "w": "row",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 16,
+   "w": 0,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "display",
+   "kind": "exact",
+   "status": "fail",
+   "p": "flex",
+   "w": "block",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "flexDirection",
+   "kind": "exact",
+   "status": "fail",
+   "p": "column",
+   "w": "row",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 16,
+   "w": 0,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05b",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05b",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05b",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05b",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "display",
+   "kind": "exact",
+   "status": "fail",
+   "p": "flex",
+   "w": "block",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05b",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "flexDirection",
+   "kind": "exact",
+   "status": "fail",
+   "p": "column",
+   "w": "row",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05b",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 16,
+   "w": 0,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05b",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05b",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05b",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05b",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "display",
+   "kind": "exact",
+   "status": "fail",
+   "p": "flex",
+   "w": "block",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05b",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "flexDirection",
+   "kind": "exact",
+   "status": "fail",
+   "p": "column",
+   "w": "row",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05b",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 16,
+   "w": 0,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "display",
+   "kind": "exact",
+   "status": "fail",
+   "p": "flex",
+   "w": "block",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "flexDirection",
+   "kind": "exact",
+   "status": "fail",
+   "p": "column",
+   "w": "row",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 16,
+   "w": 0,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "display",
+   "kind": "exact",
+   "status": "fail",
+   "p": "flex",
+   "w": "block",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "flexDirection",
+   "kind": "exact",
+   "status": "fail",
+   "p": "column",
+   "w": "row",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 16,
+   "w": 0,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05c",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05c",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05c",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05c",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "display",
+   "kind": "exact",
+   "status": "fail",
+   "p": "flex",
+   "w": "block",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05c",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "flexDirection",
+   "kind": "exact",
+   "status": "fail",
+   "p": "column",
+   "w": "row",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05c",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 20,
+   "w": 0,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05c",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05c",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05c",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05c",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "display",
+   "kind": "exact",
+   "status": "fail",
+   "p": "flex",
+   "w": "block",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05c",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "flexDirection",
+   "kind": "exact",
+   "status": "fail",
+   "p": "column",
+   "w": "row",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05c",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 20,
+   "w": 0,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05c",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05c",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05c",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05c",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "display",
+   "kind": "exact",
+   "status": "fail",
+   "p": "flex",
+   "w": "block",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05c",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "flexDirection",
+   "kind": "exact",
+   "status": "fail",
+   "p": "column",
+   "w": "row",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05c",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 20,
+   "w": 0,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05c",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05c",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05c",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05c",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "display",
+   "kind": "exact",
+   "status": "fail",
+   "p": "flex",
+   "w": "block",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05c",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "flexDirection",
+   "kind": "exact",
+   "status": "fail",
+   "p": "column",
+   "w": "row",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05c",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 20,
+   "w": 0,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05d",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05d",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05d",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05d",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "display",
+   "kind": "exact",
+   "status": "fail",
+   "p": "flex",
+   "w": "block",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05d",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "flexDirection",
+   "kind": "exact",
+   "status": "fail",
+   "p": "column",
+   "w": "row",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05d",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 20,
+   "w": 0,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05d",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05d",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05d",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05d",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "display",
+   "kind": "exact",
+   "status": "fail",
+   "p": "flex",
+   "w": "block",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05d",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "flexDirection",
+   "kind": "exact",
+   "status": "fail",
+   "p": "column",
+   "w": "row",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05d",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 20,
+   "w": 0,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05d",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05d",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05d",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05d",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "display",
+   "kind": "exact",
+   "status": "fail",
+   "p": "flex",
+   "w": "block",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05d",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "flexDirection",
+   "kind": "exact",
+   "status": "fail",
+   "p": "column",
+   "w": "row",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05d",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 20,
+   "w": 0,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05d",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05d",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05d",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05d",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "display",
+   "kind": "exact",
+   "status": "fail",
+   "p": "flex",
+   "w": "block",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05d",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "flexDirection",
+   "kind": "exact",
+   "status": "fail",
+   "p": "column",
+   "w": "row",
+   "detail": "required: equal"
+  },
+  {
+   "id": "F-05d",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 20,
+   "w": 0,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05e",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05e",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05e",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05e",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 20,
+   "w": 8,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05e",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05e",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05e",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 24,
+   "w": 28,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-05e",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 20,
+   "w": 8,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "F-06a",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06a",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06ar",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06ar",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06ar",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06ar",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06al",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06al",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06al",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06al",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06b",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06b",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06br",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06br",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06br",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06br",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06bl",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06bl",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06bl",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06bl",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06c",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06c",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06c",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06c",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06cr",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06cr",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06cr",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06cr",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06cl",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06cl",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06cl",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06cl",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06d",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06d",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06d",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06d",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06dr",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06dr",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06dr",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06dr",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06dl",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06dl",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06dl",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06dl",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06e",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06e",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06er",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06er",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06el",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06el",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06f",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06f",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06fr",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06fr",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06fl",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06fl",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06g",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06g",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06gr",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06gr",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06gl",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06gl",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06h",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06h",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06hr",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06hr",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06hl",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-06hl",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-07",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "F-07",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "H-01",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "columnGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 20,
+   "w": 32,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "H-01",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 20,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "H-01",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "justifyContent",
+   "kind": "exact",
+   "status": "fail",
+   "p": "space-between",
+   "w": "normal",
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-01",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "alignItems",
+   "kind": "exact",
+   "status": "fail",
+   "p": "flow-end",
+   "w": "center",
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-01",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "columnGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 20,
+   "w": 32,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "H-01",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 20,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "H-01",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "justifyContent",
+   "kind": "exact",
+   "status": "fail",
+   "p": "space-between",
+   "w": "normal",
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-01",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "alignItems",
+   "kind": "exact",
+   "status": "fail",
+   "p": "flow-end",
+   "w": "center",
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-01w",
+   "frame": "cabecalho-1024",
+   "width": 1024,
+   "prop": "height",
+   "kind": "text",
+   "status": "fail",
+   "p": 199,
+   "w": 250.63,
+   "detail": "required: within 8%"
+  },
+  {
+   "id": "H-01w",
+   "frame": "cabecalho-1024",
+   "width": 1024,
+   "prop": "justifyContent",
+   "kind": "exact",
+   "status": "fail",
+   "p": "space-between",
+   "w": "normal",
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-02",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "display",
+   "kind": "exact",
+   "status": "fail",
+   "p": "flex",
+   "w": "block",
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-02",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "flexDirection",
+   "kind": "exact",
+   "status": "fail",
+   "p": "column",
+   "w": "row",
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-02",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 10,
+   "w": 0,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "H-02",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "display",
+   "kind": "exact",
+   "status": "fail",
+   "p": "flex",
+   "w": "block",
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-02",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "flexDirection",
+   "kind": "exact",
+   "status": "fail",
+   "p": "column",
+   "w": "row",
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-02",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 10,
+   "w": 0,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "H-03a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "columnGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 10,
+   "w": 8,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "H-03a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "columnGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 10,
+   "w": 8,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "H-03b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "H-03b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "H-03c",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "color",
+   "kind": "exact",
+   "status": "fail",
+   "p": "43,63,255,1",
+   "w": "90,82,75,1",
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-03c",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "color",
+   "kind": "exact",
+   "status": "fail",
+   "p": "43,63,255,1",
+   "w": "90,82,75,1",
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-04a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "letterSpacing",
+   "kind": "ls",
+   "status": "fail",
+   "p": -0.88,
+   "w": -0.44,
+   "detail": "required: within 0.05 px"
+  },
+  {
+   "id": "H-04a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "lineHeight",
+   "kind": "exact",
+   "status": "fail",
+   "p": 44,
+   "w": 48.4,
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-04a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "letterSpacing",
+   "kind": "ls",
+   "status": "fail",
+   "p": -0.88,
+   "w": -0.44,
+   "detail": "required: within 0.05 px"
+  },
+  {
+   "id": "H-04a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "lineHeight",
+   "kind": "exact",
+   "status": "fail",
+   "p": 44,
+   "w": 48.4,
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-05a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "display",
+   "kind": "exact",
+   "status": "fail",
+   "p": "flex",
+   "w": "block",
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-05a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "alignItems",
+   "kind": "exact",
+   "status": "fail",
+   "p": "center",
+   "w": "normal",
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-05a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "columnGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 8,
+   "w": 0,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "H-05a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "fontSize",
+   "kind": "exact",
+   "status": "fail",
+   "p": 14,
+   "w": 13,
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-05a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "color",
+   "kind": "exact",
+   "status": "fail",
+   "p": "43,42,40,1",
+   "w": "90,82,75,1",
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-05a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "display",
+   "kind": "exact",
+   "status": "fail",
+   "p": "flex",
+   "w": "block",
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-05a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "alignItems",
+   "kind": "exact",
+   "status": "fail",
+   "p": "center",
+   "w": "normal",
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-05a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "columnGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 8,
+   "w": 0,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "H-05a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "fontSize",
+   "kind": "exact",
+   "status": "fail",
+   "p": 14,
+   "w": 13,
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-05a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "color",
+   "kind": "exact",
+   "status": "fail",
+   "p": "43,42,40,1",
+   "w": "90,82,75,1",
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-05b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "H-05b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "H-05c",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "H-05c",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "H-05d",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "H-05d",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "H-06",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "columnGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 12,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "H-06",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "alignItems",
+   "kind": "exact",
+   "status": "fail",
+   "p": "center",
+   "w": "end",
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-06",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "columnGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 12,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "H-06",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "alignItems",
+   "kind": "exact",
+   "status": "fail",
+   "p": "center",
+   "w": "end",
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-07",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "H-07",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "H-08a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "H-08a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "H-08b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "height",
+   "kind": "fixed",
+   "status": "fail",
+   "p": 44,
+   "w": 48,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "H-08b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "fontSize",
+   "kind": "exact",
+   "status": "fail",
+   "p": 15,
+   "w": 12,
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-08b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "appearance",
+   "kind": "exact",
+   "status": "fail",
+   "p": "none",
+   "w": "auto",
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-08b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "borderTopWidth",
+   "kind": "exact",
+   "status": "fail",
+   "p": 0,
+   "w": 1,
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-08b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "backgroundColor",
+   "kind": "exact",
+   "status": "fail",
+   "p": "0,0,0,0",
+   "w": "255,255,255,1",
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-08b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "minWidth",
+   "kind": "fixed",
+   "status": "fail",
+   "p": 150,
+   "w": null,
+   "detail": "required: missing on the product"
+  },
+  {
+   "id": "H-08b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "height",
+   "kind": "fixed",
+   "status": "fail",
+   "p": 44,
+   "w": 48,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "H-08b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "fontSize",
+   "kind": "exact",
+   "status": "fail",
+   "p": 15,
+   "w": 12,
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-08b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "appearance",
+   "kind": "exact",
+   "status": "fail",
+   "p": "none",
+   "w": "auto",
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-08b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "borderTopWidth",
+   "kind": "exact",
+   "status": "fail",
+   "p": 0,
+   "w": 1,
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-08b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "backgroundColor",
+   "kind": "exact",
+   "status": "fail",
+   "p": "0,0,0,0",
+   "w": "255,255,255,1",
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-08b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "minWidth",
+   "kind": "fixed",
+   "status": "fail",
+   "p": 150,
+   "w": null,
+   "detail": "required: missing on the product"
+  },
+  {
+   "id": "H-09a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "H-09a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "H-09b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "H-09b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "H-10",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "width",
+   "kind": "fixed",
+   "status": "fail",
+   "p": 40,
+   "w": 52,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "H-10",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "height",
+   "kind": "fixed",
+   "status": "fail",
+   "p": 40,
+   "w": 52,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "H-10",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "borderTopWidth",
+   "kind": "exact",
+   "status": "fail",
+   "p": 3,
+   "w": 0,
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-10",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "borderTopColor",
+   "kind": "exact",
+   "status": "fail",
+   "p": "255,106,19,1",
+   "w": "43,42,40,1",
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-10",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "fontSize",
+   "kind": "exact",
+   "status": "fail",
+   "p": 13,
+   "w": 16,
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-10",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "width",
+   "kind": "fixed",
+   "status": "fail",
+   "p": 40,
+   "w": 52,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "H-10",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "height",
+   "kind": "fixed",
+   "status": "fail",
+   "p": 40,
+   "w": 52,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "H-10",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "borderTopWidth",
+   "kind": "exact",
+   "status": "fail",
+   "p": 3,
+   "w": 0,
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-10",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "borderTopColor",
+   "kind": "exact",
+   "status": "fail",
+   "p": "255,106,19,1",
+   "w": "43,42,40,1",
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-10",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "fontSize",
+   "kind": "exact",
+   "status": "fail",
+   "p": 13,
+   "w": 16,
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-11",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "borderTopWidth",
+   "kind": "exact",
+   "status": "fail",
+   "p": 2,
+   "w": 1,
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-11",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 22,
+   "w": 20,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "H-11",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 22,
+   "w": 20,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "H-11",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "alignSelf",
+   "kind": "exact",
+   "status": "fail",
+   "p": "flow-end",
+   "w": "auto",
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-11",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "borderTopWidth",
+   "kind": "exact",
+   "status": "fail",
+   "p": 2,
+   "w": 1,
+   "detail": "required: equal"
+  },
+  {
+   "id": "H-11",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 22,
+   "w": 20,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "H-11",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 22,
+   "w": 20,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "H-11",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "alignSelf",
+   "kind": "exact",
+   "status": "fail",
+   "p": "flow-end",
+   "w": "auto",
+   "detail": "required: equal"
+  },
+  {
+   "id": "C-01",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "C-01",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "C-02",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "borderRadius",
+   "kind": "radius",
+   "status": "fail",
+   "p": [
+    24,
+    24,
+    24,
+    6
+   ],
+   "w": [
+    24,
+    24,
+    24,
+    24
+   ],
+   "detail": "required: within 1 px, or both pills"
+  },
+  {
+   "id": "C-02",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "borderBottomWidth",
+   "kind": "exact",
+   "status": "fail",
+   "p": 3,
+   "w": 0,
+   "detail": "required: equal"
+  },
+  {
+   "id": "C-02",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "borderBottomColor",
+   "kind": "exact",
+   "status": "fail",
+   "p": "255,106,19,1",
+   "w": "43,42,40,1",
+   "detail": "required: equal"
+  },
+  {
+   "id": "C-02",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 14,
+   "w": 10,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-02",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 18,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-02",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingBottom",
+   "kind": "grid",
+   "status": "fail",
+   "p": 14,
+   "w": 10,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-02",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 18,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-02",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "lineHeight",
+   "kind": "exact",
+   "status": "fail",
+   "p": 22.5,
+   "w": 21.75,
+   "detail": "required: equal"
+  },
+  {
+   "id": "C-02",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "borderRadius",
+   "kind": "radius",
+   "status": "fail",
+   "p": [
+    24,
+    24,
+    24,
+    6
+   ],
+   "w": [
+    24,
+    24,
+    24,
+    24
+   ],
+   "detail": "required: within 1 px, or both pills"
+  },
+  {
+   "id": "C-02",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "borderBottomWidth",
+   "kind": "exact",
+   "status": "fail",
+   "p": 3,
+   "w": 0,
+   "detail": "required: equal"
+  },
+  {
+   "id": "C-02",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "borderBottomColor",
+   "kind": "exact",
+   "status": "fail",
+   "p": "255,106,19,1",
+   "w": "43,42,40,1",
+   "detail": "required: equal"
+  },
+  {
+   "id": "C-02",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 14,
+   "w": 10,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-02",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 18,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-02",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingBottom",
+   "kind": "grid",
+   "status": "fail",
+   "p": 14,
+   "w": 10,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-02",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 18,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-02",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "lineHeight",
+   "kind": "exact",
+   "status": "fail",
+   "p": 22.5,
+   "w": 21.75,
+   "detail": "required: equal"
+  },
+  {
+   "id": "C-03",
+   "frame": "erro",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "C-03",
+   "frame": "erro",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "C-05",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "borderTopColor",
+   "kind": "exact",
+   "status": "fail",
+   "p": "140,130,121,1",
+   "w": "43,42,40,1",
+   "detail": "required: equal"
+  },
+  {
+   "id": "C-05",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 14,
+   "w": 10,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-05",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "paddingBottom",
+   "kind": "grid",
+   "status": "fail",
+   "p": 14,
+   "w": 10,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-05",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "lineHeight",
+   "kind": "exact",
+   "status": "fail",
+   "p": 22.5,
+   "w": 21.75,
+   "detail": "required: equal"
+  },
+  {
+   "id": "C-05",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "resize",
+   "kind": "exact",
+   "status": "fail",
+   "p": "none",
+   "w": "vertical",
+   "detail": "required: equal"
+  },
+  {
+   "id": "C-05",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "borderTopColor",
+   "kind": "exact",
+   "status": "fail",
+   "p": "140,130,121,1",
+   "w": "43,42,40,1",
+   "detail": "required: equal"
+  },
+  {
+   "id": "C-05",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 14,
+   "w": 10,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-05",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "paddingBottom",
+   "kind": "grid",
+   "status": "fail",
+   "p": 14,
+   "w": 10,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-05",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "lineHeight",
+   "kind": "exact",
+   "status": "fail",
+   "p": 22.5,
+   "w": 21.75,
+   "detail": "required: equal"
+  },
+  {
+   "id": "C-05",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "resize",
+   "kind": "exact",
+   "status": "fail",
+   "p": "none",
+   "w": "vertical",
+   "detail": "required: equal"
+  },
+  {
+   "id": "C-05",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "borderTopColor",
+   "kind": "exact",
+   "status": "fail",
+   "p": "140,130,121,1",
+   "w": "43,42,40,1",
+   "detail": "required: equal"
+  },
+  {
+   "id": "C-05",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 14,
+   "w": 10,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-05",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingBottom",
+   "kind": "grid",
+   "status": "fail",
+   "p": 14,
+   "w": 10,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-05",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "lineHeight",
+   "kind": "exact",
+   "status": "fail",
+   "p": 22.5,
+   "w": 21.75,
+   "detail": "required: equal"
+  },
+  {
+   "id": "C-05",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "resize",
+   "kind": "exact",
+   "status": "fail",
+   "p": "none",
+   "w": "vertical",
+   "detail": "required: equal"
+  },
+  {
+   "id": "C-05",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "borderTopColor",
+   "kind": "exact",
+   "status": "fail",
+   "p": "140,130,121,1",
+   "w": "43,42,40,1",
+   "detail": "required: equal"
+  },
+  {
+   "id": "C-05",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 14,
+   "w": 10,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-05",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingBottom",
+   "kind": "grid",
+   "status": "fail",
+   "p": 14,
+   "w": 10,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-05",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "lineHeight",
+   "kind": "exact",
+   "status": "fail",
+   "p": 22.5,
+   "w": 21.75,
+   "detail": "required: equal"
+  },
+  {
+   "id": "C-05",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "resize",
+   "kind": "exact",
+   "status": "fail",
+   "p": "none",
+   "w": "vertical",
+   "detail": "required: equal"
+  },
+  {
+   "id": "C-06a",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "fontSize",
+   "kind": "exact",
+   "status": "fail",
+   "p": 13,
+   "w": 12,
+   "detail": "required: equal"
+  },
+  {
+   "id": "C-06a",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "fontSize",
+   "kind": "exact",
+   "status": "fail",
+   "p": 13,
+   "w": 12,
+   "detail": "required: equal"
+  },
+  {
+   "id": "C-06b",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "height",
+   "kind": "fixed",
+   "status": "fail",
+   "p": 48,
+   "w": 40,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-06b",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 0,
+   "w": 6,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-06b",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 26,
+   "w": 20,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-06b",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "paddingBottom",
+   "kind": "grid",
+   "status": "fail",
+   "p": 0,
+   "w": 6,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-06b",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 26,
+   "w": 20,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-06b",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "fontWeight",
+   "kind": "exact",
+   "status": "fail",
+   "p": 600,
+   "w": 500,
+   "detail": "required: equal"
+  },
+  {
+   "id": "C-06b",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "borderTopWidth",
+   "kind": "exact",
+   "status": "fail",
+   "p": 0,
+   "w": 1,
+   "detail": "required: equal"
+  },
+  {
+   "id": "C-06b",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "height",
+   "kind": "fixed",
+   "status": "fail",
+   "p": 48,
+   "w": 40,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-06b",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 0,
+   "w": 6,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-06b",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 26,
+   "w": 20,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-06b",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "paddingBottom",
+   "kind": "grid",
+   "status": "fail",
+   "p": 0,
+   "w": 6,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-06b",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 26,
+   "w": 20,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-06b",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "fontWeight",
+   "kind": "exact",
+   "status": "fail",
+   "p": 600,
+   "w": 500,
+   "detail": "required: equal"
+  },
+  {
+   "id": "C-06b",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "borderTopWidth",
+   "kind": "exact",
+   "status": "fail",
+   "p": 0,
+   "w": 1,
+   "detail": "required: equal"
+  },
+  {
+   "id": "C-06c",
+   "frame": "digitando",
+   "width": 1440,
+   "prop": "height",
+   "kind": "fixed",
+   "status": "fail",
+   "p": 48,
+   "w": 40,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-06c",
+   "frame": "digitando",
+   "width": 1440,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 0,
+   "w": 6,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-06c",
+   "frame": "digitando",
+   "width": 1440,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 26,
+   "w": 20,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-06c",
+   "frame": "digitando",
+   "width": 1440,
+   "prop": "paddingBottom",
+   "kind": "grid",
+   "status": "fail",
+   "p": 0,
+   "w": 6,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-06c",
+   "frame": "digitando",
+   "width": 1440,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 26,
+   "w": 20,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-06c",
+   "frame": "digitando",
+   "width": 1440,
+   "prop": "fontWeight",
+   "kind": "exact",
+   "status": "fail",
+   "p": 600,
+   "w": 500,
+   "detail": "required: equal"
+  },
+  {
+   "id": "C-06c",
+   "frame": "digitando",
+   "width": 1440,
+   "prop": "borderTopWidth",
+   "kind": "exact",
+   "status": "fail",
+   "p": 0,
+   "w": 1,
+   "detail": "required: equal"
+  },
+  {
+   "id": "C-06c",
+   "frame": "digitando",
+   "width": 1024,
+   "prop": "height",
+   "kind": "fixed",
+   "status": "fail",
+   "p": 48,
+   "w": 40,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-06c",
+   "frame": "digitando",
+   "width": 1024,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 0,
+   "w": 6,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-06c",
+   "frame": "digitando",
+   "width": 1024,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 26,
+   "w": 20,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-06c",
+   "frame": "digitando",
+   "width": 1024,
+   "prop": "paddingBottom",
+   "kind": "grid",
+   "status": "fail",
+   "p": 0,
+   "w": 6,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-06c",
+   "frame": "digitando",
+   "width": 1024,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 26,
+   "w": 20,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-06c",
+   "frame": "digitando",
+   "width": 1024,
+   "prop": "fontWeight",
+   "kind": "exact",
+   "status": "fail",
+   "p": 600,
+   "w": 500,
+   "detail": "required: equal"
+  },
+  {
+   "id": "C-06c",
+   "frame": "digitando",
+   "width": 1024,
+   "prop": "borderTopWidth",
+   "kind": "exact",
+   "status": "fail",
+   "p": 0,
+   "w": 1,
+   "detail": "required: equal"
+  },
+  {
+   "id": "C-07",
+   "frame": "carregando",
+   "width": 1440,
+   "prop": "width",
+   "kind": "fixed",
+   "status": "fail",
+   "p": 28.27,
+   "w": 15.69,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-07",
+   "frame": "carregando",
+   "width": 1440,
+   "prop": "height",
+   "kind": "fixed",
+   "status": "fail",
+   "p": 28.27,
+   "w": 15.69,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-07",
+   "frame": "carregando",
+   "width": 1440,
+   "prop": "animationDuration",
+   "kind": "exact",
+   "status": "fail",
+   "p": "0.9s",
+   "w": "0.8s",
+   "detail": "required: equal"
+  },
+  {
+   "id": "C-07",
+   "frame": "carregando",
+   "width": 1024,
+   "prop": "width",
+   "kind": "fixed",
+   "status": "fail",
+   "p": 24.89,
+   "w": 12.02,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-07",
+   "frame": "carregando",
+   "width": 1024,
+   "prop": "height",
+   "kind": "fixed",
+   "status": "fail",
+   "p": 24.89,
+   "w": 12.02,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "C-07",
+   "frame": "carregando",
+   "width": 1024,
+   "prop": "animationDuration",
+   "kind": "exact",
+   "status": "fail",
+   "p": "0.9s",
+   "w": "0.8s",
+   "detail": "required: equal"
+  },
+  {
+   "id": "R-01",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "R-01",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "R-01",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "R-01",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "R-02a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "R-02a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "R-02b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "R-02b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "R-02c",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "R-02c",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "R-02d",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "R-02d",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "R-02e",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "R-02e",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "R-03a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "R-03a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "R-03b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "borderTopColor",
+   "kind": "exact",
+   "status": "fail",
+   "p": "140,130,121,1",
+   "w": "43,42,40,1",
+   "detail": "required: equal"
+  },
+  {
+   "id": "R-03b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "borderRadius",
+   "kind": "radius",
+   "status": "fail",
+   "p": [
+    20,
+    20,
+    20,
+    20
+   ],
+   "w": [
+    24,
+    24,
+    24,
+    24
+   ],
+   "detail": "required: within 1 px, or both pills"
+  },
+  {
+   "id": "R-03b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 12,
+   "w": 10,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "R-03b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 16,
+   "w": 18,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "R-03b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingBottom",
+   "kind": "grid",
+   "status": "fail",
+   "p": 12,
+   "w": 10,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "R-03b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 16,
+   "w": 18,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "R-03b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "resize",
+   "kind": "exact",
+   "status": "fail",
+   "p": "none",
+   "w": "vertical",
+   "detail": "required: equal"
+  },
+  {
+   "id": "R-03b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "borderTopColor",
+   "kind": "exact",
+   "status": "fail",
+   "p": "140,130,121,1",
+   "w": "43,42,40,1",
+   "detail": "required: equal"
+  },
+  {
+   "id": "R-03b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "borderRadius",
+   "kind": "radius",
+   "status": "fail",
+   "p": [
+    20,
+    20,
+    20,
+    20
+   ],
+   "w": [
+    24,
+    24,
+    24,
+    24
+   ],
+   "detail": "required: within 1 px, or both pills"
+  },
+  {
+   "id": "R-03b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 12,
+   "w": 10,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "R-03b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 16,
+   "w": 18,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "R-03b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingBottom",
+   "kind": "grid",
+   "status": "fail",
+   "p": 12,
+   "w": 10,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "R-03b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 16,
+   "w": 18,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "R-03b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "resize",
+   "kind": "exact",
+   "status": "fail",
+   "p": "none",
+   "w": "vertical",
+   "detail": "required: equal"
+  },
+  {
+   "id": "R-04",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "R-04",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "R-05",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "R-05",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-01",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-01",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-01",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-01",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-01",
+   "frame": "unsupported",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-01",
+   "frame": "unsupported",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-02b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-02b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-02b",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-02b",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-02c",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-02c",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-02c",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-02c",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-02d",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-02d",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-02d",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-02d",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-03a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 12,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-03a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 26,
+   "w": 24,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-03a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "columnGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 10,
+   "w": 12,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-03a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "fontSize",
+   "kind": "exact",
+   "status": "fail",
+   "p": 24,
+   "w": 17,
+   "detail": "required: equal"
+  },
+  {
+   "id": "D-03a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "letterSpacing",
+   "kind": "ls",
+   "status": "fail",
+   "p": 0.96,
+   "w": 0,
+   "detail": "required: within 0.05 px"
+  },
+  {
+   "id": "D-03a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "borderTopWidth",
+   "kind": "exact",
+   "status": "fail",
+   "p": 0,
+   "w": 2,
+   "detail": "required: equal"
+  },
+  {
+   "id": "D-03a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 12,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-03a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 26,
+   "w": 24,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-03a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "columnGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 10,
+   "w": 12,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-03a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "fontSize",
+   "kind": "exact",
+   "status": "fail",
+   "p": 24,
+   "w": 17,
+   "detail": "required: equal"
+  },
+  {
+   "id": "D-03a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "letterSpacing",
+   "kind": "ls",
+   "status": "fail",
+   "p": 0.96,
+   "w": 0,
+   "detail": "required: within 0.05 px"
+  },
+  {
+   "id": "D-03a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "borderTopWidth",
+   "kind": "exact",
+   "status": "fail",
+   "p": 0,
+   "w": 2,
+   "detail": "required: equal"
+  },
+  {
+   "id": "D-03a",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 12,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-03a",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 26,
+   "w": 24,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-03a",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "columnGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 10,
+   "w": 12,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-03a",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "fontSize",
+   "kind": "exact",
+   "status": "fail",
+   "p": 24,
+   "w": 17,
+   "detail": "required: equal"
+  },
+  {
+   "id": "D-03a",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "letterSpacing",
+   "kind": "ls",
+   "status": "fail",
+   "p": 0.96,
+   "w": 0,
+   "detail": "required: within 0.05 px"
+  },
+  {
+   "id": "D-03a",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "borderTopWidth",
+   "kind": "exact",
+   "status": "fail",
+   "p": 0,
+   "w": 2,
+   "detail": "required: equal"
+  },
+  {
+   "id": "D-03a",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 12,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-03a",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 26,
+   "w": 24,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-03a",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "columnGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 10,
+   "w": 12,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-03a",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "fontSize",
+   "kind": "exact",
+   "status": "fail",
+   "p": 24,
+   "w": 17,
+   "detail": "required: equal"
+  },
+  {
+   "id": "D-03a",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "letterSpacing",
+   "kind": "ls",
+   "status": "fail",
+   "p": 0.96,
+   "w": 0,
+   "detail": "required: within 0.05 px"
+  },
+  {
+   "id": "D-03a",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "borderTopWidth",
+   "kind": "exact",
+   "status": "fail",
+   "p": 0,
+   "w": 2,
+   "detail": "required: equal"
+  },
+  {
+   "id": "D-03a",
+   "frame": "unsupported",
+   "width": 1440,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 12,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-03a",
+   "frame": "unsupported",
+   "width": 1440,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 26,
+   "w": 24,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-03a",
+   "frame": "unsupported",
+   "width": 1440,
+   "prop": "columnGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 10,
+   "w": 12,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-03a",
+   "frame": "unsupported",
+   "width": 1440,
+   "prop": "fontSize",
+   "kind": "exact",
+   "status": "fail",
+   "p": 24,
+   "w": 17,
+   "detail": "required: equal"
+  },
+  {
+   "id": "D-03a",
+   "frame": "unsupported",
+   "width": 1440,
+   "prop": "letterSpacing",
+   "kind": "ls",
+   "status": "fail",
+   "p": 0.96,
+   "w": 0,
+   "detail": "required: within 0.05 px"
+  },
+  {
+   "id": "D-03a",
+   "frame": "unsupported",
+   "width": 1440,
+   "prop": "borderTopWidth",
+   "kind": "exact",
+   "status": "fail",
+   "p": 0,
+   "w": 2,
+   "detail": "required: equal"
+  },
+  {
+   "id": "D-03a",
+   "frame": "unsupported",
+   "width": 1024,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 12,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-03a",
+   "frame": "unsupported",
+   "width": 1024,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 26,
+   "w": 24,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-03a",
+   "frame": "unsupported",
+   "width": 1024,
+   "prop": "columnGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 10,
+   "w": 12,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-03a",
+   "frame": "unsupported",
+   "width": 1024,
+   "prop": "fontSize",
+   "kind": "exact",
+   "status": "fail",
+   "p": 24,
+   "w": 17,
+   "detail": "required: equal"
+  },
+  {
+   "id": "D-03a",
+   "frame": "unsupported",
+   "width": 1024,
+   "prop": "letterSpacing",
+   "kind": "ls",
+   "status": "fail",
+   "p": 0.96,
+   "w": 0,
+   "detail": "required: within 0.05 px"
+  },
+  {
+   "id": "D-03a",
+   "frame": "unsupported",
+   "width": 1024,
+   "prop": "borderTopWidth",
+   "kind": "exact",
+   "status": "fail",
+   "p": 0,
+   "w": 2,
+   "detail": "required: equal"
+  },
+  {
+   "id": "D-03b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-03b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-03b",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-03b",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-03b",
+   "frame": "unsupported",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-03b",
+   "frame": "unsupported",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-05",
+   "frame": "unsupported",
+   "width": 1440,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 18,
+   "w": 12,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-05",
+   "frame": "unsupported",
+   "width": 1440,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 20,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-05",
+   "frame": "unsupported",
+   "width": 1440,
+   "prop": "paddingBottom",
+   "kind": "grid",
+   "status": "fail",
+   "p": 18,
+   "w": 12,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-05",
+   "frame": "unsupported",
+   "width": 1440,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 20,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-05",
+   "frame": "unsupported",
+   "width": 1440,
+   "prop": "lineHeight",
+   "kind": "exact",
+   "status": "fail",
+   "p": 22.5,
+   "w": 21.75,
+   "detail": "required: equal"
+  },
+  {
+   "id": "D-05",
+   "frame": "unsupported",
+   "width": 1024,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 18,
+   "w": 12,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-05",
+   "frame": "unsupported",
+   "width": 1024,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 20,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-05",
+   "frame": "unsupported",
+   "width": 1024,
+   "prop": "paddingBottom",
+   "kind": "grid",
+   "status": "fail",
+   "p": 18,
+   "w": 12,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-05",
+   "frame": "unsupported",
+   "width": 1024,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 20,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-05",
+   "frame": "unsupported",
+   "width": 1024,
+   "prop": "lineHeight",
+   "kind": "exact",
+   "status": "fail",
+   "p": 22.5,
+   "w": 21.75,
+   "detail": "required: equal"
+  },
+  {
+   "id": "D-06a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 8,
+   "w": 6,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-06a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 8,
+   "w": 6,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-06a",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 8,
+   "w": 6,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-06a",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 8,
+   "w": 6,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-06b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 6,
+   "w": 4,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-06b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 18,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-06b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingBottom",
+   "kind": "grid",
+   "status": "fail",
+   "p": 6,
+   "w": 4,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-06b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 6,
+   "w": 4,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-06b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "height",
+   "kind": "fixed",
+   "status": "fail",
+   "p": 44,
+   "w": 40,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-06b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 6,
+   "w": 4,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-06b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 18,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-06b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingBottom",
+   "kind": "grid",
+   "status": "fail",
+   "p": 6,
+   "w": 4,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-06b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 6,
+   "w": 4,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-06b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "height",
+   "kind": "fixed",
+   "status": "fail",
+   "p": 44,
+   "w": 40,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-06b",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 6,
+   "w": 4,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-06b",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 18,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-06b",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "paddingBottom",
+   "kind": "grid",
+   "status": "fail",
+   "p": 6,
+   "w": 4,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-06b",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 6,
+   "w": 4,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-06b",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "height",
+   "kind": "fixed",
+   "status": "fail",
+   "p": 44,
+   "w": 40,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-06b",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 6,
+   "w": 4,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-06b",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 18,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-06b",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "paddingBottom",
+   "kind": "grid",
+   "status": "fail",
+   "p": 6,
+   "w": 4,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-06b",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 6,
+   "w": 4,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-06b",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "height",
+   "kind": "fixed",
+   "status": "fail",
+   "p": 44,
+   "w": 40,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "D-06c",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "fontWeight",
+   "kind": "exact",
+   "status": "fail",
+   "p": 700,
+   "w": 400,
+   "detail": "required: equal"
+  },
+  {
+   "id": "D-06c",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "fontWeight",
+   "kind": "exact",
+   "status": "fail",
+   "p": 700,
+   "w": 400,
+   "detail": "required: equal"
+  },
+  {
+   "id": "D-06c",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "fontWeight",
+   "kind": "exact",
+   "status": "fail",
+   "p": 700,
+   "w": 400,
+   "detail": "required: equal"
+  },
+  {
+   "id": "D-06c",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "fontWeight",
+   "kind": "exact",
+   "status": "fail",
+   "p": 700,
+   "w": 400,
+   "detail": "required: equal"
+  },
+  {
+   "id": "D-06d",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "backgroundColor",
+   "kind": "exact",
+   "status": "fail",
+   "p": "43,42,40,1",
+   "w": "255,106,19,1",
+   "detail": "required: equal"
+  },
+  {
+   "id": "D-06d",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "color",
+   "kind": "exact",
+   "status": "fail",
+   "p": "255,255,255,1",
+   "w": "43,42,40,1",
+   "detail": "required: equal"
+  },
+  {
+   "id": "D-06d",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "backgroundColor",
+   "kind": "exact",
+   "status": "fail",
+   "p": "43,42,40,1",
+   "w": "255,106,19,1",
+   "detail": "required: equal"
+  },
+  {
+   "id": "D-06d",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "color",
+   "kind": "exact",
+   "status": "fail",
+   "p": "255,255,255,1",
+   "w": "43,42,40,1",
+   "detail": "required: equal"
+  },
+  {
+   "id": "D-06e",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-06e",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-06e",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-06e",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-06f",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-06f",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-06f",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-06f",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-06g",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "fontWeight",
+   "kind": "exact",
+   "status": "fail",
+   "p": 400,
+   "w": 500,
+   "detail": "required: equal"
+  },
+  {
+   "id": "D-06g",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "color",
+   "kind": "exact",
+   "status": "fail",
+   "p": "107,99,91,1",
+   "w": "43,42,40,1",
+   "detail": "equal; allow-list not applied: A-02 expects product \"90,82,75,1\""
+  },
+  {
+   "id": "D-06g",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "fontWeight",
+   "kind": "exact",
+   "status": "fail",
+   "p": 400,
+   "w": 500,
+   "detail": "required: equal"
+  },
+  {
+   "id": "D-06g",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "color",
+   "kind": "exact",
+   "status": "fail",
+   "p": "107,99,91,1",
+   "w": "43,42,40,1",
+   "detail": "equal; allow-list not applied: A-02 expects product \"90,82,75,1\""
+  },
+  {
+   "id": "D-06g",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "fontWeight",
+   "kind": "exact",
+   "status": "fail",
+   "p": 400,
+   "w": 500,
+   "detail": "required: equal"
+  },
+  {
+   "id": "D-06g",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "color",
+   "kind": "exact",
+   "status": "fail",
+   "p": "107,99,91,1",
+   "w": "43,42,40,1",
+   "detail": "equal; allow-list not applied: A-02 expects product \"90,82,75,1\""
+  },
+  {
+   "id": "D-06g",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "fontWeight",
+   "kind": "exact",
+   "status": "fail",
+   "p": 400,
+   "w": 500,
+   "detail": "required: equal"
+  },
+  {
+   "id": "D-06g",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "color",
+   "kind": "exact",
+   "status": "fail",
+   "p": "107,99,91,1",
+   "w": "43,42,40,1",
+   "detail": "equal; allow-list not applied: A-02 expects product \"90,82,75,1\""
+  },
+  {
+   "id": "D-07a",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-07a",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-07b",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-07b",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-07c",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-07c",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-08",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "D-08",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-01",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-01",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-01",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-01",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-02",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-02",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-02",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-02",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-02h",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-02h",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-03a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-03a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-03a",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-03a",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-03b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-03b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-03c",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-03c",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-04a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-04a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-04a",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-04a",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-04b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-04b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-04c",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-04c",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-04d",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-04d",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-04d",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-04d",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-05a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "borderRadius",
+   "kind": "radius",
+   "status": "fail",
+   "p": [
+    28,
+    28,
+    28,
+    8
+   ],
+   "w": [
+    24,
+    24,
+    24,
+    24
+   ],
+   "detail": "required: within 1 px, or both pills"
+  },
+  {
+   "id": "E-05a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "borderBottomWidth",
+   "kind": "exact",
+   "status": "fail",
+   "p": 3,
+   "w": 5,
+   "detail": "required: equal"
+  },
+  {
+   "id": "E-05a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 16,
+   "w": 10,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "E-05a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 20,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "E-05a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingBottom",
+   "kind": "grid",
+   "status": "fail",
+   "p": 16,
+   "w": 10,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "E-05a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 20,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "E-05a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 12,
+   "w": 0,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "E-05a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "borderRadius",
+   "kind": "radius",
+   "status": "fail",
+   "p": [
+    28,
+    28,
+    28,
+    8
+   ],
+   "w": [
+    24,
+    24,
+    24,
+    24
+   ],
+   "detail": "required: within 1 px, or both pills"
+  },
+  {
+   "id": "E-05a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "borderBottomWidth",
+   "kind": "exact",
+   "status": "fail",
+   "p": 3,
+   "w": 5,
+   "detail": "required: equal"
+  },
+  {
+   "id": "E-05a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 16,
+   "w": 10,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "E-05a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 20,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "E-05a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingBottom",
+   "kind": "grid",
+   "status": "fail",
+   "p": 16,
+   "w": 10,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "E-05a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 20,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "E-05a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 12,
+   "w": 0,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "E-05b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-05b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-05c",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-05c",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-05d",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-05d",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-05e",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-05e",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-06a",
+   "frame": "conflito",
+   "width": 1440,
+   "prop": "borderRadius",
+   "kind": "radius",
+   "status": "fail",
+   "p": [
+    24,
+    24,
+    24,
+    24
+   ],
+   "w": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "detail": "required: within 1 px, or both pills"
+  },
+  {
+   "id": "E-06a",
+   "frame": "conflito",
+   "width": 1440,
+   "prop": "borderTopWidth",
+   "kind": "exact",
+   "status": "fail",
+   "p": 2,
+   "w": 3,
+   "detail": "required: equal"
+  },
+  {
+   "id": "E-06a",
+   "frame": "conflito",
+   "width": 1440,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 16,
+   "w": 10,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "E-06a",
+   "frame": "conflito",
+   "width": 1440,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 20,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "E-06a",
+   "frame": "conflito",
+   "width": 1440,
+   "prop": "paddingBottom",
+   "kind": "grid",
+   "status": "fail",
+   "p": 16,
+   "w": 10,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "E-06a",
+   "frame": "conflito",
+   "width": 1440,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 20,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "E-06a",
+   "frame": "conflito",
+   "width": 1440,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 10,
+   "w": 0,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "E-06a",
+   "frame": "conflito",
+   "width": 1024,
+   "prop": "borderRadius",
+   "kind": "radius",
+   "status": "fail",
+   "p": [
+    24,
+    24,
+    24,
+    24
+   ],
+   "w": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "detail": "required: within 1 px, or both pills"
+  },
+  {
+   "id": "E-06a",
+   "frame": "conflito",
+   "width": 1024,
+   "prop": "borderTopWidth",
+   "kind": "exact",
+   "status": "fail",
+   "p": 2,
+   "w": 3,
+   "detail": "required: equal"
+  },
+  {
+   "id": "E-06a",
+   "frame": "conflito",
+   "width": 1024,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 16,
+   "w": 10,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "E-06a",
+   "frame": "conflito",
+   "width": 1024,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 20,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "E-06a",
+   "frame": "conflito",
+   "width": 1024,
+   "prop": "paddingBottom",
+   "kind": "grid",
+   "status": "fail",
+   "p": 16,
+   "w": 10,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "E-06a",
+   "frame": "conflito",
+   "width": 1024,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 20,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "E-06a",
+   "frame": "conflito",
+   "width": 1024,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 10,
+   "w": 0,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "E-06b",
+   "frame": "conflito",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-06b",
+   "frame": "conflito",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-06c",
+   "frame": "conflito",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-06c",
+   "frame": "conflito",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-06d",
+   "frame": "conflito",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-06d",
+   "frame": "conflito",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-06e",
+   "frame": "conflito",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-06e",
+   "frame": "conflito",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-06f",
+   "frame": "conflito",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-06f",
+   "frame": "conflito",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-07",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-07",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-08a",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-08a",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-08b",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-08b",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-08c",
+   "frame": "notready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "E-08c",
+   "frame": "notready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "S-01",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "display",
+   "kind": "exact",
+   "status": "fail",
+   "p": "grid",
+   "w": "flex",
+   "detail": "required: equal"
+  },
+  {
+   "id": "S-01",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "gridTemplateColumns",
+   "kind": "grid",
+   "status": "fail",
+   "p": [
+    352
+   ],
+   "w": null,
+   "detail": "required: missing on the product"
+  },
+  {
+   "id": "S-01",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "columnGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 16,
+   "w": 8,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-01",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 16,
+   "w": 8,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-01",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "display",
+   "kind": "exact",
+   "status": "fail",
+   "p": "grid",
+   "w": "flex",
+   "detail": "required: equal"
+  },
+  {
+   "id": "S-01",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "gridTemplateColumns",
+   "kind": "grid",
+   "status": "fail",
+   "p": [
+    440,
+    440
+   ],
+   "w": null,
+   "detail": "required: missing on the product"
+  },
+  {
+   "id": "S-01",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "columnGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 16,
+   "w": 8,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-01",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 16,
+   "w": 8,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-02",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "borderRadius",
+   "kind": "radius",
+   "status": "fail",
+   "p": [
+    28,
+    28,
+    28,
+    28
+   ],
+   "w": [
+    24,
+    24,
+    24,
+    24
+   ],
+   "detail": "required: within 1 px, or both pills"
+  },
+  {
+   "id": "S-02",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 22,
+   "w": 24,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-02",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 22,
+   "w": 24,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-02",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 14,
+   "w": 4,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-02",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "display",
+   "kind": "exact",
+   "status": "fail",
+   "p": "flex",
+   "w": "grid",
+   "detail": "required: equal"
+  },
+  {
+   "id": "S-02",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "flexDirection",
+   "kind": "exact",
+   "status": "fail",
+   "p": "column",
+   "w": "row",
+   "detail": "required: equal"
+  },
+  {
+   "id": "S-02",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "width",
+   "kind": "grid",
+   "status": "fail",
+   "p": 352,
+   "w": 344,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-02",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "borderRadius",
+   "kind": "radius",
+   "status": "fail",
+   "p": [
+    28,
+    28,
+    28,
+    28
+   ],
+   "w": [
+    24,
+    24,
+    24,
+    24
+   ],
+   "detail": "required: within 1 px, or both pills"
+  },
+  {
+   "id": "S-02",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 22,
+   "w": 24,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-02",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 22,
+   "w": 24,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-02",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "rowGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 14,
+   "w": 4,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-02",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "display",
+   "kind": "exact",
+   "status": "fail",
+   "p": "flex",
+   "w": "grid",
+   "detail": "required: equal"
+  },
+  {
+   "id": "S-02",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "flexDirection",
+   "kind": "exact",
+   "status": "fail",
+   "p": "column",
+   "w": "row",
+   "detail": "required: equal"
+  },
+  {
+   "id": "S-02",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "width",
+   "kind": "grid",
+   "status": "fail",
+   "p": 440,
+   "w": 920,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-03a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "S-03a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "S-03b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "S-03b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "S-04a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "S-04a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "S-04b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "S-04b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "S-04c",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "S-04c",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "S-05a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "height",
+   "kind": "fixed",
+   "status": "fail",
+   "p": 24,
+   "w": 14,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-05a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "height",
+   "kind": "fixed",
+   "status": "fail",
+   "p": 24,
+   "w": 14,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-05b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "height",
+   "kind": "fixed",
+   "status": "fail",
+   "p": 24,
+   "w": 14,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-05b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "height",
+   "kind": "fixed",
+   "status": "fail",
+   "p": 24,
+   "w": 14,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-05c",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "height",
+   "kind": "fixed",
+   "status": "fail",
+   "p": 32,
+   "w": 24,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-05c",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "height",
+   "kind": "fixed",
+   "status": "fail",
+   "p": 32,
+   "w": 24,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-05d",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "S-05d",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "S-06a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 6,
+   "w": 2,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-06a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 14,
+   "w": 12,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-06a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingBottom",
+   "kind": "grid",
+   "status": "fail",
+   "p": 6,
+   "w": 2,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-06a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 14,
+   "w": 12,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-06a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "fontSize",
+   "kind": "exact",
+   "status": "fail",
+   "p": 14,
+   "w": 12,
+   "detail": "required: equal"
+  },
+  {
+   "id": "S-06a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "borderTopWidth",
+   "kind": "exact",
+   "status": "fail",
+   "p": 0,
+   "w": 1,
+   "detail": "required: equal"
+  },
+  {
+   "id": "S-06a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "alignSelf",
+   "kind": "exact",
+   "status": "fail",
+   "p": "flow-start",
+   "w": "auto",
+   "detail": "required: equal"
+  },
+  {
+   "id": "S-06a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 6,
+   "w": 2,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-06a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 14,
+   "w": 12,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-06a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingBottom",
+   "kind": "grid",
+   "status": "fail",
+   "p": 6,
+   "w": 2,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-06a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 14,
+   "w": 12,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-06a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "fontSize",
+   "kind": "exact",
+   "status": "fail",
+   "p": 14,
+   "w": 12,
+   "detail": "required: equal"
+  },
+  {
+   "id": "S-06a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "borderTopWidth",
+   "kind": "exact",
+   "status": "fail",
+   "p": 0,
+   "w": 1,
+   "detail": "required: equal"
+  },
+  {
+   "id": "S-06a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "alignSelf",
+   "kind": "exact",
+   "status": "fail",
+   "p": "flow-start",
+   "w": "auto",
+   "detail": "required: equal"
+  },
+  {
+   "id": "S-06b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "backgroundColor",
+   "kind": "exact",
+   "status": "fail",
+   "p": "255,106,19,1",
+   "w": "255,255,255,1",
+   "detail": "required: equal"
+  },
+  {
+   "id": "S-06b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 6,
+   "w": 2,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-06b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 14,
+   "w": 12,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-06b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingBottom",
+   "kind": "grid",
+   "status": "fail",
+   "p": 6,
+   "w": 2,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-06b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 14,
+   "w": 12,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-06b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "backgroundColor",
+   "kind": "exact",
+   "status": "fail",
+   "p": "255,106,19,1",
+   "w": "255,255,255,1",
+   "detail": "required: equal"
+  },
+  {
+   "id": "S-06b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 6,
+   "w": 2,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-06b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingRight",
+   "kind": "grid",
+   "status": "fail",
+   "p": 14,
+   "w": 12,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-06b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingBottom",
+   "kind": "grid",
+   "status": "fail",
+   "p": 6,
+   "w": 2,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-06b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "paddingLeft",
+   "kind": "grid",
+   "status": "fail",
+   "p": 14,
+   "w": 12,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-07a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "S-07a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "S-07b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "S-07b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "S-07c",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "S-07c",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "S-08",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "S-08",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "S-09",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "borderTopWidth",
+   "kind": "exact",
+   "status": "fail",
+   "p": 1,
+   "w": 0,
+   "detail": "required: equal"
+  },
+  {
+   "id": "S-09",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "fontSize",
+   "kind": "exact",
+   "status": "fail",
+   "p": 13,
+   "w": 15,
+   "detail": "required: equal"
+  },
+  {
+   "id": "S-09",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "alignSelf",
+   "kind": "exact",
+   "status": "fail",
+   "p": "flow-start",
+   "w": "auto",
+   "detail": "required: equal"
+  },
+  {
+   "id": "S-09",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "columnGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 8,
+   "w": 0,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-09",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "backgroundColor",
+   "kind": "exact",
+   "status": "fail",
+   "p": "0,0,0,0",
+   "w": "255,255,255,1",
+   "detail": "required: equal"
+  },
+  {
+   "id": "S-09",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "borderTopWidth",
+   "kind": "exact",
+   "status": "fail",
+   "p": 1,
+   "w": 0,
+   "detail": "required: equal"
+  },
+  {
+   "id": "S-09",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "fontSize",
+   "kind": "exact",
+   "status": "fail",
+   "p": 13,
+   "w": 15,
+   "detail": "required: equal"
+  },
+  {
+   "id": "S-09",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "alignSelf",
+   "kind": "exact",
+   "status": "fail",
+   "p": "flow-start",
+   "w": "auto",
+   "detail": "required: equal"
+  },
+  {
+   "id": "S-09",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "columnGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 8,
+   "w": 0,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "S-09",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "backgroundColor",
+   "kind": "exact",
+   "status": "fail",
+   "p": "0,0,0,0",
+   "w": "255,255,255,1",
+   "detail": "required: equal"
+  },
+  {
+   "id": "G-01",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "G-01",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "G-01",
+   "frame": "debug",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "G-01",
+   "frame": "debug",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "G-02a",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "G-02a",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "G-02a",
+   "frame": "debug",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "G-02a",
+   "frame": "debug",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "G-02b",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "G-02b",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "G-02b",
+   "frame": "debug",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "G-02b",
+   "frame": "debug",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "G-02c",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "G-02c",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "G-02c",
+   "frame": "debug",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "G-02c",
+   "frame": "debug",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "G-02d",
+   "frame": "ready",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "G-02d",
+   "frame": "ready",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "G-02d",
+   "frame": "debug",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "G-02d",
+   "frame": "debug",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "G-03",
+   "frame": "debug",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "G-03",
+   "frame": "debug",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "G-04a",
+   "frame": "debug",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "G-04a",
+   "frame": "debug",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "G-04b",
+   "frame": "debug",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "G-04b",
+   "frame": "debug",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "G-04c",
+   "frame": "debug",
+   "width": 1440,
+   "prop": "height",
+   "kind": "fixed",
+   "status": "fail",
+   "p": 14,
+   "w": 12,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "G-04c",
+   "frame": "debug",
+   "width": 1024,
+   "prop": "height",
+   "kind": "fixed",
+   "status": "fail",
+   "p": 14,
+   "w": 12,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "G-05",
+   "frame": "debug",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "G-05",
+   "frame": "debug",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-01a",
+   "frame": "negado",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-01a",
+   "frame": "negado",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-01b",
+   "frame": "negado",
+   "width": 1440,
+   "prop": "letterSpacing",
+   "kind": "ls",
+   "status": "fail",
+   "p": -4.8,
+   "w": 0,
+   "detail": "required: within 0.05 px"
+  },
+  {
+   "id": "X-01b",
+   "frame": "negado",
+   "width": 1440,
+   "prop": "color",
+   "kind": "exact",
+   "status": "fail",
+   "p": "43,42,40,1",
+   "w": "217,214,210,1",
+   "detail": "required: equal"
+  },
+  {
+   "id": "X-01b",
+   "frame": "negado",
+   "width": 1024,
+   "prop": "letterSpacing",
+   "kind": "ls",
+   "status": "fail",
+   "p": -4.8,
+   "w": 0,
+   "detail": "required: within 0.05 px"
+  },
+  {
+   "id": "X-01b",
+   "frame": "negado",
+   "width": 1024,
+   "prop": "color",
+   "kind": "exact",
+   "status": "fail",
+   "p": "43,42,40,1",
+   "w": "217,214,210,1",
+   "detail": "required: equal"
+  },
+  {
+   "id": "X-01c",
+   "frame": "negado",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-01c",
+   "frame": "negado",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-01d",
+   "frame": "negado",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-01d",
+   "frame": "negado",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-01e",
+   "frame": "negado",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-01e",
+   "frame": "negado",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-01f",
+   "frame": "negado",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-01f",
+   "frame": "negado",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-01g",
+   "frame": "negado",
+   "width": 1440,
+   "prop": "count",
+   "kind": "exact",
+   "status": "fail",
+   "p": 0,
+   "w": 1,
+   "detail": "required: equal"
+  },
+  {
+   "id": "X-01g",
+   "frame": "negado",
+   "width": 1024,
+   "prop": "count",
+   "kind": "exact",
+   "status": "fail",
+   "p": 0,
+   "w": 1,
+   "detail": "required: equal"
+  },
+  {
+   "id": "X-02a",
+   "frame": "erro",
+   "width": 1440,
+   "prop": "borderRadius",
+   "kind": "radius",
+   "status": "fail",
+   "p": [
+    28,
+    28,
+    28,
+    28
+   ],
+   "w": [
+    24,
+    24,
+    24,
+    24
+   ],
+   "detail": "required: within 1 px, or both pills"
+  },
+  {
+   "id": "X-02a",
+   "frame": "erro",
+   "width": 1440,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 18,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "X-02a",
+   "frame": "erro",
+   "width": 1440,
+   "prop": "paddingBottom",
+   "kind": "grid",
+   "status": "fail",
+   "p": 18,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "X-02a",
+   "frame": "erro",
+   "width": 1440,
+   "prop": "flexWrap",
+   "kind": "exact",
+   "status": "fail",
+   "p": "wrap",
+   "w": "nowrap",
+   "detail": "required: equal"
+  },
+  {
+   "id": "X-02a",
+   "frame": "erro",
+   "width": 1440,
+   "prop": "justifyContent",
+   "kind": "exact",
+   "status": "fail",
+   "p": "space-between",
+   "w": "normal",
+   "detail": "required: equal"
+  },
+  {
+   "id": "X-02a",
+   "frame": "erro",
+   "width": 1440,
+   "prop": "columnGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 16,
+   "w": 24,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "X-02a",
+   "frame": "erro",
+   "width": 1024,
+   "prop": "borderRadius",
+   "kind": "radius",
+   "status": "fail",
+   "p": [
+    28,
+    28,
+    28,
+    28
+   ],
+   "w": [
+    24,
+    24,
+    24,
+    24
+   ],
+   "detail": "required: within 1 px, or both pills"
+  },
+  {
+   "id": "X-02a",
+   "frame": "erro",
+   "width": 1024,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 18,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "X-02a",
+   "frame": "erro",
+   "width": 1024,
+   "prop": "paddingBottom",
+   "kind": "grid",
+   "status": "fail",
+   "p": 18,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "X-02a",
+   "frame": "erro",
+   "width": 1024,
+   "prop": "flexWrap",
+   "kind": "exact",
+   "status": "fail",
+   "p": "wrap",
+   "w": "nowrap",
+   "detail": "required: equal"
+  },
+  {
+   "id": "X-02a",
+   "frame": "erro",
+   "width": 1024,
+   "prop": "justifyContent",
+   "kind": "exact",
+   "status": "fail",
+   "p": "space-between",
+   "w": "normal",
+   "detail": "required: equal"
+  },
+  {
+   "id": "X-02a",
+   "frame": "erro",
+   "width": 1024,
+   "prop": "columnGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 16,
+   "w": 24,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "X-02a",
+   "frame": "timeout",
+   "width": 1440,
+   "prop": "borderRadius",
+   "kind": "radius",
+   "status": "fail",
+   "p": [
+    28,
+    28,
+    28,
+    28
+   ],
+   "w": [
+    24,
+    24,
+    24,
+    24
+   ],
+   "detail": "required: within 1 px, or both pills"
+  },
+  {
+   "id": "X-02a",
+   "frame": "timeout",
+   "width": 1440,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 18,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "X-02a",
+   "frame": "timeout",
+   "width": 1440,
+   "prop": "paddingBottom",
+   "kind": "grid",
+   "status": "fail",
+   "p": 18,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "X-02a",
+   "frame": "timeout",
+   "width": 1440,
+   "prop": "flexWrap",
+   "kind": "exact",
+   "status": "fail",
+   "p": "wrap",
+   "w": "nowrap",
+   "detail": "required: equal"
+  },
+  {
+   "id": "X-02a",
+   "frame": "timeout",
+   "width": 1440,
+   "prop": "justifyContent",
+   "kind": "exact",
+   "status": "fail",
+   "p": "space-between",
+   "w": "normal",
+   "detail": "required: equal"
+  },
+  {
+   "id": "X-02a",
+   "frame": "timeout",
+   "width": 1440,
+   "prop": "columnGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 16,
+   "w": 24,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "X-02a",
+   "frame": "timeout",
+   "width": 1024,
+   "prop": "borderRadius",
+   "kind": "radius",
+   "status": "fail",
+   "p": [
+    28,
+    28,
+    28,
+    28
+   ],
+   "w": [
+    24,
+    24,
+    24,
+    24
+   ],
+   "detail": "required: within 1 px, or both pills"
+  },
+  {
+   "id": "X-02a",
+   "frame": "timeout",
+   "width": 1024,
+   "prop": "paddingTop",
+   "kind": "grid",
+   "status": "fail",
+   "p": 18,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "X-02a",
+   "frame": "timeout",
+   "width": 1024,
+   "prop": "paddingBottom",
+   "kind": "grid",
+   "status": "fail",
+   "p": 18,
+   "w": 16,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "X-02a",
+   "frame": "timeout",
+   "width": 1024,
+   "prop": "flexWrap",
+   "kind": "exact",
+   "status": "fail",
+   "p": "wrap",
+   "w": "nowrap",
+   "detail": "required: equal"
+  },
+  {
+   "id": "X-02a",
+   "frame": "timeout",
+   "width": 1024,
+   "prop": "justifyContent",
+   "kind": "exact",
+   "status": "fail",
+   "p": "space-between",
+   "w": "normal",
+   "detail": "required: equal"
+  },
+  {
+   "id": "X-02a",
+   "frame": "timeout",
+   "width": 1024,
+   "prop": "columnGap",
+   "kind": "grid",
+   "status": "fail",
+   "p": 16,
+   "w": 24,
+   "detail": "required: each within 1 px"
+  },
+  {
+   "id": "X-02b",
+   "frame": "erro",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-02b",
+   "frame": "erro",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-02b",
+   "frame": "timeout",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-02b",
+   "frame": "timeout",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-02c",
+   "frame": "erro",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-02c",
+   "frame": "erro",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-02c",
+   "frame": "timeout",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-02c",
+   "frame": "timeout",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-02d",
+   "frame": "erro",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-02d",
+   "frame": "erro",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-02d",
+   "frame": "timeout",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-02d",
+   "frame": "timeout",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-02e",
+   "frame": "erro",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-02e",
+   "frame": "erro",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-02f",
+   "frame": "erro",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-02f",
+   "frame": "erro",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-03a",
+   "frame": "carregando",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-03a",
+   "frame": "carregando",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-03b",
+   "frame": "carregando",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-03b",
+   "frame": "carregando",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-03c",
+   "frame": "carregando",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-03c",
+   "frame": "carregando",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-03d",
+   "frame": "carregando",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-03d",
+   "frame": "carregando",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-03e",
+   "frame": "carregando",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-03e",
+   "frame": "carregando",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-03f",
+   "frame": "carregando",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-03f",
+   "frame": "carregando",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-04",
+   "frame": "vazio",
+   "width": 1440,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  },
+  {
+   "id": "X-04",
+   "frame": "vazio",
+   "width": 1024,
+   "prop": "present",
+   "kind": "present",
+   "status": "fail",
+   "detail": "element not found on the product"
+  }
+ ],
+ "globals": [
+  {
+   "key": "conflito-1024",
+   "check": "raw codes",
+   "ok": false,
+   "detail": "REDUCE_INSTALLMENT, balance:ctr-001, conditions_version, (PASS)"
+  },
+  {
+   "key": "conflito-1440",
+   "check": "raw codes",
+   "ok": false,
+   "detail": "REDUCE_INSTALLMENT, balance:ctr-001, conditions_version, (PASS)"
+  },
+  {
+   "key": "debug-1024",
+   "check": "raw codes",
+   "ok": false,
+   "detail": "REDUCE_INSTALLMENT, balance:ctr-001, conditions_version, (PASS)"
+  },
+  {
+   "key": "debug-1440",
+   "check": "raw codes",
+   "ok": false,
+   "detail": "REDUCE_INSTALLMENT, balance:ctr-001, conditions_version, (PASS)"
+  },
+  {
+   "key": "notready-1024",
+   "check": "raw codes",
+   "ok": false,
+   "detail": "MISSING_FIELD, REDUCE_INSTALLMENT, balance:ctr-002, conditions_version, (PASS), (BLOCK)"
+  },
+  {
+   "key": "notready-1440",
+   "check": "raw codes",
+   "ok": false,
+   "detail": "MISSING_FIELD, REDUCE_INSTALLMENT, balance:ctr-002, conditions_version, (PASS), (BLOCK)"
+  },
+  {
+   "key": "ready-1024",
+   "check": "raw codes",
+   "ok": false,
+   "detail": "REDUCE_INSTALLMENT, balance:ctr-001, conditions_version, (PASS)"
+  },
+  {
+   "key": "ready-1440",
+   "check": "raw codes",
+   "ok": false,
+   "detail": "REDUCE_INSTALLMENT, balance:ctr-001, conditions_version, (PASS)"
+  },
+  {
+   "key": "unsupported-1024",
+   "check": "raw codes",
+   "ok": false,
+   "detail": "REDUCE_INSTALLMENT, balance:ctr-005, conditions_version"
+  },
+  {
+   "key": "unsupported-1440",
+   "check": "raw codes",
+   "ok": false,
+   "detail": "REDUCE_INSTALLMENT, balance:ctr-005, conditions_version"
+  }
+ ]
+}

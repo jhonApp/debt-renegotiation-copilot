@@ -24,6 +24,11 @@ export class ApiError extends Error {
   }
 }
 
+/** 403: the manager is not linked to the customer (the screen shows the access view, no data). */
+export function isAccessDenied(error: ApiError): boolean {
+  return error.kind === "http" && error.status === 403;
+}
+
 /** The pt-BR text for an error; unknown codes read as an internal error. */
 export function errorCopy(error: ApiError): string {
   switch (error.kind) {
