@@ -6,7 +6,7 @@ COPY cmd ./cmd
 COPY internal ./internal
 RUN CGO_ENABLED=0 go build -o /out/server ./cmd/server
 
-FROM alpine:3.20
+FROM alpine:3.25
 COPY --from=build /out/server /usr/local/bin/server
 EXPOSE 8081
 CMD ["server"]
