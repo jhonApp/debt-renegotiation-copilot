@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import subprocess
 import sys
+import threading
 from pathlib import Path
 
 import pytest
@@ -222,3 +223,97 @@ def test_real_sink_builds_retroactive_spans_with_the_installed_sdk() -> None:
     ]
     assert scores[1]["value"] == 1.0 and scores[0]["value"] == "READY"
     assert all(s["trace_id"] == turn.trace_id for s in scores)
+
+
+# ------------------------------------------------------------------ failure isolation and flush
+
+
+class BlockingSink(FakeTraceSink):
+    """`flush` blocks until released, like a slow backend."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.started = threading.Event()
+        self.release = threading.Event()
+        self.starts = 0
+
+    def flush(self, timeout_s: float) -> None:
+        self.starts += 1
+        self.started.set()
+        self.release.wait(10)
+
+
+async def untraced_response() -> object:
+    store = InMemoryRunStore()
+    graph = build_graph(FakeContextRunner(), FakeDecisionRunner(), store)
+    return await WorkflowRunner(graph, store).run("mgr-001", "t-1", REQUEST)
+
+
+async def test_failing_sink_never_changes_the_response(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    runner, store = traced_runner(FakeTraceSink(error=RuntimeError("secret detail")))
+    response = await runner.run("mgr-001", "t-1", REQUEST)
+    assert response == await untraced_response()
+    assert [e.event for e in store.get_run("t-1") or []][-1] == "run.end"
+    err = capsys.readouterr().err
+    assert err.count("observer.export_error RuntimeError") == 1 and "secret detail" not in err
+
+
+async def test_builder_error_is_swallowed(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from app.observability import langfuse_trace
+
+    def boom(*args: object, **kwargs: object) -> object:
+        raise ValueError("odd event with secret detail")
+
+    monkeypatch.setattr(langfuse_trace, "build_turn", boom)
+    sink = FakeTraceSink()
+    runner, _ = traced_runner(sink)
+    assert await runner.run("mgr-001", "t-1", REQUEST) == await untraced_response()
+    assert sink.turns == []  # nothing is sent for that turn
+    err = capsys.readouterr().err
+    assert "observer.export_error ValueError" in err and "secret detail" not in err
+
+
+async def test_flush_runs_in_background_without_join() -> None:
+    sink = BlockingSink()
+    runner, _ = traced_runner(sink)
+    try:
+        response = await asyncio.wait_for(runner.run("mgr-001", "t-1", REQUEST), timeout=5)
+        assert response is not None and len(sink.turns) == 1
+        assert sink.started.wait(5)  # the flush began on its own thread...
+        assert not sink.release.is_set()  # ...and the response did not wait for it
+    finally:
+        sink.release.set()
+
+
+async def test_only_one_flush_thread_at_a_time() -> None:
+    sink = BlockingSink()
+    runner, _ = traced_runner(sink)
+    try:
+        for i in range(3):
+            await runner.run("mgr-001", f"t-{i}", REQUEST)
+        assert sink.started.wait(5)
+        assert len(sink.turns) == 3 and sink.starts == 1
+    finally:
+        sink.release.set()
+    for thread in threading.enumerate():
+        if thread is not threading.current_thread() and thread.daemon:
+            thread.join(2)
+    await runner.run("mgr-001", "t-after", REQUEST)  # the previous flush ended: a new one starts
+    for _ in range(100):
+        if sink.starts == 2:
+            break
+        await asyncio.sleep(0.02)
+    assert sink.starts == 2
+
+
+def test_shutdown_flushes_the_trace_sink() -> None:
+    from app.observability import shutdown_adapters
+
+    sink = FakeTraceSink()
+    observer = CompositeObserver(InMemoryRunStore(), LangfuseTraceObserver(sink, include_payloads=False))
+    shutdown_adapters(observer, FakeLLMClient("x"))
+    assert sink.flushes == [5.0]

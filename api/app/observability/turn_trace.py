@@ -25,6 +25,7 @@ from app.observability.turn_summary import (
     mcp_io,
     rag_io,
     root_summary,
+    strip_documents,
 )
 
 TOLERANCE = timedelta(milliseconds=2)
@@ -159,19 +160,30 @@ def _node_for(
     )
 
 
+def _duration(node: _Node) -> int:
+    return (node.event.duration_ms or 0) if node.event is not None else 0
+
+
+def _enclosing(node: _Node, nodes: list[_Node], slack: timedelta) -> _Node | None:
+    best: _Node | None = None
+    for cand in nodes:
+        # Parents are emitted after their children, which also rules out cycles.
+        if cand.index <= node.index or cand.type not in ("span", "tool", "retriever"):
+            continue
+        if cand.event is not None and cand.event.duration_ms is None:
+            continue
+        # A nested step cannot last longer than its parent (durations truncate alike).
+        if _duration(node) > _duration(cand):
+            continue
+        if cand.start - slack <= node.start and cand.end >= node.end:
+            if best is None or cand.end - cand.start < best.end - best.start:
+                best = cand
+    return best
+
+
 def _assign_parents(nodes: list[_Node], root_children: list[_Node]) -> None:
     for node in nodes:
-        best: _Node | None = None
-        for cand in nodes:
-            # Parents are emitted after their children, which also rules out cycles.
-            if cand.index <= node.index or cand.type not in ("span", "tool", "retriever"):
-                continue
-            if cand.event is not None and cand.event.duration_ms is None:
-                continue
-            if cand.start - TOLERANCE <= node.start and cand.end >= node.end:
-                size = cand.end - cand.start
-                if best is None or size < best.end - best.start:
-                    best = cand
+        best = _enclosing(node, nodes, TOLERANCE)
         if best is None:
             root_children.append(node)
         else:
@@ -228,7 +240,7 @@ def _generation_node(gen: GenerationRecord, arrived: datetime, payloads: bool, i
         "duration_ms": gen.duration_ms, "error_code": gen.error_code,
     }
     if payloads and gen.input_text is not None:
-        inp: Any = gen.input_text
+        inp: Any = strip_documents(gen.input_text)  # retrieved text never leaves, even here
         out: Any = gen.output_text
     else:
         inp = {"provider": gen.provider, "model": gen.model}

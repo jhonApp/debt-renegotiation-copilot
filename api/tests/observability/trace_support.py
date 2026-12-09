@@ -175,3 +175,4 @@ def forbidden_keys_in(turn: TurnRecord) -> set[str]:
     return found
 
 
+# ------------------------------------------------------------------ recorded turn (live check)

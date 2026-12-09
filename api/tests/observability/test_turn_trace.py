@@ -261,3 +261,15 @@ def test_tags_ids_and_metadata() -> None:
     assert turn.metadata["app_trace_id"] == "t-1" and turn.metadata["context_version"] == 2
     assert turn.user_id is not None and turn.user_id != "mgr-001"
     assert len(turn.trace_id) == 32 and replace(CTX).trace_id == "t-1"
+
+
+def test_a_short_step_after_a_longer_one_does_not_adopt_it() -> None:
+    """A nested step cannot outlast its parent, so a following 0 ms step is a sibling."""
+    events = [
+        ev("run.start", "run", 0),
+        ev("mcp.call", "mcp", 100, 10, tool="t", retries=0),
+        ev("session.save", "session", 100.5, 0),
+        ev("run.end", "run", 101, 101),
+    ]
+    turn = build(bag_for(events, with_generation=False))
+    assert parent_of(turn, "mcp.call t") == "manager_turn"

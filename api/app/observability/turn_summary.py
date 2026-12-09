@@ -7,6 +7,7 @@ ids are pseudonymized, and the result is re-checked before it leaves the process
 
 from __future__ import annotations
 
+import re
 from datetime import datetime, timedelta
 from enum import Enum
 from typing import TYPE_CHECKING, Any
@@ -20,6 +21,20 @@ if TYPE_CHECKING:
     from app.observability.turn_bag import TurnBag
 
 PSEUDONYMIZED_KEYS = frozenset({"manager_id", "customer_id"})
+_DOCUMENT_BLOCK = re.compile(
+    r'<untrusted_document ref="([^"]*)">.*?</untrusted_document>', re.DOTALL
+)
+
+
+def strip_documents(text: str | None) -> str | None:
+    """Drop the retrieved document text from a prompt: only the block's reference stays."""
+    if text is None:
+        return None
+    return _DOCUMENT_BLOCK.sub(_omit, text)
+
+
+def _omit(match: re.Match[str]) -> str:
+    return f'<untrusted_document ref="{match.group(1)}">[text omitted]</untrusted_document>'
 
 
 def to_plain(value: object) -> Any:
@@ -84,9 +99,9 @@ def mcp_io(
         "status": event.status, "retries": data.get("retries"), "error_code": event.error_code,
     }
     if include_payloads and note is not None:
-        inp["request"] = clean(note[0])
+        inp["request"] = note[0]  # `clean` runs once, when the tree is flattened
         if note[1] is not None:
-            out["response"] = clean(note[1])
+            out["response"] = note[1]
     return inp, out
 
 
@@ -99,7 +114,7 @@ def rag_io(
         "doc_ids": data.get("doc_ids"), "scores": data.get("scores"), "empty": data.get("empty"),
     }
     if include_payloads and note is not None:
-        inp["query"] = clean({"query": note[0]})["query"] if isinstance(note[0], str) else None
+        inp["query"] = note[0] if isinstance(note[0], str) else None
     return inp, out
 
 
@@ -119,7 +134,7 @@ def analyzer_io(event: Event) -> tuple[dict[str, Any], dict[str, Any]]:
 
 def generic_io(event: Event) -> tuple[dict[str, Any], dict[str, Any]]:
     """Event data as is: it already carries counts, codes and flags only."""
-    return {"step": event.step}, clean(event.data)
+    return {"step": event.step}, dict(event.data)
 
 
 def root_input(
