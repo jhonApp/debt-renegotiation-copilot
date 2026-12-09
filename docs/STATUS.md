@@ -19,7 +19,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-12 | Evals | 4 | RF-06, RF-07 | yes | 4/4 | 13/13 | passed | success | 2026-12-08 aa04f0b |
 | RF-13 | Manager Workspace visual redesign | 5 | RF-11 | yes | 3/3 | 14/14 | n/a | success | 2026-12-09 95a8cd3 |
 | RF-14 | Evals sync to Langfuse (optional) | 5 | RF-10, RF-12 | yes | 3/3 | 7/9 | pending | success | 2026-12-09 ba0c05d |
-| RF-15 | Manager Workspace prototype fidelity | 6 | RF-13 | yes | 4/4 | 16/16 | n/a | implemented | none |
+| RF-15 | Manager Workspace prototype fidelity | 6 | RF-13 | yes | 4/4 | 14/16 | n/a | needs human | 2026-12-09 efa8aeb |
 
 ## Criteria
 
@@ -248,3 +248,22 @@ Last run: 2026-12-09, commit 6153952 (verify-feature cycle 1: needs human; detai
 - ✓ AC-8 no secrets or model text sent (::test_payload_has_no_secrets_or_model_text)
 - ✓ AC-9 backend failure keeps exit code and reports, flush bounded (test_eval_langfuse_cli.py::test_backend_failure_keeps_exit_code_and_reports, test_eval_langfuse_sync.py::test_flush_is_bounded)
 - ✓ Hand-off RF-12 report to client (test_eval_langfuse_cli.py::test_handoff_rf12_report_reaches_fake_client; RAG run not exercised, no database)
+
+### RF-15. Manager Workspace prototype fidelity
+Last run: 2026-12-09, commit efa8aeb (verify-feature cycle 1: needs human; details in docs/features/RF-15-manager-workspace-prototype-fidelity/evaluation.md). Harness re-run independently: 2265 pass, 72 allowed, 0 fail. Open: `Header.test.tsx::rejects an invalid free manager id` (also fails on main e22d76e) and `HumanReviewPanel.test.tsx::registers a decision locally` time out at 5 s on this host under load; all 129 tests pass with a 30 s timeout. Closes with a green PR CI.
+- ✓ AC-1 harness exists, baseline stored (fidelity-map and fidelity-compare tests; V1, V2 re-run)
+- ✓ AC-2 frame and grid (V3, rows F)
+- — AC-3 header (rows H pass; Header.test.tsx::rejects an invalid free manager id times out, pre-existing on main)
+- ✓ AC-4 section labels (V3, F-06)
+- ✓ AC-5 conversation (ConversationPanel.test.tsx; rows C)
+- — AC-6 human review (rows R pass; HumanReviewPanel.test.tsx::registers a decision locally times out under full-suite load)
+- ✓ AC-7 readiness (visuals, StatusChip, RuleDonut, ReadinessPanel tests; rows D)
+- ✓ AC-8 pending items and topics (labels, TopicsPanel tests)
+- ✓ AC-9 facts, hypotheses, conflict (EvidencePanel and labels tests; V5)
+- ✓ AC-10 scenarios (ScenariosPanel, CapacityBar, labels tests; rows S)
+- ✓ AC-11 debug footer (DebugPanel.test.tsx; rows G)
+- ✓ AC-12 403 screen (ErrorBanner tests; row X-01)
+- ✓ AC-13 error banner, skeletons, spinner (rows X; frames erro, timeout, carregando)
+- ✓ AC-14 raw codes (labels tests; raw-code scan clean)
+- ✓ AC-15 deliberate differences (tokens tests; global checks; allow-list reasons)
+- ✓ AC-16 regression and scope (build passes; scope and no-dependency checks; no third-party request)
