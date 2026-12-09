@@ -9,7 +9,7 @@
    "x": 0,
    "y": -65.75,
    "width": 1024,
-   "height": 1659.03,
+   "height": 1568.78,
    "gapNext": null,
    "cs": {
     "fontSize": 15,
@@ -63,7 +63,7 @@
     "animationDuration": "0s",
     "animationTimingFunction": "ease",
     "_w": 1024,
-    "_h": 1659.03
+    "_h": 1568.78
    }
   },
   "F-02": {
@@ -72,7 +72,7 @@
    "x": 0,
    "y": 0,
    "width": 1024,
-   "height": 1513.28,
+   "height": 1423.03,
    "gapNext": null,
    "cs": {
     "fontSize": 15,
@@ -126,7 +126,7 @@
     "animationDuration": "0s",
     "animationTimingFunction": "ease",
     "_w": 1024,
-    "_h": 1513.28
+    "_h": 1423.03
    }
   },
   "F-03": {
@@ -135,7 +135,7 @@
    "x": 40,
    "y": 250.23,
    "width": 944,
-   "height": 1074.86,
+   "height": 1061.95,
    "gapNext": null,
    "cs": {
     "fontSize": 15,
@@ -192,7 +192,7 @@
     "animationDuration": "0s",
     "animationTimingFunction": "ease",
     "_w": 944,
-    "_h": 1074.86
+    "_h": 1061.95
    }
   },
   "F-04a": {
@@ -516,7 +516,7 @@
    "x": 40,
    "y": 1148.91,
    "width": 944,
-   "height": 176.19,
+   "height": 163.28,
    "gapNext": null,
    "cs": {
     "fontSize": 15,
@@ -570,7 +570,7 @@
     "animationDuration": "0s",
     "animationTimingFunction": "ease",
     "_w": 944,
-    "_h": 176.19
+    "_h": 163.28
    }
   },
   "F-06a": {
@@ -1267,7 +1267,7 @@
    }
   }
  },
- "text": "Valores fictícios, não são ofertas\nAutenticação simulada (POC): não é login real\nCopiloto de renegociação\nManager\nWorkspace\nAPI disponível · Base de conhecimento pronta\nGerente\nCliente\nAS\nNova conversa\nConversa\nNenhuma mensagem ainda. Escreva a primeira mensagem do cliente abaixo.\nMensagem\n0/4000\nEnviar\nRevisão humana\nDecisão do gerente: a IA não decide. Nada é contratado.\nNenhum\nA escolha de cenário aparece quando a simulação for bem-sucedida.\nObservação\n0/500\nRegistrar decisão do gerente\nDecisões registradas\nNenhuma decisão registrada.\nProntidão\nA prontidão aparece depois da primeira mensagem.\nContexto e evidências\nSem evidências ainda.\nTópicos de investigação\nNenhum tópico no momento.\nCenários de simulação\nValores fictícios, não são ofertas\nOs cenários aparecem quando o caso estiver pronto.\nDepuração\nDepuração\nA depuração está desligada.",
+ "text": "Valores fictícios, não são ofertas\nAutenticação simulada (POC): não é login real\nCopiloto de renegociação\nManager\nWorkspace\nAPI disponível · Base de conhecimento pronta\nGerente\nCliente\nAS\nNova conversa\nConversa\nNenhuma mensagem ainda. Escreva a primeira mensagem do cliente abaixo.\nMensagem\n0/4000\nEnviar\nRevisão humana\nDecisão do gerente: a IA não decide. Nada é contratado.\nNenhum\nA escolha de cenário aparece quando a simulação for bem-sucedida.\nObservação\n0/500\nRegistrar decisão do gerente\nDecisões registradas\nNenhuma decisão registrada.\nProntidão\nA prontidão aparece depois da primeira mensagem.\nContexto e evidências\nSem evidências ainda.\nTópicos de investigação\nNenhum tópico no momento.\nCenários de simulação\nOs cenários aparecem quando o caso estiver pronto.\nValores fictícios, não são ofertas",
  "orangeText": [],
  "docW": 1024,
  "winW": 1024,

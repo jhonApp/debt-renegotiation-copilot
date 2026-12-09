@@ -1,12 +1,13 @@
 import { useState } from "react";
 import type { DebugEvent } from "../api/types";
-import { DEBUG_DISABLED, copy } from "../copy/pt-BR";
+import { DEBUG_DISABLED, DISCLAIMER, copy } from "../copy/pt-BR";
 import { useDebugRun } from "../hooks/useDebugRun";
 import { formatDuration } from "../lib/time";
 import { costOf, timelineLayout, tokensOf } from "../lib/visuals";
 import { latestRun } from "../state/reducer";
 import { useSession } from "../state/SessionContext";
 import { Panel } from "./Panel";
+import { Icon } from "./ui/Icon";
 import { TimelineBar } from "./ui/TimelineBars";
 
 type Tab = "timeline" | "runs" | "metrics";
@@ -54,24 +55,38 @@ export function DebugPanel() {
   const slowest = slowestIndex(events);
   const layout = timelineLayout(events);
 
+  const run = view.run;
   return (
-    <Panel id="debug" title={copy.debug.title}>
-      <label className="toggle">
-        <input
-          type="checkbox"
-          checked={state.debug}
-          onChange={(e) => actions.setDebug(e.target.checked)}
-        />{" "}
-        {copy.debug.toggle}
-      </label>
-      {!state.debug && <p className="empty">{copy.debug.off}</p>}
+    <Panel id="debug" title={copy.debug.title} className="debug-footer" hideTitle>
+      <div className="debug-top">
+        <label className="debug-toggle">
+          <input
+            type="checkbox"
+            aria-label={copy.debug.toggle}
+            checked={state.debug}
+            onChange={(e) => actions.setDebug(e.target.checked)}
+          />
+          <span className="debug-arrow" aria-hidden="true">
+            <Icon name={state.debug ? "chevron-down" : "chevron-right"} size={14} />
+          </span>
+          <span aria-hidden="true">{copy.debug.toggle}</span>
+          <span className="debug-state" aria-hidden="true">
+            {state.debug ? copy.debug.stateOn : copy.debug.stateOff}
+          </span>
+        </label>
+        <span className="debug-disclaimer">
+          <Icon name="info" size={16} />
+          {DISCLAIMER}
+        </span>
+      </div>
+      {!state.debug && <p className="sr-only">{copy.debug.off}</p>}
       {state.debug && view.disabled && (
         <p className="notice" role="status">
           {DEBUG_DISABLED}
         </p>
       )}
       {state.debug && !view.disabled && (
-        <>
+        <div className="debug-body">
           <div className="tabs" role="tablist" aria-label="Seções da depuração">
             {(["timeline", "runs", "metrics"] as Tab[]).map((t) => (
               <button
@@ -87,51 +102,48 @@ export function DebugPanel() {
           </div>
           {view.loading && <p>{copy.debug.loading}</p>}
           {view.error && <p role="status">{view.error}</p>}
-          {!view.loading && !view.error && !view.run && <p className="empty">{copy.debug.empty}</p>}
-          {tab === "timeline" && view.run && (
-            <table className="debug-table" data-testid="timeline">
-              <thead>
-                <tr>
-                  <th>{copy.debug.columns.step}</th>
-                  <th>{copy.debug.columns.event}</th>
-                  <th>{copy.debug.columns.status}</th>
-                  <th>{copy.debug.columns.bar}</th>
-                  <th>{copy.debug.columns.duration}</th>
-                  <th>{copy.debug.columns.tokens}</th>
-                  <th>{copy.debug.columns.cost}</th>
-                  <th>{copy.debug.columns.error}</th>
-                  <th>Dados</th>
-                </tr>
-              </thead>
-              <tbody>
-                {events.map((e, i) => (
-                  <tr
-                    key={i}
-                    className={`status-${e.status}${i === slowest ? " slowest" : ""}`}
-                    data-testid="event-row"
-                  >
-                    <td>{e.step}</td>
-                    <td>{e.event}</td>
-                    <td>
-                      {e.status}
-                      {e.status === "error" && " (erro)"}
-                      {e.status === "retry" && " (nova tentativa)"}
-                    </td>
-                    <td className="tl-cell">
-                      <TimelineBar event={e.event} offsetPct={layout[i].offsetPct} widthPct={layout[i].widthPct} />
-                    </td>
-                    <td>
-                      {formatDuration(e.duration_ms)}
-                      {i === slowest && <span> · {copy.debug.slowest}</span>}
-                    </td>
-                    <td>{tokensOf(e.data) ?? "-"}</td>
-                    <td>{costOf(e.data) ?? "-"}</td>
-                    <td>{e.error_code ?? ""}</td>
-                    <td>{dataText(e.data)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          {!view.loading && !view.error && !run && <p className="empty">{copy.debug.empty}</p>}
+          {tab === "timeline" && run && (
+            <div className="debug-timeline" data-testid="timeline">
+              <div className="debug-head">
+                <span>{copy.debug.columns.event}</span>
+                <span>{copy.debug.timeline}</span>
+                <span className="num">{copy.debug.columns.duration}</span>
+                <span className="num">{copy.debug.columns.tokens}</span>
+                <span className="num">{copy.debug.columns.cost}</span>
+              </div>
+              {events.map((e, i) => (
+                <div
+                  key={i}
+                  className={`debug-row status-${e.status}${i === slowest ? " slowest" : ""}`}
+                  data-testid="event-row"
+                >
+                  <span className="debug-name">{e.event}</span>
+                  <TimelineBar event={e.event} offsetPct={layout[i].offsetPct} widthPct={layout[i].widthPct} />
+                  <span className="num dur">
+                    {formatDuration(e.duration_ms)}
+                    {i === slowest && <span className="slowest-tag"> · {copy.debug.slowest}</span>}
+                  </span>
+                  <span className="num">{tokensOf(e.data) ?? "-"}</span>
+                  <span className="num">{costOf(e.data) ?? "-"}</span>
+                  <span className="debug-detail">
+                    {[
+                      e.step,
+                      e.status === "error" ? `${e.status} (erro)` : e.status === "retry" ? `${e.status} (nova tentativa)` : e.status,
+                      e.error_code ?? "",
+                      dataText(e.data),
+                    ]
+                      .filter((part) => part !== "")
+                      .join(" · ")}
+                  </span>
+                </div>
+              ))}
+              {traceId && (
+                <div className="debug-summary">
+                  {copy.debug.traceLabel} {traceId} · {copy.debug.legend}
+                </div>
+              )}
+            </div>
           )}
           {tab === "runs" && view.runs && (
             <table className="debug-table" data-testid="runs">
@@ -169,7 +181,7 @@ export function DebugPanel() {
               ))}
             </dl>
           )}
-        </>
+        </div>
       )}
     </Panel>
   );

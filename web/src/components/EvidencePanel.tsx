@@ -4,6 +4,7 @@ import { conflictSourceLabel, sourceLabel } from "../lib/labels";
 import { latestRun } from "../state/reducer";
 import { useSession } from "../state/SessionContext";
 import { Panel } from "./Panel";
+import { EvidenceSkeleton } from "./ui/Skeletons";
 import { Icon } from "./ui/Icon";
 
 /** Facts, hypotheses and conflicts are three kinds with different labels and shapes. */
@@ -16,7 +17,7 @@ export function EvidencePanel() {
     (evidence.facts.length === 0 && evidence.hypotheses.length === 0 && evidence.conflicts.length === 0);
 
   return (
-    <Panel id="evidence" title={copy.evidence.title} busy={state.pending}>
+    <Panel id="evidence" title={copy.evidence.title} busy={state.pending} skeleton={<EvidenceSkeleton />}>
       {empty ? (
         <p className="empty idle">{copy.evidence.empty}</p>
       ) : (

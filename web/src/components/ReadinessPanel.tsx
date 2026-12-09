@@ -5,6 +5,7 @@ import { blockerTitle, ruleName, ruleResultLabel } from "../lib/labels";
 import { latestRun } from "../state/reducer";
 import { useSession } from "../state/SessionContext";
 import { Panel } from "./Panel";
+import { ReadinessSkeleton } from "./ui/Skeletons";
 import { Icon, type IconName } from "./ui/Icon";
 import { RuleDonut } from "./ui/RuleDonut";
 import { StatusChip } from "./ui/StatusChip";
@@ -31,7 +32,7 @@ export function ReadinessPanel() {
     (decision.readiness.status === "UNSUPPORTED" || decision.errors.some((e) => e.code === "HUMAN_REFERRAL"));
 
   return (
-    <Panel id="readiness" title={copy.readiness.title} busy={state.pending}>
+    <Panel id="readiness" title={copy.readiness.title} busy={state.pending} skeleton={<ReadinessSkeleton />}>
       {!decision ? (
         <p className="empty idle">{copy.readiness.empty}</p>
       ) : (

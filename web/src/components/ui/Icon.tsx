@@ -13,7 +13,8 @@ export type IconName =
   | "forbidden"
   | "chevron-down"
   | "chevron-right"
-  | "warning";
+  | "warning"
+  | "refresh";
 
 export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   const common = { width: size, height: size, viewBox: "0 0 24 24", "aria-hidden": true, focusable: false } as const;
@@ -101,6 +102,13 @@ export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
           <path d="M12 3.5 21.5 20h-19Z" />
           <path d="M12 10v4.5" />
           <circle cx="12" cy="17.2" r="0.6" fill="currentColor" />
+        </svg>
+      );
+    case "refresh":
+      return (
+        <svg {...common} className="icon" {...stroke}>
+          <path d="M20 12a8 8 0 1 1-2.6-5.9" />
+          <path d="M20 4v5h-5" />
         </svg>
       );
     case "bang":

@@ -14,3 +14,9 @@ Notes on the method:
 - The prototype runtime rewrites inline styles with a space after `:` and `;`, so the prototype selectors in the map use that form.
 - Raw-code scan: text of every visible element of the product, grouped per element (React splits `(PASS)` into several text nodes); the debug footer is excluded because debug rows show real event data as text (A-12).
 - Shots in `shots/` are the raw full-page captures; they are not committed. The side-by-side images are (prototype left, product right).
+
+## Final run (phase 4)
+
+- Report: `report.md` / `report.json`: 2265 pass, 72 allowed, 0 fail, 0 global fail. Allow-list entry A-07 was not needed (no glyph box is compared).
+- Map adjustments made while fixing, all of selection and never of tolerance: D-02c (prototype nested span, nth 1), D-06d (the prototype blocks R2 in its own sample data; the product row selects its `.rule-BLOCK` disc), E-04c (compares the pill shape only: the prototype sample shows an unconfirmed fact where the API fixture has only confirmed ones, so the colour is a data difference, A-04), S-04a (prototype "Parcela mensal" label selector).
+- Side-by-side images: `side-by-side/*.png` (prototype left, product right), all 12 frames at 1440 and 1024.

@@ -152,6 +152,8 @@ export const copy = {
     empty: "Os cenários aparecem quando o caso estiver pronto.",
     term: "Prazo",
     installment: "Parcela",
+    monthlyInstallment: "Parcela mensal",
+    capacity: "capacidade",
     charges: "Encargos",
     total: "Total",
     months: (n: number) => `${n} meses`,
@@ -184,6 +186,11 @@ export const copy = {
     metrics: "Métricas",
     empty: "Sem execução para mostrar.",
     off: "A depuração está desligada.",
+    stateOn: "ligada",
+    stateOff: "desligada",
+    traceLabel: "Rastreio",
+    legend: "laranja = chamada ao modelo, grafite = ferramenta",
+    timelineColumn: "Linha do tempo",
     slowest: "mais lento",
     loading: "Carregando...",
     columns: {
@@ -199,6 +206,9 @@ export const copy = {
   },
   error: {
     traceId: "Código de rastreio",
+    traceShort: "id de rastreio",
+    nothingRecorded: "Nenhuma decisão foi registrada por este erro.",
+    accessText: "Nenhum dado do cliente foi carregado. Escolha outro cliente ou fale com o administrador.",
     apiUrl: "API configurada",
   },
 };

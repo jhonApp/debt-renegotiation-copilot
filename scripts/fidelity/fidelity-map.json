@@ -2998,7 +2998,7 @@
     "ready"
    ],
    "p": {
-    "css": "article span",
+    "css": "article > div:nth-child(2) > span",
     "text": "^Parcela mensal$",
     "nth": 0
    },

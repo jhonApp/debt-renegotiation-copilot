@@ -1,7 +1,7 @@
 import { ConversationPanel } from "./components/ConversationPanel";
 import { DisclaimerBanner } from "./components/DisclaimerBanner";
 import { DebugPanel } from "./components/DebugPanel";
-import { ErrorBanner } from "./components/ErrorBanner";
+import { AccessDenied, ErrorBanner } from "./components/ErrorBanner";
 import { EvidencePanel } from "./components/EvidencePanel";
 import { Header } from "./components/Header";
 import { HumanReviewPanel } from "./components/HumanReviewPanel";
@@ -9,7 +9,7 @@ import { ReadinessPanel } from "./components/ReadinessPanel";
 import { ScenariosPanel } from "./components/ScenariosPanel";
 import { TopicsPanel } from "./components/TopicsPanel";
 import { copy } from "./copy/pt-BR";
-import { errorCopy } from "./api/errors";
+import { errorCopy, isAccessDenied } from "./api/errors";
 import { latestRun } from "./state/reducer";
 import { useSession } from "./state/SessionContext";
 
@@ -35,6 +35,8 @@ function LiveRegion() {
 }
 
 export default function App() {
+  const { state } = useSession();
+  const denied = state.error !== null && isAccessDenied(state.error.error);
   return (
     <div className="app">
       <DisclaimerBanner />
@@ -43,6 +45,9 @@ export default function App() {
         <LiveRegion />
         <ErrorBanner />
         <main>
+          {denied && state.error ? (
+            <AccessDenied error={state.error.error} />
+          ) : (
           <div className="layout">
             <div className="col-left">
               <ConversationPanel />
@@ -59,6 +64,7 @@ export default function App() {
               <ScenariosPanel />
             </div>
           </div>
+          )}
         </main>
         <div className="footer">
           <DebugPanel />

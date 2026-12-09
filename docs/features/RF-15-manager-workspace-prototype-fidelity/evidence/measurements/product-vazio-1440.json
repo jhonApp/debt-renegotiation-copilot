@@ -9,7 +9,7 @@
    "x": 0,
    "y": -65.75,
    "width": 1440,
-   "height": 1348.41,
+   "height": 1271.06,
    "gapNext": null,
    "cs": {
     "fontSize": 15,
@@ -63,7 +63,7 @@
     "animationDuration": "0s",
     "animationTimingFunction": "ease",
     "_w": 1440,
-    "_h": 1348.41
+    "_h": 1271.06
    }
   },
   "F-02": {
@@ -72,7 +72,7 @@
    "x": 0,
    "y": 0,
    "width": 1440,
-   "height": 1202.66,
+   "height": 1125.31,
    "gapNext": null,
    "cs": {
     "fontSize": 15,
@@ -126,7 +126,7 @@
     "animationDuration": "0s",
     "animationTimingFunction": "ease",
     "_w": 1440,
-    "_h": 1202.66
+    "_h": 1125.31
    }
   },
   "F-03": {
@@ -517,7 +517,7 @@
    "x": 1000,
    "y": 162.3,
    "width": 400,
-   "height": 198.69,
+   "height": 185.78,
    "gapNext": null,
    "cs": {
     "fontSize": 15,
@@ -571,7 +571,7 @@
     "animationDuration": "0s",
     "animationTimingFunction": "ease",
     "_w": 400,
-    "_h": 198.69
+    "_h": 185.78
    }
   },
   "F-06a": {
@@ -1268,7 +1268,7 @@
    }
   }
  },
- "text": "Valores fictícios, não são ofertas\nAutenticação simulada (POC): não é login real\nCopiloto de renegociação\nManager\nWorkspace\nAPI disponível · Base de conhecimento pronta\nGerente\nCliente\nAS\nNova conversa\nConversa\nNenhuma mensagem ainda. Escreva a primeira mensagem do cliente abaixo.\nMensagem\n0/4000\nEnviar\nRevisão humana\nDecisão do gerente: a IA não decide. Nada é contratado.\nNenhum\nA escolha de cenário aparece quando a simulação for bem-sucedida.\nObservação\n0/500\nRegistrar decisão do gerente\nDecisões registradas\nNenhuma decisão registrada.\nProntidão\nA prontidão aparece depois da primeira mensagem.\nContexto e evidências\nSem evidências ainda.\nTópicos de investigação\nNenhum tópico no momento.\nCenários de simulação\nValores fictícios, não são ofertas\nOs cenários aparecem quando o caso estiver pronto.\nDepuração\nDepuração\nA depuração está desligada.",
+ "text": "Valores fictícios, não são ofertas\nAutenticação simulada (POC): não é login real\nCopiloto de renegociação\nManager\nWorkspace\nAPI disponível · Base de conhecimento pronta\nGerente\nCliente\nAS\nNova conversa\nConversa\nNenhuma mensagem ainda. Escreva a primeira mensagem do cliente abaixo.\nMensagem\n0/4000\nEnviar\nRevisão humana\nDecisão do gerente: a IA não decide. Nada é contratado.\nNenhum\nA escolha de cenário aparece quando a simulação for bem-sucedida.\nObservação\n0/500\nRegistrar decisão do gerente\nDecisões registradas\nNenhuma decisão registrada.\nProntidão\nA prontidão aparece depois da primeira mensagem.\nContexto e evidências\nSem evidências ainda.\nTópicos de investigação\nNenhum tópico no momento.\nCenários de simulação\nOs cenários aparecem quando o caso estiver pronto.\nValores fictícios, não são ofertas",
  "orangeText": [],
  "docW": 1440,
  "winW": 1440,
