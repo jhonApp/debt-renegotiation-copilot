@@ -1,5 +1,43 @@
 # Evaluation: RF-10 Observability adapters
 
+## Cycle 3 of 4: needs human
+Date: 2026-12-09
+Commit evaluated: 00a2ecd, branch feat/RF-10-observability-adapters, base e616769 (main)
+Judging: model-assisted (medium complexity, a live check, fired gates)
+Overrides: none. No live check was run by this session and no key or .env.local was read. `tests/foundation/test_stack_smoke.py` and any compose command were NOT run, as instructed.
+
+### Deterministic checks
+| Check | Result | Evidence |
+|---|---|---|
+| Full suite (lint, typecheck, tests) | pass, with one soft-fail | ruff clean; mypy --strict app evals: 78 files, no issues; `api/tests` 541 passed, 4 skipped (live tier) with `MCP_SERVER_URL=http://localhost:8082`; `../tests` minus the stack smoke: 11 passed. Stack smoke not run (soft-fail) |
+| Named tests exist and ran | pass | `tests/observability`: 45 passed, 1 skipped (`test_langfuse_live`, live tier, by design); the other spec-named files ran in the full run. The privacy test stays split in two (cycle 1 note) |
+| Test diff against the base | pass | Only added lines in `api/tests` and `tests`; no new skip or xfail. Since cycle 2 only `test_langfuse_llm.py` changed (floor and `base_url` assertions) |
+| Architecture contracts | pass | No architecture-test config in the diff |
+| Component Overview | pass | All files exist; `langfuse_llm.py` now builds the client with `base_url` |
+| Live evidence | pass | `evidence/live-langfuse.md`: model `deepseek/deepseek-v4.1-flash-1017`, date 2026-12-09, cost US$ 0.00003135 (cap 0.01), 1 call (cap 2), commit 204e8e1, SDK 5.3.0 with `base_url`, US host, shortened output including trace id `tr-live-rf10`, read-back of the generation. Only the evidence file and the approval record changed after 204e8e1, so the code the live run used is the code under test. No key in the file |
+
+### Criteria
+- ✓ AC-1 to AC-10: all mapped tests ran green at 00a2ecd. AC-4 live half now covers the changed code path (`langfuse>=5,<6`, `base_url`) and includes the trace id (cycle 2 finding 3 closed)
+
+### Gates
+- security: fired; hash recomputed against e616769 = 13fd04b93fcc1df64e8eb8276d3a936e5bacfd4ef7421ea1bc860eccee7a25c3, equals the approval record (run 5); approved.
+- dependencies: fired; 05fe06c3e74e34bedc88ea2c39e30a2590533d6029a44129d40f353e2be02f1a equals the record; approved.
+- adr: fired; 5eb2c95feb7df4c55a783036ca4ec15dbb7fcf8aaba0859d5da9ba0cd0671c57 equals the record; approved by rule `adr-added`.
+- schema, architecture-contract: not fired.
+
+### Findings
+- Cycle 2 findings 1 (region and silent degradation documented in `docs/observability.md` and ADR-015) and 2 (pin `>=5,<6`, `base_url`) are resolved in the diff; tests check the floor.
+- No new findings. Carried minor notes from cycle 1 (shutdown bound per step, `run` span name) are unchanged.
+
+### Soft-fails
+- `tests/foundation/test_stack_smoke.py` (2 tests) not run (it recreates the shared compose project). It passed in cycle 1 on a2bbf27. The caller's prompt says the owner accepted this as a soft-fail, but that is a relayed statement, not owner input to this run, and the skill's rule is that a skipped check blocks `success`. Left open.
+
+### What I did not verify
+- The live call (judged from the evidence file; the read-back was not repeated), real OTLP/HTTP export, the flush bound against a slow backend.
+
+### Decision for the owner
+Everything else holds (10 of 10 criteria, live accepted, gates match). To reach `success`: state in your own words that the stack-smoke soft-fail is accepted (or run the smoke once), then re-run verify-feature (cycle 4, the last).
+
 ## Cycle 2 of 4: needs human
 Date: 2026-12-08
 Commit evaluated: 03f6162, branch feat/RF-10-observability-adapters, base e616769 (origin/main)
