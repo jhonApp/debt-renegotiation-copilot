@@ -15,7 +15,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-08 | Decision Worker | 2 | RF-03, RF-04, RF-05 | yes | 3/3 | 12/12 | n/a | success | 2026-12-07 d825ebb |
 | RF-09 | API + workflow | 3 | RF-07, RF-08 | yes | 4/4 | 19/19 | passed | success | 2026-12-08 ec9e6d2 |
 | RF-10 | Observability adapters (optional) | 5 | RF-05, RF-07 | yes | 3/3 | 10/10 | passed | success | 2026-12-09 2898064 |
-| RF-11 | Manager Workspace | 4 | RF-09 | yes | 4/4 | 19/19 | passed | needs human | 2026-12-09 cf7335e |
+| RF-11 | Manager Workspace | 4 | RF-09 | yes | 4/4 | 19/19 | passed | success | 2026-12-09 cf7335e |
 | RF-12 | Evals | 4 | RF-06, RF-07 | yes | 4/4 | 13/13 | passed | success | 2026-12-08 aa04f0b |
 
 ## Criteria
@@ -182,7 +182,7 @@ Last run: 2026-12-09, commit cf7335e (verify-feature, cycle 4 of 4; code under t
 - ✓ AC-17 seven scenarios through the real stack in the browser (V3 to V9, V12; real MCP, Postgres and RAG, fake model)
 - ✓ AC-18 accessibility basics (App.test, ConversationPanel.test, browser V13)
 - ✓ AC-19 live check LV-1 (run 2 on 1658495, same code as HEAD: L1 to L5 pass, 0 console errors, cost about US$0.005; an 18 s run completed under the 60 s timeout; a first send above 15 s was not observed)
-Open for the owner: stack smoke not run by the verifier (shared compose project): accept the green PR `stack` CI check in your own words to set `success`, or have it run on a clean environment. Cycle limit reached (4 of 4). Details: docs/features/RF-11-manager-workspace/evaluation.md
+Open for the owner: stack smoke not run by the verifier (shared compose project): accept the green PR `stack` CI check in your own words to set `success`, or have it run on a clean environment. Cycle limit reached (4 of 4). Details: docs/features/RF-11-manager-workspace/evaluation.md Closed 2026-12-09 by the owner (typed in chat: "marque o RF-11 como success com base no CI"): the stack smoke, updated to the SPA shell in 8576fa0, ran green in the PR #31 `stack` CI check (3m18s) together with CodeQL and the other checks, so the soft-fail is resolved.
 
 ### RF-12. Evals
 Last run: 2026-12-08, commit aa04f0b (verify-feature, cycle 2)
