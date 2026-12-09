@@ -15,7 +15,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-08 | Decision Worker | 2 | RF-03, RF-04, RF-05 | yes | 3/3 | 12/12 | n/a | success | 2026-12-07 d825ebb |
 | RF-09 | API + workflow | 3 | RF-07, RF-08 | yes | 4/4 | 19/19 | passed | success | 2026-12-08 ec9e6d2 |
 | RF-10 | Observability adapters (optional) | 5 | RF-05, RF-07 | yes | 3/3 | 10/10 | passed | success | 2026-12-09 2898064 |
-| RF-11 | Manager Workspace | 4 | RF-09 | yes | 4/4 | 18/19 | pending | not verified against a real provider | 2026-12-09 349c494 |
+| RF-11 | Manager Workspace | 4 | RF-09 | yes | 4/4 | 19/19 | passed | needs human | 2026-12-09 cf7335e |
 | RF-12 | Evals | 4 | RF-06, RF-07 | yes | 4/4 | 13/13 | passed | success | 2026-12-08 aa04f0b |
 
 ## Criteria
@@ -162,7 +162,7 @@ Last run: 2026-12-08, commit ec9e6d2 (verify-feature, cycle 3)
 Open for the owner: RF-07 spec documents 800 tokens and ctx-analyzer-v1 (code now 1600, v2); RF-12 baseline predates the new prompt. Security and dependencies gates approved, hashes match. Details: docs/features/RF-09-api-workflow/evaluation.md
 
 ### RF-11. Manager Workspace
-Last run: 2026-12-09, commit 349c494 (verify-feature, cycle 3; browser V1-V13 re-run on an own stack, all ok)
+Last run: 2026-12-09, commit cf7335e (verify-feature, cycle 4 of 4; code under test 04d8f64; browser V1-V13 from cycle 3 on identical code)
 - ✓ AC-1 disclaimer in every state and inside the scenarios panel (DisclaimerBanner.test, ScenariosPanel.test, browser V1, V3, V5, V9)
 - ✓ AC-2 simulated authentication, free id validated (Header.test, client.test, browser V2)
 - ✓ AC-3 conversation, counter, loading, new conversation (ConversationPanel.test, reducer.test, browser V3)
@@ -181,8 +181,8 @@ Last run: 2026-12-09, commit 349c494 (verify-feature, cycle 3; browser V1-V13 re
 - ✓ AC-16 health line (useHealth.test, Header.test, browser V1 and API stopped)
 - ✓ AC-17 seven scenarios through the real stack in the browser (V3 to V9, V12; real MCP, Postgres and RAG, fake model)
 - ✓ AC-18 accessibility basics (App.test, ConversationPanel.test, browser V13)
-- — AC-19 live check LV-1 (evidence on fa197fd: passed after one retry, L5 console error not met; the 60 s timeout fix of 04d8f64 is covered only by the unit test; evidence stale for HEAD)
-Open for the owner: AC-19 either a second LV-1 run on the current commit (cap US$0.30) or your own acceptance of the existing evidence; stack smoke to run on a clean environment (PR `stack` CI check); spec AC-9 row still says 15 s; the cycle 2 partial smoke run recreated the shared api and web containers (cycle 2 finding 1). Details: docs/features/RF-11-manager-workspace/evaluation.md
+- ✓ AC-19 live check LV-1 (run 2 on 1658495, same code as HEAD: L1 to L5 pass, 0 console errors, cost about US$0.005; an 18 s run completed under the 60 s timeout; a first send above 15 s was not observed)
+Open for the owner: stack smoke not run by the verifier (shared compose project): accept the green PR `stack` CI check in your own words to set `success`, or have it run on a clean environment. Cycle limit reached (4 of 4). Details: docs/features/RF-11-manager-workspace/evaluation.md
 
 ### RF-12. Evals
 Last run: 2026-12-08, commit aa04f0b (verify-feature, cycle 2)

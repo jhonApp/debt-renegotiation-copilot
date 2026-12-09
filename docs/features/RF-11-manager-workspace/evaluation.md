@@ -1,5 +1,60 @@
 # Evaluation: RF-11 Manager Workspace
 
+## Cycle 4 of 4: needs human
+Date: 2026-12-09
+Commit evaluated: cf7335e (code under test = 04d8f64; everything after it is docs and evidence, checked with `git diff --name-only 04d8f64..HEAD`: no non-docs file), branch feat/RF-11-manager-workspace, base 3dd3dc2 (equals origin/main)
+Judging: model-assisted (fired gates, live evidence)
+Overrides: none. Dispatch constraints applied: no live check run, no `test_stack_smoke.py`, no compose up/down/build on the shared project, key never read or printed.
+
+### Deterministic checks
+| Check | Result | Evidence |
+|---|---|---|
+| Web unit tests | pass | `npm test`: 22 files, 86 tests passed. `npx tsc --noEmit` clean. `npm run build` OK. No web lint script exists |
+| Lint and types (api) | pass | `ruff check app tests evals` clean; `mypy --strict app evals`: no issues in 78 files |
+| `pytest tests` (api) | pass | 557 passed, 4 skipped (live tier), worktree `.venv`, own stack (see below). A first run against the shared MCP 8082 without a worktree `.env.local` gave 490 passed and 67 errors (".env.local not found"); an environment gap fixed by the own stack, not a code result |
+| Foundation tests except smoke | pass | `tests/foundation/test_db_schema.py` and `test_repo_hygiene.py` by explicit file name: 12 passed (DB tests ran, not skipped) |
+| `test_stack_smoke.py` | soft-fail, not run | Shared compose project; the PR `stack` CI check runs it on a clean environment |
+| Named tests exist and ran | pass | All inside the passing suites. The spec AC-9 row now names the 60 s test (fixed in 1658495); `client.test.ts` has `times out after 60 seconds` |
+| Test diff against the base | pass | No test file changed since cycle 3 (only docs commits) |
+| Architecture contracts | pass | No architecture-test configuration in the diff |
+| Component Overview | pass | Unchanged |
+| Live evidence | accepted | `evidence/live-lv1-run2.md`: model, date, cost, commit 1658495, output present. The later commit cf7335e is docs only and 1658495 has the same code as 04d8f64, so it is not stale |
+
+### Application run
+Browser V1 to V13 passed in cycle 3 on the same code (04d8f64); not re-run, as allowed. For the suites I used my own stack: database `agente_itau_claude_rf11_verify4` (created in the running shared Postgres, dropped afterwards), own MCP container (8095, removed), a temporary worktree `.env.local` copied from the main checkout and deleted afterwards (no key printed). The shared containers were not touched (same uptimes; no `docker compose up/down/build`; `db/migrate.sh` uses `docker compose exec` only).
+
+### Gates
+Base 3dd3dc2. Recomputed `git diff 3dd3dc2..HEAD -- <paths> | sha256sum` and compared with the approval record run 6 (code 04d8f64):
+- security: fired; a15e205240bf07383bac55c65c2e442721adf138a06a79849a9420654878cd67 equals the record; approved by the owner per the record (2026-12-09).
+- dependencies: fired; 1df8dd73b0ef219085a224c54e177ba2ecb178aebac54a8a2c78e32761a91421 equals the record; approved by the owner (2026-12-08).
+- adr: fired; 72b60a0ff2539e6dd3f8ab34e72e92c883fa2e49de9a28829d147d9a3e974997 equals the record; approved by rule `adr-added`.
+- schema, architecture-contract: not fired (no migration in the diff). The diff of the gate paths is unchanged since run 6.
+
+### Criteria
+- ✓ AC-1 to AC-18: mapped tests re-ran and passed (web 86, api 557); browser evidence from cycle 3 (V1 to V13) on identical code.
+- ✓ AC-19 live check LV-1, judged from `live-lv1.md` plus `live-lv1-run2.md`:
+  - Proven (run 2, real model `deepseek/deepseek-v4.1-flash-1017`, commit 1658495 with the same code as HEAD, cost about US$0.005, cap US$0.30): L1 health line without "Modelo de linguagem não configurado" and no CORS error; L2 first send READY with facts, scenarios A and B and the disclaimer, no retry; L3 two `llm.call` events with tokens and `cost_usd`; L4 follow-up rendered a second READY run, summed cost far below the cap; L5 0 console errors across all sends. This is what AC-19 and script L1 to L5 ask for.
+  - Proven about the fix: a real run of 18.0 s (a follow-up message) completed in the UI at the first attempt, with no timeout state and 0 console errors; the old 15 s limit would have aborted it.
+  - Not proven: a first send above 15 s was not observed in run 2 (first send 13 to 14 s; four fresh first sends 6 to 12 s). Run 1 (fa197fd, 15 s limit) hit the timeout on a 17.7 s first send and its L5 failed; the fix is shown on a follow-up of the same kind, not on a first send. This does not leave AC-19 unmet: the criterion is the happy path, the rendering and the cost, and L1 to L5 pass on the code now at HEAD.
+
+### Findings
+1. No failure. AC-19 is judged pass on run 2; the remaining gap (first send above 15 s) is a limit of the evidence, listed below.
+2. Cycle 3 finding 2 (spec AC-9 row said 15 s) is fixed in 1658495.
+3. The stack smoke is the only open item, and the dispatch forbids running it here.
+
+### Soft-fails
+- `test_stack_smoke.py` not run on purpose (shared compose project); the PR `stack` CI check is to run it on a clean environment. A soft-fail blocks `success`.
+- The loading skeleton frame of V3 was not captured in the browser (unit tested).
+
+### What I did not verify
+- A first send above 15 s with the real model; the 60 s limit near its edge.
+- Literal rendering of real hostile model markup in the browser; reload clearing the decision (V10); the full-compose `web` service with the build arg.
+- Cross-browser, mobile, visual regression (out of scope in the spec).
+- Browser V1 to V13 were not re-run this cycle (relying on cycle 3).
+
+### Verdict
+No failure, every criterion passes, every fired gate is approved for the current hashes, live evidence is accepted. The only blocker is the stack smoke, a soft-fail that I cannot run and cannot waive; four cycles are used. Status `needs human`. The owner decides: accept the green PR `stack` CI check (as done for RF-10) and set `success` in his own words, or ask for another route. I did not record any owner acceptance.
+
 ## Cycle 3 of 4: not verified against a real provider
 Date: 2026-12-09
 Commit evaluated: 349c494 (code under test = 04d8f64; 349c494 adds only gate-approval.md), branch feat/RF-11-manager-workspace, base 3dd3dc2 (equals origin/main)
