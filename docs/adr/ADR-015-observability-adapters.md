@@ -23,5 +23,10 @@ ADR-011 made our own observability the default and left OpenTelemetry and Langfu
 - Spans are grouped by trace id and the run root, not by the real call stack.
 - A Langfuse generation is recorded after the call, so its own duration is near zero; the real duration is in the `duration_ms` metadata.
 - The wiring lives in RF-10 (owner decision, 2026-12-08), not in RF-09: `build_deps` calls the factories, `WorkflowRunner.run` sets and resets the trace context, and the app lifespan runs a bounded shutdown hook. RF-09's spec is not edited; this ADR and RF-10's spec record the change.
-- The Langfuse SDK major version is pinned (`>=3,<6`); a new major needs a check of `LangfuseSink`.
+- The Langfuse SDK is pinned `>=5,<6` (the sink needs `start_observation` and `base_url`; older SDKs would fail silently, see below); a new major needs a check of `LangfuseSink`. The SDK sends through OTLP, not the legacy ingestion API.
+
+## Limits
+- **Silent degradation by design.** A wrong `LANGFUSE_HOST` or wrong keys give no signal in the app: the run succeeds and nothing is delivered (the SDK reports to its own logger, not to `observer.export_error`). This follows from "adapters never fail or change a run" and does not reverse ADR-011.
+- **The host must match the project's region:** EU `https://cloud.langfuse.com` (default), US `https://us.cloud.langfuse.com`, HIPAA `https://hipaa.cloud.langfuse.com`.
+- **Delivery is verified outside the app,** in the Langfuse UI or through its REST API (`GET /api/public/v2/observations`; the v3 traces API was removed from Langfuse Cloud). A live check reports the app trace id so the generation can be found.
 - Dashboards, alerts, sampling, retention and Go-side tracing stay out of scope (ADR-011).

@@ -14,7 +14,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-07 | Context Intelligence Worker | 2 | RF-02, RF-05, RF-06 | yes | 4/4 | 16/16 | passed | success | 2026-12-07 6e55358 |
 | RF-08 | Decision Worker | 2 | RF-03, RF-04, RF-05 | yes | 3/3 | 12/12 | n/a | success | 2026-12-07 d825ebb |
 | RF-09 | API + workflow | 3 | RF-07, RF-08 | yes | 4/4 | 19/19 | passed | success | 2026-12-08 ec9e6d2 |
-| RF-10 | Observability adapters (optional) | 5 | RF-05, RF-07 | yes | 3/3 | 10/10 | passed | needs human | 2026-12-08 03f6162 |
+| RF-10 | Observability adapters (optional) | 5 | RF-05, RF-07 | yes | 3/3 | 9/10 | pending | implemented | 2026-12-08 8095fb0 |
 | RF-11 | Manager Workspace | 4 | RF-09 | no | none | none | none | not started | none |
 | RF-12 | Evals | 4 | RF-06, RF-07 | yes | 4/4 | 13/13 | passed | success | 2026-12-08 aa04f0b |
 

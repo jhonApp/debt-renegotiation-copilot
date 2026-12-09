@@ -86,7 +86,7 @@ flowchart LR
 | Wiring | Factories only; RF-09 calls them | RF-10 edits the composition root | RF-10 cannot show end-to-end wiring itself; the hand-off test stands in |
 
 **Assumptions:**
-- (inferred) Python 3.12 and the existing stack; OTel packages `opentelemetry-api`, `opentelemetry-sdk`, `opentelemetry-exporter-otlp-proto-http` and `langfuse` (major version pinned at implementation, `uv.lock` records it). The Langfuse SDK call names are confirmed against the installed version at implementation.
+- (inferred) Python 3.12 and the existing stack; OTel packages `opentelemetry-api`, `opentelemetry-sdk`, `opentelemetry-exporter-otlp-proto-http` and `langfuse` (`langfuse>=5,<6`: the sink uses `start_observation` and `base_url`, which exist from 5.x; `uv.lock` records the exact version). The Langfuse SDK call names are confirmed against the installed version at implementation.
 - (inferred) Flush and shutdown timeout is 5 s; batch export interval is the SDK default.
 - (inferred) Span and generation names: span name = `event`; generation name = `llm.complete`.
 - (inferred) `otel_service_name` defaults to `debt-renegotiation-copilot-api`; `langfuse_host` defaults to `https://cloud.langfuse.com`.
