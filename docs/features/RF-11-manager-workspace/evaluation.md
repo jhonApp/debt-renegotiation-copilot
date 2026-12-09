@@ -1,5 +1,52 @@
 # Evaluation: RF-11 Manager Workspace
 
+## Cycle 2 of 4: not verified against a real provider
+Date: 2026-12-09
+Commit evaluated: e7c1f38 (code under test = 0aaf38c plus the merge of origin/main; later commits are docs only), branch feat/RF-11-manager-workspace, base 3dd3dc2 (equals origin/main)
+Judging: model-assisted (fired gates, live check)
+Overrides: none. Dispatch constraints applied: no live check, no run of `test_stack_smoke.py`, no compose up/down on the shared project, never read `.env.local`.
+
+### Deterministic checks
+| Check | Result | Evidence |
+|---|---|---|
+| Web unit tests | pass | `npm test`: 22 files, 86 tests passed. `npx tsc --noEmit` clean. `npm run build` OK. The project has no web lint script |
+| Lint and types (api) | pass | `ruff check app tests evals` clean; `mypy --strict app evals`: no issues in 78 files (the worktree `.venv` lacked the RF-10 observability packages; `uv sync --frozen` fixed it, no tracked file changed) |
+| `pytest tests` (api) | pass | 557 passed, 4 skipped (live tier), with `MCP_SERVER_URL=http://localhost:8082`. Includes `tests/e2e/test_web_fake_api_guard.py` (new since cycle 1) |
+| `pytest ../tests` (foundation) except smoke | pass | 12 passed (`test_db_schema.py`, `test_repo_hygiene.py`), files listed explicitly |
+| `test_stack_smoke.py` | soft-fail, skipped | Not run on purpose (shared compose project). See Soft-fails and finding 1 |
+| Named tests exist and ran | pass | Same 64 names as cycle 1 plus the guard test; all inside the passing suites |
+| Test diff against the base | pass | Only `tests/foundation/test_repo_hygiene.py` changed among existing tests (+12 lines, nothing removed or loosened); no new skip or xfail |
+| Architecture contracts | pass | No architecture-test configuration in the diff |
+| Component Overview | pass | The spec now names ADR-016 (fixed in 3d6a247); `fake_llm_guard.py` and its test are extra files, no item missing |
+| Live evidence | pending | No `evidence/live-ui.md`; LV-1 not approved for this run, not run |
+
+### Application run
+Not run in this cycle (V1 to V13: blocked). `scripts/web-e2e-up.sh` needs the DB role passwords kept in `.env.local` (migration 005 also does `ALTER ROLE ... PASSWORD` on the cluster-wide roles `mcp_ro` and `app_rw`, which would break the shared stack), and the fake API needs `DATABASE_URL`. Reading `.env.local` is forbidden in this run and no machine environment variable holds them, so no isolated stack could be started. Since the cycle 1 browser run (code 661d466) the UI code changed only by the empty inline favicon in `web/index.html`; the fake-API guard changed the test entry. The cycle 1 browser results (V1 to V13 ok) stay as earlier evidence for the unchanged code. The favicon fix is checked only by reading `web/index.html` (`<link rel="icon" href="data:," />`), not in a browser.
+
+### Gates
+Base 3dd3dc2 (merge-base with origin/main, equal to it). Recomputed `git diff 3dd3dc2..HEAD -- <paths> | sha256sum` and compared with `gate-approval.md` run 4:
+- security: fired; hash fe418ca9bcb74dd248398a363b168751e8e59ed769148eba6f6eab07fc39a2aa equals the record; approved by the owner per the record (2026-12-09).
+- dependencies: fired; 1df8dd73b0ef219085a224c54e177ba2ecb178aebac54a8a2c78e32761a91421 equals the record; approved by the owner (2026-12-08).
+- adr: fired; 72b60a0ff2539e6dd3f8ab34e72e92c883fa2e49de9a28829d147d9a3e974997 equals the record; approved by rule `adr-added` (gate-approver).
+- schema, architecture-contract: not fired.
+
+### Criteria
+- ✓ AC-1 to AC-18: mapped tests re-ran and passed (web 86, api 557). Browser evidence for AC-17 and AC-18 is from cycle 1 (code unchanged except the favicon)
+- — AC-19 live check LV-1: live pending (no evidence file; no owner approval for this run, cap US$0.30)
+
+### Findings
+1. `test_stack_smoke.py` was triggered by mistake. A foundation run with `--deselect ../tests/foundation/test_stack_smoke.py` did not deselect it (wrong path for the rootdir), so its fixture ran `docker compose up -d --build` on the shared project; I killed pytest mid-run. Effect: `debt-renegotiation-copilot-api-1` was recreated (Up, healthy, 8002) and `...-web-1` was left `Created` until I ran `docker start` on it (Up, 5175). MCP and Postgres were untouched. The shared api and web images are now built from this worktree. The constraint was breached; the owner should check the shared stack.
+2. Cycle 1 findings resolved: fake-LLM guard added and tested (an env opt-in, not an access control; accepted with the security approval), favicon 404 removed in code, ADR name fixed in the spec.
+3. The worktree `.venv` was stale after the merge of origin/main (opentelemetry packages); synced with `uv sync --frozen`.
+
+### Soft-fails
+- Browser verification V1 to V13 not re-run (see Application run).
+- `test_stack_smoke.py` not run deliberately; the PR `stack` CI check is to run it on a clean environment. It ran partially by mistake (finding 1) and gave no result.
+- LV-1 live pending.
+
+### Verdict
+No failure and no open gate; live check pending: not verified against a real provider. To reach `success`: the owner approves LV-1 in his own words, and a clean environment runs the stack smoke and the V1 to V13 script.
+
 ## Cycle 1 of 4: not verified against a real provider
 Date: 2026-12-08
 Commit evaluated: 6fe55f0 (code under test = 661d466; the later commit only adds gate-approval.md), branch feat/RF-11-manager-workspace, base e616769 (equals origin/main)
