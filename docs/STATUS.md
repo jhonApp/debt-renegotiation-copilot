@@ -21,6 +21,7 @@ Format: see `~/.claude/skills/spec-writer/status-template.md`.
 | RF-14 | Evals sync to Langfuse (optional) | 5 | RF-10, RF-12 | yes | 3/3 | 7/9 | pending | success | 2026-12-09 ba0c05d |
 | RF-15 | Manager Workspace prototype fidelity | 6 | RF-13 | yes | 0/4 | 0/16 | n/a | spec ready | none |
 | RF-16 | Langfuse step-level tracing (optional) | 6 | RF-09, RF-10 | yes | 0/4 | 0/12 | pending | spec ready | none |
+| RF-17 | Conversational semantic memory (optional) | 6 | RF-05, RF-06, RF-07 | yes | 0/4 | 0/14 | n/a | spec ready | none |
 
 ## Criteria
 
