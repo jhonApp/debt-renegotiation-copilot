@@ -88,10 +88,10 @@ export function HumanReviewPanel() {
         <ul className="decisions">
           {state.decisions.map((d) => (
             <li key={d.id} className="decision-card" data-testid="decision">
-              <b>
+              <strong>
                 <Icon name="check" size={14} />
                 {DECISION_LABEL}
-              </b>
+              </strong>
               <span>{d.scenarioLabel ? copy.review.chosen(d.scenarioLabel) : copy.review.nothing}</span>
               {d.note && <span>{d.note}</span>}
               <span className="decision-time">

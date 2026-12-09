@@ -6,11 +6,11 @@
   "X-02a": {
    "found": true,
    "count": 1,
-   "x": 24,
-   "y": 292.38,
-   "width": 976,
-   "height": 106,
-   "gapNext": 24,
+   "x": 40,
+   "y": 250.23,
+   "width": 944,
+   "height": 114,
+   "gapNext": 48,
    "cs": {
     "fontSize": 15,
     "fontWeight": 400,
@@ -52,7 +52,7 @@
     "columnGap": 24,
     "rowGap": 24,
     "gridTemplateColumns": null,
-    "minWidth": 0,
+    "minWidth": null,
     "maxWidth": null,
     "opacity": 1,
     "resize": "none",
@@ -62,8 +62,8 @@
     "animationName": "none",
     "animationDuration": "0s",
     "animationTimingFunction": "ease",
-    "_w": 976,
-    "_h": 106
+    "_w": 944,
+    "_h": 114
    }
   },
   "X-02b": {
@@ -79,7 +79,7 @@
    "count": 0
   }
  },
- "text": "Valores fictícios, não são ofertas\nAutenticação simulada (POC): não é login real\nCopiloto de renegociação\nManager\nWorkspace\nGerente\nCliente\nAS\nNova conversa\nAPI disponível · Base de conhecimento pronta\nA API demorou demais para responder.\nTentar novamente\nConversa\nVocê:\nQuero diminuir a parcela, consigo pagar 1200 por mes.\nMensagem\n0/4000\nEnviar\nRevisão humana\nDecisão do gerente: a IA não decide. Nada é contratado.\nEscolha um cenário\nA escolha de cenário aparece quando a simulação for bem-sucedida.\nNenhum\nObservação\n0/500\nRegistrar decisão do gerente\nDecisões registradas\nNenhuma decisão registrada.\nProntidão\nA prontidão aparece depois da primeira mensagem.\nContexto e evidências\nSem evidências ainda.\nTópicos de investigação\nNenhum tópico no momento.\nCenários de simulação\nValores fictícios, não são ofertas\nOs cenários aparecem quando o caso estiver pronto.\nDepuração\nDepuração\nA depuração está desligada.",
+ "text": "Valores fictícios, não são ofertas\nAutenticação simulada (POC): não é login real\nCopiloto de renegociação\nManager\nWorkspace\nAPI disponível · Base de conhecimento pronta\nGerente\nCliente\nAS\nNova conversa\nA API demorou demais para responder.\nTentar novamente\nConversa\nGerente · msg-1\nQuero diminuir a parcela, consigo pagar 1200 por mes.\nNão enviada\nMensagem\n0/4000\nEnviar\nRevisão humana\nDecisão do gerente: a IA não decide. Nada é contratado.\nNenhum\nA escolha de cenário aparece quando a simulação for bem-sucedida.\nObservação\n0/500\nRegistrar decisão do gerente\nDecisões registradas\nNenhuma decisão registrada.\nProntidão\nA prontidão aparece depois da primeira mensagem.\nContexto e evidências\nSem evidências ainda.\nTópicos de investigação\nNenhum tópico no momento.\nCenários de simulação\nValores fictícios, não são ofertas\nOs cenários aparecem quando o caso estiver pronto.\nDepuração\nDepuração\nA depuração está desligada.",
  "orangeText": [],
  "docW": 1024,
  "winW": 1024,

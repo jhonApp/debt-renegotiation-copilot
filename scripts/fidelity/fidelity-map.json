@@ -1913,7 +1913,8 @@
     "notready"
    ],
    "p": {
-    "css": "section[aria-label=\"Prontidão\"] div[style*=\"104px\"] span span"
+    "css": "section[aria-label=\"Prontidão\"] div[style*=\"104px\"] span span",
+    "nth": 1
    },
    "w": {
     "css": ".donut-total"
@@ -2123,8 +2124,8 @@
     "nth": 1
    },
    "w": {
-    "css": ".rule-disc",
-    "nth": 1
+    "css": ".rule-BLOCK .rule-disc",
+    "nth": 0
    },
    "props": {
     "width": "fixed",
@@ -2484,7 +2485,7 @@
   {
    "id": "E-04c",
    "group": "E",
-   "name": "unconfirmed pill",
+   "name": "confirmed pill shape (state colour differs by data, see NOTES)",
    "frames": [
     "notready"
    ],
@@ -2497,7 +2498,6 @@
     "nth": 0
    },
    "props": {
-    "backgroundColor": "exact",
     "borderRadius": "radius"
    }
   },

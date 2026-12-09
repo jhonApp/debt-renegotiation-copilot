@@ -1,6 +1,7 @@
 import type { Blocker } from "../api/types";
 import { copy } from "../copy/pt-BR";
 import { fieldLabel } from "../lib/fields";
+import { blockerTitle, ruleName, ruleResultLabel } from "../lib/labels";
 import { latestRun } from "../state/reducer";
 import { useSession } from "../state/SessionContext";
 import { Panel } from "./Panel";
@@ -35,8 +36,13 @@ export function ReadinessPanel() {
         <p className="empty idle">{copy.readiness.empty}</p>
       ) : (
         <>
-          <StatusChip status={decision.readiness.status} />
-          <p className="callout">{copy.readiness.callout[decision.readiness.status] ?? ""}</p>
+          <div className="readiness-top">
+            <RuleDonut rules={decision.readiness.rules} status={decision.readiness.status} />
+            <div className="status-col">
+              <StatusChip status={decision.readiness.status} />
+              <p className="callout">{copy.readiness.callout[decision.readiness.status] ?? ""}</p>
+            </div>
+          </div>
           {referral && (
             <p className="notice" role="status" data-testid="human-referral">
               {copy.readiness.humanReferral}
@@ -45,45 +51,43 @@ export function ReadinessPanel() {
           {!referral && (
             <>
               <h3 className="section-label">{copy.readiness.rules}</h3>
-              <div className="rules-row">
-                <RuleDonut rules={decision.readiness.rules} status={decision.readiness.status} />
-                <ul className="rules">
-                  {decision.readiness.rules.map((rule) => (
-                    <li key={rule.rule_id} className={`rule-pill rule-${rule.result}`}>
-                      <span className="rule-disc">
-                        <Icon name={RULE_ICON[rule.result] ?? "dash"} size={16} />
-                      </span>
-                      <span className="rule-text">
-                        <strong>{rule.rule_id}</strong>
-                        {copy.readiness.ruleDescriptors[rule.rule_id] && (
-                          <span className="meta"> {copy.readiness.ruleDescriptors[rule.rule_id]}</span>
-                        )}
-                      </span>
-                      <span className="rule-result">
-                        {copy.readiness.ruleResults[rule.result] ?? rule.result} <span className="code">({rule.result})</span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <ul className="rules">
+                {decision.readiness.rules.map((rule) => (
+                  <li key={rule.rule_id} className={`rule-pill rule-${rule.result}`}>
+                    <span className="rule-disc">
+                      <Icon name={RULE_ICON[rule.result] ?? "dash"} size={16} />
+                    </span>
+                    <strong className="rule-id">{rule.rule_id}</strong>
+                    <span className="rule-name">{ruleName(rule.rule_id)}</span>
+                    <span className="rule-result">{ruleResultLabel(rule.result)}</span>
+                  </li>
+                ))}
+              </ul>
               <h3 className="section-label">{copy.readiness.blockers}</h3>
               {(() => {
                 const blockers = mergedBlockers(decision.readiness.blockers, decision.pending_blockers);
-                if (blockers.length === 0) return <p className="empty">{copy.readiness.noBlockers}</p>;
+                if (blockers.length === 0) return <p className="empty pending-empty">{copy.readiness.noBlockers}</p>;
                 return GROUPS.map(({ resolution, label }) => {
                   const items = blockers.filter((b) => b.resolution === resolution);
                   if (items.length === 0) return null;
                   return (
                     <div key={resolution} className="blocker-group" data-resolution={resolution}>
-                      <h4>{label}</h4>
-                      <ul>
-                        {items.map((b, i) => (
-                          <li key={i}>
-                            {fieldLabel(b.field)} ({b.type}
-                            {b.rule_id ? `, ${b.rule_id}` : ""})
-                          </li>
-                        ))}
-                      </ul>
+                      {items.map((b, i) => (
+                        <div key={i} className="pending-card">
+                          <span className="pending-disc" aria-hidden="true">
+                            !
+                          </span>
+                          <span>
+                            <strong className="pending-title">
+                              {b.rule_id ? `${b.rule_id} · ` : ""}
+                              {blockerTitle(b.type)}
+                            </strong>
+                            <br />
+                            <span className="pending-field">{fieldLabel(b.field)}</span> ·{" "}
+                            <span className="pending-resolution">{label}</span>
+                          </span>
+                        </div>
+                      ))}
                     </div>
                   );
                 });

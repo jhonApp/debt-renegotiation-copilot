@@ -10,8 +10,8 @@
   "X-01b": {
    "found": true,
    "count": 1,
-   "x": 64,
-   "y": 238.98,
+   "x": 80,
+   "y": 194.3,
    "width": 201.61,
    "height": 120,
    "gapNext": -95,
@@ -91,7 +91,7 @@
    "count": 1
   }
  },
- "text": "Valores fictícios, não são ofertas\nAutenticação simulada (POC): não é login real\nCopiloto de renegociação\nManager\nWorkspace\nGerente\nCliente\nAS\nNova conversa\nAPI disponível · Base de conhecimento pronta\n403\nEste gerente não tem acesso a este cliente.\nCódigo de rastreio:\n18227307cc3646efad0e591fecc35f61\ncopiar\nConversa\nVocê:\nQuero diminuir a parcela, consigo pagar 1200 por mes.\nMensagem\n0/4000\nEnviar\nRevisão humana\nDecisão do gerente: a IA não decide. Nada é contratado.\nEscolha um cenário\nA escolha de cenário aparece quando a simulação for bem-sucedida.\nNenhum\nObservação\n0/500\nRegistrar decisão do gerente\nDecisões registradas\nNenhuma decisão registrada.\nProntidão\nA prontidão aparece depois da primeira mensagem.\nContexto e evidências\nSem evidências ainda.\nTópicos de investigação\nNenhum tópico no momento.\nCenários de simulação\nValores fictícios, não são ofertas\nOs cenários aparecem quando o caso estiver pronto.\nDepuração\nDepuração\nA depuração está desligada.",
+ "text": "Valores fictícios, não são ofertas\nAutenticação simulada (POC): não é login real\nCopiloto de renegociação\nManager\nWorkspace\nAPI disponível · Base de conhecimento pronta\nGerente\nCliente\nAS\nNova conversa\n403\nEste gerente não tem acesso a este cliente.\nCódigo de rastreio:\n18227307cc3646efad0e591fecc35f61\ncopiar\nConversa\nGerente · msg-1\nQuero diminuir a parcela, consigo pagar 1200 por mes.\nMensagem\n0/4000\nEnviar\nRevisão humana\nDecisão do gerente: a IA não decide. Nada é contratado.\nNenhum\nA escolha de cenário aparece quando a simulação for bem-sucedida.\nObservação\n0/500\nRegistrar decisão do gerente\nDecisões registradas\nNenhuma decisão registrada.\nProntidão\nA prontidão aparece depois da primeira mensagem.\nContexto e evidências\nSem evidências ainda.\nTópicos de investigação\nNenhum tópico no momento.\nCenários de simulação\nValores fictícios, não são ofertas\nOs cenários aparecem quando o caso estiver pronto.\nDepuração\nDepuração\nA depuração está desligada.",
  "orangeText": [],
  "docW": 1440,
  "winW": 1440,

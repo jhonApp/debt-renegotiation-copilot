@@ -6,14 +6,14 @@
   "C-07": {
    "found": true,
    "count": 1,
-   "x": 251.14,
-   "y": 491.58,
-   "width": 15.69,
-   "height": 15.69,
+   "x": 255.6,
+   "y": 478.38,
+   "width": 20,
+   "height": 20,
    "gapNext": null,
    "cs": {
     "fontSize": 15,
-    "fontWeight": 500,
+    "fontWeight": 600,
     "fontStyle": "normal",
     "letterSpacing": 0,
     "lineHeight": 21.75,
@@ -37,10 +37,10 @@
     "borderBottomColor": "43,42,40,1",
     "borderRightColor": "43,42,40,1",
     "borderRadius": [
-     7.84,
-     7.84,
-     7.84,
-     7.84
+     14.14,
+     14.14,
+     14.14,
+     14.14
     ],
     "display": "block",
     "flexDirection": "row",
@@ -58,12 +58,12 @@
     "resize": "none",
     "appearance": "none",
     "accentColor": "auto",
-    "boxSizing": "border-box",
+    "boxSizing": "content-box",
     "animationName": "spin",
-    "animationDuration": "0.8s",
+    "animationDuration": "0.9s",
     "animationTimingFunction": "linear",
-    "_w": 12,
-    "_h": 12
+    "_w": 16,
+    "_h": 16
    }
   },
   "X-03a": {
@@ -91,7 +91,7 @@
    "count": 0
   }
  },
- "text": "Valores fictícios, não são ofertas\nAutenticação simulada (POC): não é login real\nCopiloto de renegociação\nManager\nWorkspace\nGerente\nCliente\nAS\nNova conversa\nAPI disponível · Base de conhecimento pronta\nConversa\nVocê:\nQuero diminuir a parcela, consigo pagar 1200 por mes.\nMensagem\n0/4000\nEnviando\nRevisão humana\nDecisão do gerente: a IA não decide. Nada é contratado.\nEscolha um cenário\nA escolha de cenário aparece quando a simulação for bem-sucedida.\nNenhum\nObservação\n0/500\nRegistrar decisão do gerente\nDecisões registradas\nNenhuma decisão registrada.\nProntidão\nContexto e evidências\nTópicos de investigação\nCenários de simulação\nDepuração\nDepuração\nA depuração está desligada.",
+ "text": "Valores fictícios, não são ofertas\nAutenticação simulada (POC): não é login real\nCopiloto de renegociação\nManager\nWorkspace\nAPI disponível · Base de conhecimento pronta\nGerente\nCliente\nAS\nNova conversa\nConversa\nGerente · msg-1\nQuero diminuir a parcela, consigo pagar 1200 por mes.\nMensagem\n0/4000\nEnviando\nRevisão humana\nDecisão do gerente: a IA não decide. Nada é contratado.\nNenhum\nA escolha de cenário aparece quando a simulação for bem-sucedida.\nObservação\n0/500\nRegistrar decisão do gerente\nDecisões registradas\nNenhuma decisão registrada.\nProntidão\nContexto e evidências\nTópicos de investigação\nCenários de simulação\nDepuração\nDepuração\nA depuração está desligada.",
  "orangeText": [],
  "docW": 1440,
  "winW": 1440,
