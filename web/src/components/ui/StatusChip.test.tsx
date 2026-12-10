@@ -4,9 +4,18 @@ import { StatusChip } from "./StatusChip";
 
 describe("StatusChip", () => {
   it("renders icon and text for every status", () => {
-    for (const status of ["READY", "NOT_READY", "UNSUPPORTED", "ERROR"]) {
+    const labels: Record<string, string> = {
+      READY: "Pronto para simular",
+      NOT_READY: "Faltam informações",
+      UNSUPPORTED: "Fora do escopo",
+      ERROR: "Erro na avaliação",
+    };
+    for (const status of Object.keys(labels)) {
       const { container, unmount } = render(<StatusChip status={status} />);
-      expect(screen.getByTestId("readiness-status")).toHaveTextContent(`(${status})`);
+      const chip = screen.getByTestId("readiness-status");
+      expect(chip).toHaveTextContent(labels[status]);
+      expect(chip).not.toHaveTextContent(status);
+      expect(chip).toHaveAttribute("title", status);
       expect(container.querySelector("svg")).not.toBeNull();
       unmount();
     }

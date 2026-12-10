@@ -19,6 +19,14 @@ export const TIMEOUT_ERROR = "A API demorou demais para responder.";
 export const BAD_SHAPE_ERROR = "Resposta inesperada da API.";
 export const DEBUG_DISABLED = "Depuração desativada no servidor";
 
+/** Manager-facing names of the readiness status codes; the raw code stays in the debug footer, the tooltip and Langfuse. */
+const readinessStatusLabels: Record<string, string> = {
+  READY: "Pronto para simular",
+  NOT_READY: "Faltam informações",
+  UNSUPPORTED: "Fora do escopo",
+  ERROR: "Erro na avaliação",
+};
+
 export const copy = {
   appTitle: "Manager Workspace",
   /** Chrome copy added by RF-13 (carries no data). */
@@ -53,7 +61,7 @@ export const copy = {
     sending: "Enviando",
     counter: (n: number, max: number) => `${n}/${max}`,
     outcome: (status: string, route: string, topics: number) =>
-      `Resultado: ${status} · ${route} · ${topics} ${topics === 1 ? "tópico" : "tópicos"}`,
+      `Resultado: ${(readinessStatusLabels[status] ?? status).toLowerCase()} · ${route} · ${topics} ${topics === 1 ? "tópico" : "tópicos"}`,
     caption: (n: number) => `Gerente · msg-${n}`,
     unsent: "Não enviada",
     placeholder: "O que o cliente disse?",
@@ -108,12 +116,7 @@ export const copy = {
   readiness: {
     title: "Prontidão",
     empty: "A prontidão aparece depois da primeira mensagem.",
-    status: {
-      READY: "Pronto para simular",
-      NOT_READY: "Não pronto: falta investigar",
-      UNSUPPORTED: "Jornada não suportada",
-      ERROR: "Erro na avaliação",
-    } as Record<string, string>,
+    status: readinessStatusLabels,
     rules: "Regras",
     /** Names of R1..R5 (the prototype names; they match the rule meanings in mcp-server/internal/readiness/types.go). */
     ruleNames: {

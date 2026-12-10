@@ -37,7 +37,7 @@ describe("ConversationPanel", () => {
     resolve({ decision: decision("scenario1_ready"), traceId: "t" });
     await waitFor(() => expect(screen.getByTestId("readiness")).toHaveAttribute("aria-busy", "false"));
     expect(
-      await within(screen.getByTestId("conversation")).findByText(/Resultado: READY/),
+      await within(screen.getByTestId("conversation")).findByText(/Resultado: pronto para simular/),
     ).toBeInTheDocument();
   });
 
@@ -79,7 +79,7 @@ describe("ConversationPanel", () => {
     }));
     await sendMessage(user, screen, "oi");
     const panel = within(screen.getByTestId("conversation"));
-    expect(await panel.findByText("Resultado: NOT_READY · investigação · 1 tópico")).toBeInTheDocument();
+    expect(await panel.findByText("Resultado: faltam informações · investigação · 1 tópico")).toBeInTheDocument();
   });
 
   it("new conversation clears the screen", async () => {

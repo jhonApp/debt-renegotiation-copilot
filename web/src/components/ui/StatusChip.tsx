@@ -8,19 +8,15 @@ const VARIANT: Record<string, { cls: string; icon: IconName }> = {
   ERROR: { cls: "chip-error", icon: "bang" },
 };
 
-/** Readiness status as a 56 px chip: icon disc (decorative) and the status code; the long phrase is read by assistive technology. */
+/** Readiness status as a 56 px chip: icon disc (decorative) and the descriptive pt-BR label; the raw code is only in the title. */
 export function StatusChip({ status }: { status: string }) {
   const v = VARIANT[status] ?? VARIANT.ERROR;
   return (
-    <p className={`status chip ${v.cls} status-${status}`} data-testid="readiness-status">
+    <p className={`status chip ${v.cls} status-${status}`} data-testid="readiness-status" title={status}>
       <span className="chip-disc">
         <Icon name={v.icon} size={18} />
       </span>
-      {status}
-      <span className="sr-only">
-        {" "}
-        {copy.readiness.status[status] ?? status} ({status})
-      </span>
+      {copy.readiness.status[status] ?? status}
     </p>
   );
 }

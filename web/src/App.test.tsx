@@ -21,6 +21,6 @@ describe("App", () => {
     expect(live).toHaveAttribute("aria-live", "polite");
     expect(live).toHaveAttribute("role", "status");
     await sendMessage(user, screen, "oi");
-    await within(live).findByText(/Resultado: READY/);
+    await within(live).findByText(/Resultado: pronto para simular/);
   });
 });
