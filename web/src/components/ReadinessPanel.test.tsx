@@ -20,7 +20,7 @@ describe("ReadinessPanel", () => {
 
   it("groups blockers by resolution", async () => {
     const { panel } = await show("scenario3_income_conflict");
-    expect(panel.getByTestId("readiness-status")).toHaveTextContent("NOT_READY");
+    expect(panel.getByTestId("readiness-status")).toHaveTextContent("Faltam informações");
     const group = document.querySelector('[data-resolution="ASK_CUSTOMER"]') as HTMLElement;
     expect(within(group).getByText("perguntar ao cliente")).toBeInTheDocument();
     expect(within(group).getByText(/Renda mensal declarada/)).toBeInTheDocument();
@@ -49,7 +49,7 @@ describe("ReadinessPanel", () => {
   it("human referral shows notice and nothing else", async () => {
     const { panel } = await show("scenario5_unsupported");
     expect(panel.getByTestId("human-referral")).toHaveTextContent(/atendimento humano/);
-    expect(panel.getByTestId("readiness-status")).toHaveTextContent("UNSUPPORTED");
+    expect(panel.getByTestId("readiness-status")).toHaveTextContent("Fora do escopo");
     expect(screen.getByText("Nenhum tópico no momento.")).toBeInTheDocument();
     expect(panel.queryByText("Regras")).not.toBeInTheDocument();
   });
