@@ -68,7 +68,7 @@ export const copy = {
     monthly_payment_capacity: "Capacidade mensal de pagamento",
     declared_monthly_income: "Renda mensal declarada",
     renegotiation_objective: "Objetivo da renegociação",
-    conditions_version: "Versão das condições",
+    conditions_version: "Condições vigentes",
     contract_id: "Contrato",
     balance: "Saldo",
   } as Record<string, string>,
